@@ -209,12 +209,12 @@ section.act:first-child { border-top: none; }
 .eyebrow.rust::before { background: var(--rust); }
 
 h1.display {
-  font-size: clamp(2.1rem, 4.1vw, 3.65rem);
+  font-size: clamp(2.0rem, 3.6vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.14;
-  letter-spacing: -0.022em;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 h2.title {
   font-size: clamp(1.85rem, 3.2vw, 2.85rem);
@@ -373,13 +373,13 @@ h3.sub {
     linear-gradient(90deg, rgba(10,13,18,0.96) 0%, rgba(10,13,18,0.82) 48%, rgba(10,13,18,0.28) 78%, rgba(10,13,18,0.62) 100%),
     linear-gradient(180deg, rgba(10,13,18,0.58) 0%, transparent 25%, transparent 72%, #0A0D12 100%);
 }
-.hero-content { position: relative; z-index: 2; max-width: 860px; }
+.hero-content { position: relative; z-index: 2; max-width: 920px; }
 
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(150px, 1fr));
   gap: 1px;
-  margin-top: 38px;
+  margin-top: 28px;
   background: var(--line);
   border: 1px solid var(--line);
   border-radius: 14px;
