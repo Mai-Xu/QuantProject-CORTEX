@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORTEX · GPU 算力期货合约设计、实体稳定效应与多智能体实证研究（v4.3）</title>
+  <meta name="description" content="CORTEX：双基准算力期货规则书（CX-HGX8 / CX-CUI）与 84 智能体 DeepSeek-R1 控制变量仿真研究项目展示页" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+
+<canvas id="webgl-bg" aria-hidden="true"></canvas>
+<div id="progress-track"><div id="progress-fill"></div></div>
+
+<!-- Persistent Top Bar -->
+<header class="top-bar">
+  <div class="top-pill">
+    <span class="brand-mark"></span>
+    <span class="brand-txt">CORTEX · v4.3</span>
+    <span style="opacity:0.28;">|</span>
+    <span id="hud-chapter">序幕 · 项目总览</span>
+  </div>
+  <div class="top-pill" style="gap:8px;padding:4px 8px;">
+    <a class="top-cta pdf" href="./report.pdf" target="_blank" rel="noopener">↓ 下载完整报告 PDF</a>
+    <a class="top-cta gh" href="https://github.com/Mai-Xu/QuantProject-CORTEX" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================================================================= -->
+<!-- ACT 0 · HERO                                                            -->
+<!-- ======================================================================= -->
+<section class="act" id="act-hero" data-label="序幕 · 项目总览">
+  <div class="hero-art-bg">
+    <img src="./assets/art/hero_visual.jpg" alt="CORTEX Compute Futures Architecture" />
+  </div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow">QUANTITATIVE FINANCE PROJECT · TRACK 1 RULEBOOK + TRACK 2 v4.3 EMPIRICAL LAB</div>
+      <h1 class="display">
+        给 AI 算力建一座期货交易所，<br/>
+        <span class="accent-gold">再让 84 个智能体交易四年</span>
+      </h1>
+      <p class="lead">
+        GPU 算力不能入库储存、每 18 个月换代贬值、还带着区域电价和集群拓扑差异。芝商所（CME）的 GPU 期货至今仍卡在 CFTC 延审里，争论的核心就五个问题：远端合约该密还是该疏？高杠杆云厂怎么躲过追保爆仓？持仓披露该不该延迟？显卡换代该拆合约还是合并？35% 份额的云巨头真想砸盘，现行规则挡得住吗？<br/>
+        我们在 <b>CORTEX CX-SIM v4.3</b> 里把 2023—2026 四年市场完整跑了 12 组全量 DeepSeek-R1 单变量对照和 65 组五种子离线实验，给规则书里的每一条设计都配上了实证数据。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="btn-solid" href="#act-lab">直达 M1–M5 控制实验实验室 ↓</a>
+        <a class="btn-gold" href="./report.pdf" target="_blank" rel="noopener">↓ 下载完整报告 PDF（4.1 MB）</a>
+        <a class="btn-outline" href="#act-macro">看四年动态演化与 3D 远期曲面</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="hm-cell">
+          <div class="hm-num accent-teal">12 + 65</div>
+          <div class="hm-lbl">全量 DeepSeek-R1 对照臂 + 五种子离线组</div>
+        </div>
+        <div class="hm-cell">
+          <div class="hm-num accent-gold">1.49 亿</div>
+          <div class="hm-lbl">思维链推理 tokens（13,906 次决策 · 0 降级）</div>
+        </div>
+        <div class="hm-cell">
+          <div class="hm-num accent-teal">-37.7%</div>
+          <div class="hm-lbl">极度缺卡日压降 · AI 实验室 0 破产（3/4→0/4）</div>
+        </div>
+        <div class="hm-cell">
+          <div class="hm-num accent-gold">12 / 12</div>
+          <div class="hm-lbl">逐位重放审计通过 · 微美元守恒误差 0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 1 · INDUSTRY PAIN POINTS & GLOBAL BENCHMARKING (TRACK 1)            -->
+<!-- ======================================================================= -->
+<section class="act" id="act-origin" data-label="01 · 痛点与全球方案对标">
+  <div class="wrap">
+    <div class="eyebrow">ACT 01 · TRACK 1 产业背景与全球对标</div>
+    <h2 class="title">算力为什么难做期货？<span class="accent-gold">先拆解现有国际方案留下的五道缺口</span></h2>
+    <p class="lead">
+      截至 2026 年底，全球已有 CME、ICE、Bitnomial 与永续协议四类代表性尝试，但各自都留下明显的结构性短板。我们在下面把每处痛点和 CFTC 2026 年 RFI 的两项核心质询，直接映射到后文对应的 v4.3 实证编号（M1–M5）。
+    </p>
+
+    <div class="split-45" style="margin-bottom:24px;">
+      <div class="art-frame" style="min-height:310px;">
+        <img src="./assets/art/trilemma_compute.jpg" alt="Compute Futures Trilemma" />
+        <div class="art-caption">
+          <span>不可储存、18–24 个月硬件折旧与拓扑/电价异质性叠加，让算力定价远比原油和铜复杂</span>
+        </div>
+      </div>
+      <div class="hairline-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="hairline-cell">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <b>CME GPU1 / GPU2</b><span class="chip rust">延审至 2027-01-08</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--ink-2);">按单卡型号（H100 / B200）分挂，730 GPU-Hrs/月、连续挂 36 个月、非会员约 30 bps 费率。短板：远端流动性极度稀释（<b>M1</b>）、仅采 Neocloud 按需价易被寡头砸盘（<b>M5</b>）、纯现金盯市挤压高杠杆云厂（<b>M2</b>）。</p>
+        </div>
+        <div class="hairline-cell">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <b>ICE OCPI / COIL</b><span class="chip teal">实单 + 电价剥离</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--ink-2);">OCPI（联手 Ornn）坚持只采真实完成订单，COIL（联手 NATIVX）首创剥离区域电价差。这两项优点都被 CORTEX 完整吸收，但两者尚未解决跨代算力统一折算与极端期物理交割问题（<b>M4</b>）。</p>
+        </div>
+        <div class="hairline-cell">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <b>Bitnomial × Luxor</b><span class="chip">哈希率定期期货</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--ink-2);">以 1 PH/月标准化算力产出在 CFTC 合规框架下运行，验证了低费率机构月度定期合约可行性；但比特币哈希完全同质，无法直接照搬到强拓扑异质的 AI 训练集群。</p>
+        </div>
+        <div class="hairline-cell">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <b>CFTC 2026 RFI 双质询</b><span class="chip gold">监管核心考题</span>
+          </div>
+          <p style="font-size:0.83rem;color:var(--ink-2);">监管把矛头集中指向两点：① 寡头集中环境下现货预言机如何防操纵（<b>M5</b>）；② 若试点永续合约，资金费率、插针强平与清算风险池如何隔离（<b>Track 1 三红线</b>）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 2 · 84-AGENT BLIND-BOX SANDBOX & PROMPT ARCHITECTURE                -->
+<!-- ======================================================================= -->
+<section class="act" id="act-sandbox" data-label="02 · 84 智能体盲盒沙盒">
+  <div class="wrap">
+    <div class="eyebrow teal">ACT 02 · CORTEX CX-SIM v4.3 混合多智能体沙盒</div>
+    <h2 class="title">点击沙盒里的八类角色：<span class="accent-teal">一套零剧透、逐位可重放的仿真交易所</span></h2>
+    <p class="lead">
+      为了防止大模型直接背诵 2023–2026 年的真实历史，我们用 <code style="font-family:var(--mono);color:var(--gold);">masked_v4</code> 把日期、显卡型号与公司真名全部替换为匿名代号；快层连续撮合订单簿与慢层 DeepSeek-R1 协同运行 1,044 个交易日。点击下方场景中的圆点，查看每类参与者的真实设定。
+    </p>
+
+    <div class="diorama-wrap" style="margin-bottom:24px;">
+      <img src="./assets/art/sandbox_arena.jpg" alt="CORTEX 84-Agent Trading Arena" />
+      <button class="hotspot active" data-role="nc" style="left:19%;top:34%;"><span class="hs-dot"></span>4 家算力云厂</button>
+      <button class="hotspot" data-role="lab" style="left:36%;top:22%;"><span class="hs-dot"></span>4 家 AI 实验室</button>
+      <button class="hotspot gold" data-role="mm" style="left:51%;top:45%;"><span class="hs-dot"></span>3 做市 + 3 套利</button>
+      <button class="hotspot gold" data-role="fund" style="left:67%;top:27%;"><span class="hs-dot"></span>2 宏观 + 2 CTA</button>
+      <button class="hotspot rust" data-role="pred" style="left:79%;top:48%;"><span class="hs-dot"></span>逼空猎手</button>
+      <button class="hotspot" data-role="risk" style="left:50%;top:18%;"><span class="hs-dot"></span>2 名危机风控官</button>
+      <button class="hotspot gold" data-role="kol" style="left:24%;top:60%;"><span class="hs-dot"></span>3 位 LLM KOL</button>
+      <button class="hotspot" data-role="retail" style="left:74%;top:64%;"><span class="hs-dot"></span>60 名行为散户</button>
+
+      <div class="diorama-drawer">
+        <div>
+          <b id="diorama-title" style="font-size:0.96rem;display:block;">4 家算力云厂（Neocloud 卖方套保）</b>
+          <span id="diorama-desc" style="font-size:0.83rem;color:var(--ink-2);">差异化杠杆：高杠杆激进扩张型（NC_LEV_HIGH）、稳健中型（NC_MID_CONS）、35% 份额低杠杆云巨头（NC_GIANT_LOW）与中小专精云厂（NC_SPEC_SMALL）。自主决定套保率、期限权重、资本开支乘数与公开表态。</span>
+        </div>
+        <span id="diorama-badge" class="chip teal">DeepSeek-R1 · 3,833 次全组决策</span>
+      </div>
+    </div>
+
+    <!-- 3-Tier Prompt Sandwich + Engineering Audit -->
+    <div class="split-45">
+      <div class="prompt-stack">
+        <button class="tier-card active" data-tier="t1">
+          <div style="display:flex;justify-content:space-between;"><b style="font-size:0.9rem;">TIER 1 · 系统交易手册与 16 维 JSON 约束</b><span class="chip teal">0 规则降级</span></div>
+          <p style="font-size:0.8rem;color:var(--ink-3);margin-top:4px;">匿名盲盒规则 + 144/13,906 (1.04%) 自动校验自愈，全部在第 1 次重试通过。</p>
+        </button>
+        <button class="tier-card t-gold" data-tier="t2">
+          <div style="display:flex;justify-content:space-between;"><b style="font-size:0.9rem;">TIER 2 · 跨主体共享日频快照前缀</b><span class="chip gold">38.3% Cache 命中</span></div>
+          <p style="font-size:0.8rem;color:var(--ink-3);margin-top:4px;">同交易日全市场行情、期限结构、COT 与多跳新闻置前共享，1.56 亿输入 tokens 省下近四成。</p>
+        </button>
+        <button class="tier-card t-rust" data-tier="t3">
+          <div style="display:flex;justify-content:space-between;"><b style="font-size:0.9rem;">TIER 3 · 私有账本、信贷契约与永久记忆</b><span class="chip rust">99.84% 写复盘</span></div>
+          <p style="font-size:0.8rem;color:var(--ink-3);margin-top:4px;">每个主体只看自己的保证金、循环贷利率、仓单额度与历史教训，形成真实博弈。</p>
+        </button>
+      </div>
+      <div class="panel" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <b id="tier-preview-title" style="font-size:0.9rem;color:var(--teal);">TIER 1 · 系统交易与司库操作手册（固定缓存前缀）</b>
+          <span class="chip">ReplayOracle 12/12 PASS</span>
+        </div>
+        <div id="tier-preview-code" class="code-box" style="flex:1;"># CORTEX CX-SIM v4.3 Autonomous Trading & Treasury Manual
+- Strict Blind-Box Firewall (masked_v4): NO real calendar years, NO real GPU/vendor names.
+- Output 16-dim JSON directive: target_ratio, tenor_weights[M1..Q3], execution_style,
+  margin_buffer_ratio, stop_loss_pct, capex_adjustment, demand_adjustment,
+  public_statement, giant_action (M5 arms only), memory_lesson.
+- Schema validation: 144/13,906 (1.04%) auto-repaired on Retry #1, 0 rule fallbacks.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 3 · DFB CAUSAL STABILIZATION, 5-PHASE CINEMA & 3D FORWARD SURFACE   -->
+<!-- ======================================================================= -->
+<section class="act" id="act-macro" data-label="03 · 实体稳定与 3D 远期曲面">
+  <div class="wrap">
+    <div class="eyebrow teal">ACT 03 · 期货反作用于实体算力供需（DFB vs No-DFB）</div>
+    <h2 class="title">期货不是零和赌场：<span class="accent-teal">远期信号削平 37.7% 缺卡日，救活三家 AI 实验室</span></h2>
+    <p class="lead">
+      锁定完全相同的随机种子、事件流与 DeepSeek-R1 模型，仅开关期货价格向实体扩产和采购的传导通道。下面可以直接播放 2023–2026 五阶段全周期演化，或者拖拽旋转真实的 3D 远期价格曲面。
+    </p>
+
+    <!-- 3A: 4-Year Five-Phase Live Cinema -->
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <span class="chip teal">五阶段动态回放 · 1,044 个交易日实测</span>
+          <h3 class="sub" style="margin-top:6px;">23Q1 爆发缺卡 → 24 产能爬坡 → 25 效率冲击 → 25Q4 电力轧空 → 26 代际替代</h3>
+        </div>
+        <button class="btn-outline" id="btn-macro-play">▶ 重播四年演化</button>
+      </div>
+      <div class="hud-row" style="margin-bottom:12px;">
+        <div class="hud-box"><small>交易日期</small><span id="hud-date">2026-12-31</span></div>
+        <div class="hud-box"><small>DFB 现货</small><span id="hud-spot" class="accent-teal">$1.98</span></div>
+        <div class="hud-box"><small>近月 M1</small><span id="hud-m1" class="accent-gold">$1.87</span></div>
+        <div class="hud-box"><small>全行业利用率</small><span id="hud-util">70.0%</span></div>
+        <div class="hud-box"><small>在网产能领先 Δk</small><span id="hud-dk" class="accent-teal">-3.0%</span></div>
+      </div>
+      <canvas id="macro-canvas" class="chart"></canvas>
+      <div class="phase-bar" id="macro-phases">
+        <button class="phase-btn" data-phase="P1">P1 爆发缺卡 (23Q1–24Q1)</button>
+        <button class="phase-btn" data-phase="P2">P2 产能爬坡 (24Q2–24Q4)</button>
+        <button class="phase-btn" data-phase="P3">P3 效率冲击 (25Q1–25Q3)</button>
+        <button class="phase-btn" data-phase="P4">P4 电力轧空 (25Q4–26Q1)</button>
+        <button class="phase-btn active" data-phase="P5">P5 代际替代 (26Q2–26Q4)</button>
+      </div>
+      <div id="macro-phase-note" class="excerpt" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- 3B: True WebGL 3D Forward Curve Surface -->
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <span class="chip gold">THREE.JS WEBGL · 可拖拽 3D 远期曲面</span>
+          <h3 class="sub" style="margin-top:6px;">四年 × 五期限（M1 / M2 / Q1 / Q2 / Q3）立体期限结构演化</h3>
+        </div>
+        <div class="seg" id="surf-presets">
+          <button class="active-teal" data-view="iso">全景斜视</button>
+          <button data-view="top">俯瞰期限</button>
+          <button data-view="crunch">25Q4 电力轧空视角</button>
+        </div>
+      </div>
+      <div id="surface-3d-wrap">
+        <canvas id="surface-3d-canvas"></canvas>
+        <div style="position:absolute;left:16px;bottom:12px;font-size:0.76rem;color:var(--ink-3);pointer-events:none;">
+          按住鼠标拖拽旋转 · 金色边线为近月 M1 · 全周期录得 73 次升贴水切换
+        </div>
+      </div>
+    </div>
+
+    <!-- 3C: Causal Ablation Switch + Annual Cobweb + Exchange/MM Ledger -->
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <span class="chip teal">CAUSAL ABLATION · 一键切换对照</span>
+          <h3 class="sub" style="margin-top:6px;">实体稳下来以后，交易所和做市商也跟着进入良性循环</h3>
+        </div>
+        <div class="seg" id="causal-seg">
+          <button class="active-gold" data-mode="both">双组叠加对照</button>
+          <button data-mode="fb">DFB ON（开启反馈）</button>
+          <button data-mode="no">No-DFB（关闭反馈）</button>
+        </div>
+      </div>
+      <canvas id="causal-canvas" class="chart"></canvas>
+      <div class="kpi-strip-6">
+        <div class="kpi-item"><div class="kpi-val accent-teal">-37.7%</div><div class="kpi-sub">292 天 → 182 天</div><div class="kpi-lbl">极度缺卡日 (≥$4.5)</div></div>
+        <div class="kpi-item"><div class="kpi-val accent-teal">-29.7%</div><div class="kpi-sub">414 天 → 291 天</div><div class="kpi-lbl">满载紧张日 (≥90%)</div></div>
+        <div class="kpi-item"><div class="kpi-val accent-teal">-13.7%</div><div class="kpi-sub">$1.341 → $1.157</div><div class="kpi-lbl">现货价格标准差</div></div>
+        <div class="kpi-item"><div class="kpi-val accent-gold">3/4 → 0/4</div><div class="kpi-sub">盈余 +$47.27M</div><div class="kpi-lbl">AI 实验室破产归零</div></div>
+        <div class="kpi-item"><div class="kpi-val accent-teal">+$5.17M</div><div class="kpi-sub">No-DFB -$0.15M</div><div class="kpi-lbl">3 家做市商全员正盈</div></div>
+        <div class="kpi-item"><div class="kpi-val accent-gold">$400.4k</div><div class="kpi-sub">准备金 $5.10M · $0 穿仓</div><div class="kpi-lbl">低费率交易所净留存</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="panel" style="padding:18px 20px;">
+          <b style="font-size:0.9rem;display:block;margin-bottom:4px;">内生蛛网传导：分年度有效算力 Δk 与总需求 ΔD（相对 No-DFB）</b>
+          <p style="font-size:0.8rem;color:var(--ink-3);margin-bottom:8px;">2023 年高远期价推动买方把需求压降 8.72%、云厂提前扩产使 2024 年在网产能高出 7.68%；2025 年低价期又温和回调资本开支，把 2025Q4 电力轧空的缺卡日直接清零（0 vs 17 天）。</p>
+          <canvas id="cobweb-canvas" class="chart"></canvas>
+        </div>
+        <div class="panel" style="padding:18px 20px;">
+          <b style="font-size:0.9rem;display:block;margin-bottom:4px;">正面反驳 30 bps 高费率：低费率下 3 家做市商与交易所双赢账本</b>
+          <p style="font-size:0.8rem;color:var(--ink-3);margin-bottom:8px;">在 Maker -0.5 bps 返佣、Taker +2.0 bps 的低摩擦结构下，3 家做市商累计拿走 $121.7k 返佣并净赚 +$5.17M（最大回撤 ≤ 3.4%），交易所仍净留存 $400.4k 手续费且保险基金稳增至 $5.10M。</p>
+          <canvas id="mm-canvas" class="chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 4 · FLAGSHIP M1–M5 INSTITUTIONAL CONTROL LAB                        -->
+<!-- ======================================================================= -->
+<section class="act" id="act-lab" data-label="04 · M1–M5 制度控制实验室">
+  <div class="wrap">
+    <div class="eyebrow">ACT 04 · 五大合约制度单变量实证实验室（M1–M5）</div>
+    <h2 class="title">点击切换五组制度开关：<span class="accent-gold">把每一条合约条款放到真实博弈里拷打</span></h2>
+    <p class="lead">
+      每组实验都只改动一个制度参数，并在 5 组独立随机种子的 65 次离线仿真中做了方向一致性复核。点击下方五个标签页，查看每项制度条款背后的定量证据与反面教训。
+    </p>
+
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <span id="lab-chip" class="chip gold">M1 · 期限挂牌密度</span>
+          <h3 id="lab-title" class="sub" style="margin-top:8px;">加载中...</h3>
+        </div>
+        <div class="seg" id="m-lab-tabs">
+          <button class="active-gold" data-m="M1">M1 期限节奏</button>
+          <button data-m="M2">M2 仓单抵押阶梯</button>
+          <button data-m="M3">M3 COT 披露延迟</button>
+          <button data-m="M4">M4 跨代合约三角</button>
+          <button data-m="M5">M5 巨头操纵治理</button>
+        </div>
+      </div>
+
+      <div class="split-45" style="margin-bottom:16px;">
+        <div class="art-frame" style="min-height:300px;">
+          <img id="lab-art-img" src="./assets/art/trilemma_compute.jpg" alt="Institutional Lab Artwork" />
+          <div class="art-caption"><span id="lab-art-cap"></span></div>
+        </div>
+        <div class="panel" style="padding:16px 18px;display:flex;flex-direction:column;justify-content:center;">
+          <canvas id="lab-main-canvas" class="chart"></canvas>
+        </div>
+      </div>
+
+      <div class="kpi-strip-4" id="lab-kpis"></div>
+      <div id="lab-verdict" class="excerpt" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- Full 12-Arm Control Matrix Table -->
+    <div class="stage" style="margin-bottom:0;">
+      <div class="stage-head" style="margin-bottom:12px;">
+        <div>
+          <span class="chip teal">12-ARM MASTER MATRIX · 全量 DeepSeek-R1 实证总表</span>
+          <h3 class="sub" style="margin-top:6px;">全部 12 组实验横向核对（1,044 日 · seed=42 · 0 降级 · 0 守恒误差）</h3>
+        </div>
+        <span class="chip">高亮行：青=最优制度解 · 红=制度失效警示</span>
+      </div>
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>实验臂</th>
+              <th class="num">日均成交</th>
+              <th class="num">曲线价差</th>
+              <th class="num">远端零成</th>
+              <th class="num">缺卡日</th>
+              <th class="num">强平</th>
+              <th class="num">实业破产</th>
+              <th class="num">云厂总盈亏</th>
+              <th class="num">实验室盈亏</th>
+              <th class="num">做市商盈亏</th>
+            </tr>
+          </thead>
+          <tbody id="matrix12-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 5 · MICRO-ECOLOGY: 19 LEDGER, 60 RETAIL, 155 CHEAP TALK & IFRS 9    -->
+<!-- ======================================================================= -->
+<section class="act" id="act-micro" data-label="05 · 微观生态、散户与 IFRS 9">
+  <div class="wrap">
+    <div class="eyebrow rust">ACT 05 · 微观生态与财务账本解剖</div>
+    <h2 class="title">打开底层明细：<span class="accent-gold">19 家机构账本、155 次战略放风与新口径 IFRS 9</span></h2>
+    <p class="lead">
+      宏观稳定不是凭空发生的。把视角切到每家机构的独立账本、60 名行为散户、3 位 LLM KOL 以及 155 次公开喊话的贝叶斯核验记录，就能看到市场微生态如何自发奖惩不同策略。
+    </p>
+
+    <!-- 5A: 19-Institution Interactive Ledger across 4 v4.3 Regimes -->
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <span class="chip teal">19 家核心机构完整账本 · 支持跨实验臂一键切换</span>
+          <h3 class="sub" style="margin-top:6px;">看清高杠杆云厂在基准组破产、在 M2 仓单回购获救，以及无反馈组三家 AI 实验室倒下</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <div class="seg" id="ledger-filter">
+            <button class="active" data-f="all">全部 19 家</button>
+            <button data-f="hedgers">产业套保 (8)</button>
+            <button data-f="liq">做市套利 (6)</button>
+            <button data-f="spec">基金猎手 (5)</button>
+          </div>
+          <div class="seg" id="ledger-regime">
+            <button class="active-teal" data-r="baseline_dfb">DFB 基准</button>
+            <button data-r="nodfb">No-DFB</button>
+            <button data-r="warehouse_im_plus_vm_repo">M2 仓单回购</button>
+            <button data-r="multigen_naive">M4 粗暴合并</button>
+          </div>
+        </div>
+      </div>
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>机构编号</th>
+              <th>角色</th>
+              <th class="num">期货盈亏</th>
+              <th class="num">实体盈余</th>
+              <th class="num">综合盈亏</th>
+              <th class="num">期货最大回撤</th>
+              <th class="num">终值信誉</th>
+              <th>存亡状态</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;font-size:0.8rem;color:var(--ink-3);">
+        生命周期事件对比：DFB 基准共 57 条（含 53 次渐进准入 + 1 次基金赎回 + NC_LEV_HIGH 违约/救助/破产）；No-DFB 激增至 73 条（含 9 次违约、3 家 AI 实验室破产、5 次赎回）；M2 仓单回购下 8 家实业零破产。
+      </div>
+    </div>
+
+    <!-- 5B: 60 Retail Archetypes + 155 Cheap Talk Credibility Reversal -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="stage" style="margin-bottom:0;">
+        <span class="chip">60 名散户六大行为原型（DFB vs No-DFB）</span>
+        <h3 class="sub" style="margin:8px 0 6px;">均值回归帮了逢低死多派，却收割了追涨杀跌派</h3>
+        <p style="font-size:0.83rem;color:var(--ink-2);margin-bottom:10px;">
+          开启反馈后，AI 信仰死多派亏损从 -15.3% 缩至 -1.1%，开发者外推派改善 +15.3 pp，社交跟单派（+18.0%）是唯一盈利群体；而高杠杆追涨杀跌派在震荡回调中承包了全部 4 次强平（-59.4%）。反观 No-DFB，单边缺卡泡沫虽砸垮 3 家 AI 实验室，却让跟单派靠顺大势赚到 +68.0%。
+        </p>
+        <canvas id="retail-canvas" class="chart"></canvas>
+      </div>
+
+      <div class="stage" style="margin-bottom:0;border-color:var(--gold-line);">
+        <span class="chip gold">155 次战略放风与事后信誉大反转</span>
+        <h3 class="sub" style="margin:8px 0 6px;">四家云厂高频喊“暂停扩产”，信誉被市场集体砸穿</h3>
+        <p style="font-size:0.83rem;color:var(--ink-2);margin-bottom:10px;">
+          在无任何脚本指令下，4 家云厂商在 DFB 基准组主动发声 96 次（81 次高喊 <code style="font-family:var(--mono);">EXPANSION_PAUSE</code> 试图口头托价），但市场核验到真实产能仍在交付，事后贝叶斯信誉将四家云厂从 0.78 压低至 <b>0.13–0.47</b>；AI 实验室因表态吻合实情升至 <b>0.79–0.95</b>。
+        </p>
+        <canvas id="cheaptalk-canvas" class="chart"></canvas>
+      </div>
+    </div>
+
+    <!-- 5C: Recalculated v4.3 IFRS 9 + 8 Roll-Adjusted Rumors + v3 Dual Model -->
+    <div class="grid-2">
+      <div class="stage" style="margin-bottom:0;">
+        <span class="chip teal">v4.3 新口径匹配久期 IFRS 9 最小方差回归</span>
+        <h3 class="sub" style="margin:8px 0 6px;">季度锁价稳过 80% 门槛；粗暴合并直接破坏套保</h3>
+        <p style="font-size:0.83rem;color:var(--ink-2);margin-bottom:10px;">
+          DFB 基准下 Q1(63d)/Q2(126d) 解释度分别达 <b>85.1% / 87.2%</b>（最优套保比 0.65–0.70，与下游 API 价格相关性 r=0.9179 形成天然缓冲）；M2 仓单回购更让 M2/Q1/Q2 三个期限齐破 80%；而 M4 粗暴合并的真实物理口径 Q1 跌破红线（78.2%）。另 5 日均价将 48 次到期收敛误差压缩 47.8%（8.70¢→4.54¢）。
+        </p>
+        <canvas id="ifrs-canvas" class="chart"></canvas>
+      </div>
+
+      <div class="stage" style="margin-bottom:0;">
+        <span class="chip">8 起谣言脉冲（剔除换月）+ v3 双模型对照</span>
+        <h3 class="sub" style="margin:8px 0 6px;">无基本面传闻砸低近月 1%–2.3%，现货锚定迅速纠偏</h3>
+        <p style="font-size:0.83rem;color:var(--ink-2);margin-bottom:8px;">
+          剔除主力到期换月跳空后，砍单或弃租 2GW 机房等利空传闻仅在 1–2 天内扰动近月 M1，随后受真实现货指数拉回。
+        </p>
+        <canvas id="rumor-canvas" class="chart"></canvas>
+        <div class="excerpt" style="margin-top:10px;font-size:0.81rem;">
+          <b>v3 同条件双模型参照（DeepSeek-Flash V4.1 vs DeepSeek-R1）：</b>同 seed=42 外生基准下，R1 凭更深推演在宏观基金领先 <b>+$7.83M</b>、全市场强平手数骤降 <b>91%</b>（1,152→107 手）且散户破产归零；Flash 则在产业套保止损更果断，帮 AI 实验室少亏 $7.02M。两者互为交叉印证。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 6 · DEEPSEEK-R1 CHAIN-OF-THOUGHT (CoT) OBSERVATORY                  -->
+<!-- ======================================================================= -->
+<section class="act" id="act-cot" data-label="06 · DeepSeek-R1 思维链解剖">
+  <div class="wrap">
+    <div class="eyebrow">ACT 06 · 实验创新亮点 · DEEPSEEK-R1 思维链（CoT）解剖室</div>
+    <h2 class="title">打开黑箱看 AI 怎么算账：<span class="accent-gold">1.49 亿思维链 tokens 里的真实博弈</span></h2>
+    <p class="lead">
+      全 12 组共 13,906 次慢层决策里，DeepSeek-R1 把 <b>94.8%</b> 的输出算力花在内部金融推演上（均耗 10,722 reasoning tokens，最终只落笔 586 个可见 JSON tokens），且 <b>99.84%</b> 主动写下了永久复盘记忆。下面既能看宏观统计，也能逐条点开 8 段来自原始日志的真实推演。
+    </p>
+
+    <!-- Observatory Art + Depth & DNA -->
+    <div class="art-frame" style="height:260px;margin-bottom:24px;">
+      <img src="./assets/art/cot_observatory.jpg" alt="DeepSeek-R1 CoT Observatory" />
+      <div class="art-caption">
+        <span>Nano Banana · 1.49 亿 tokens 的隐式思维链在棱镜中收束为精确的 16 维期货与司库指令</span>
+        <span class="chip gold">13,906 次唤醒 · 94.8% 内部推演 · 0 次规则降级</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="stage" style="margin-bottom:0;">
+        <span class="chip teal">分角色思考深度梯度（全 12 组实测）</span>
+        <h3 class="sub" style="margin:8px 0 6px;">同一底层模型，为什么宏观基金比风控官多想 5.4 倍？</h3>
+        <div class="token-ratio-bar">
+          <div class="token-ratio-reason" style="width:94.8%;"></div>
+          <div class="token-ratio-json" style="width:5.2%;"></div>
+        </div>
+        <div style="font-size:0.78rem;color:var(--ink-3);margin-bottom:10px;">94.8% 内部推理（149.10M tok） vs 5.2% 可见结构化指令（8.14M tok）</div>
+        <canvas id="cot-depth-canvas" class="chart"></canvas>
+      </div>
+
+      <div class="stage" style="margin-bottom:0;border-color:var(--gold-line);">
+        <div class="stage-head" style="margin-bottom:10px;">
+          <div>
+            <span class="chip gold">自发涌现的行为指纹（baseline_dfb）</span>
+            <h3 class="sub" style="margin-top:6px;">无硬编码分化出的期限与拆单性格</h3>
+          </div>
+          <div class="seg" id="dna-seg">
+            <button class="active-teal" data-dna="tenor">期限偏好</button>
+            <button data-dna="risk">防守姿态</button>
+            <button data-dna="style">冰山隐身</button>
+          </div>
+        </div>
+        <p style="font-size:0.81rem;color:var(--ink-3);margin-bottom:8px;">云厂自发把 M1 压低到 4.9% 以防逼空、重兵布局 Q1（33.7%）；猎手则把 21.9% 火力瞄准 M1 且 82.8% 隐身下单；AI 实验室在经历下行后 67.7% 时间保持防守态。</p>
+        <canvas id="cot-dna-canvas" class="chart"></canvas>
+      </div>
+    </div>
+
+    <!-- Interactive 8-Case Verbatim CoT Mind Reader -->
+    <div class="stage" style="margin-bottom:0;">
+      <div class="stage-head">
+        <div>
+          <span class="chip rust">VERBATIM ARCHIVE · 8 段来自 v4.3 原始决策日志的真实推演</span>
+          <h3 class="sub" style="margin-top:6px;">点击按钮，现场查看 AI 怎么算砸盘账、怎么主动停手、怎么算 5.83% vs 19.5% 利差</h3>
+        </div>
+        <div class="seg" id="case-seg"></div>
+      </div>
+      <div class="case-grid" id="case-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 7 · COMPLETE CORTEX INSTITUTIONAL RULEBOOK (TRACK 1 + v4.3 PROOF)   -->
+<!-- ======================================================================= -->
+<section class="act" id="act-design" data-label="07 · CORTEX 终版合约规则书">
+  <div class="wrap">
+    <div class="eyebrow teal">ACT 07 · TRACK 1 完整规则书 × v4.3 实证背书</div>
+    <h2 class="title">不再是纸面构想：<span class="accent-teal">双基准合约体系、二分图交割与永续三红线</span></h2>
+    <p class="lead">
+      把前面所有控制变量实验的结果收束进同一套机构级规则书。下面你可以亲自试算多代显卡的 <b>CX-CUI 性能转换与电价剥离</b>、切换 <b>二分图最小迁移交割求解器</b>，并逐条核对每项规则对应的实证编号。
+    </p>
+
+    <!-- Twin-Benchmark + Interactive CX-CUI Calculator -->
+    <div class="split-55" style="margin-bottom:24px;">
+      <div class="art-frame" style="min-height:345px;">
+        <img src="./assets/art/cortex_monolith.jpg" alt="CORTEX Dual Benchmark Architecture" />
+        <div class="art-caption">
+          <span>左：CX-HGX8 满配 8 卡高速互联训练节点 (5,840 GPU-Hrs/月) · 右：CX-CUI 多代推理篮子 (1,000 标准小时)</span>
+          <span class="chip teal">M4 实证背书</span>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+        <div>
+          <span class="chip gold">LIVE CALCULATOR · CX-CUI 跨代性能折算与电价剥离</span>
+          <h3 class="sub" style="margin-top:8px;">实时试算：H100 / H200 / B200 / B300 如何共用同一深流动性池？</h3>
+          <p style="font-size:0.83rem;color:var(--ink-2);margin-top:4px;">
+            转换系数 CF = 0.40·FP8 + 0.35·HBM带宽 + 0.25·显存容量，叠加区域电价标准化（基准 $0.08/kWh，PUE=1.25）。切换型号或拖动电价滑块实时观察标准指数价：
+          </p>
+        </div>
+        <div class="seg" id="gpu-select" style="width:100%;justify-content:space-between;">
+          <button data-gpu="H100">H100 SXM</button>
+          <button data-gpu="H200">H200 SXM</button>
+          <button class="active-teal" data-gpu="B200">B200 SXM</button>
+          <button data-gpu="B300">B300 Ultra</button>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:5px;">
+            <span style="color:var(--ink-2);">机房区域电价（吸收 ICE COIL 思路）</span>
+            <b id="cui-elec-val" style="font-family:var(--mono);color:var(--gold);">$0.09 / kWh</b>
+          </div>
+          <input type="range" id="elec-slider" class="calc-slider" min="0.04" max="0.16" step="0.01" value="0.09" />
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--ink-3);">
+            <span>北欧水电 $0.04</span><span>全球基准 $0.08</span><span>北美高峰 $0.16</span>
+          </div>
+        </div>
+        <div class="hairline-grid" style="grid-template-columns:repeat(4,1fr);text-align:center;">
+          <div class="hairline-cell" style="padding:10px 6px;"><div style="font-size:0.7rem;color:var(--ink-3);">原始租金</div><div id="cui-raw" style="font-family:var(--mono);font-weight:700;">$5.20/hr</div></div>
+          <div class="hairline-cell" style="padding:10px 6px;"><div style="font-size:0.7rem;color:var(--ink-3);">电价剥离</div><div id="cui-adj" style="font-family:var(--mono);font-weight:700;color:var(--gold);">-$0.013</div></div>
+          <div class="hairline-cell" style="padding:10px 6px;"><div style="font-size:0.7rem;color:var(--ink-3);">转换系数 CF</div><div id="cui-cf" style="font-family:var(--mono);font-weight:700;color:var(--teal);">2.34×</div></div>
+          <div class="hairline-cell" style="padding:10px 6px;background:var(--teal-soft);"><div style="font-size:0.7rem;color:var(--teal);">标准指数价</div><div id="cui-out" style="font-family:var(--mono);font-weight:700;color:var(--ink);">$2.22</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Bipartite Minimum-Migration Delivery Solver -->
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <span class="chip teal">INTERACTIVE SOLVER · 极端缺卡期 EFP + 二分图最小迁移交割</span>
+          <h3 class="sub" style="margin-top:6px;">95% 常规月用 21 日亚式纯现金；极端缺卡期用二分图规划把跨云搬迁压至零</h3>
+        </div>
+        <div class="seg" id="bp-seg">
+          <button class="active-rust" data-bp="rand">传统随机抽签配对</button>
+          <button data-bp="opt">CORTEX 二分图最优匹配</button>
+        </div>
+      </div>
+      <svg id="bipartite-svg" viewBox="0 0 920 220"></svg>
+      <div id="bp-msg" style="margin-top:8px;font-size:0.86rem;text-align:center;"></div>
+    </div>
+
+    <!-- Complete Clause-to-Empirical-Evidence Mapping Table -->
+    <div class="stage" style="margin-bottom:0;">
+      <div class="stage-head" style="margin-bottom:12px;">
+        <div>
+          <span class="chip gold">RULEBOOK × EMPIRICAL PROOF · 终版条款—实证编号全映射</span>
+          <h3 class="sub" style="margin-top:6px;">八项核心规则、对应实证编号（DFB / M1–M5）与诚实边界</h3>
+        </div>
+      </div>
+      <div class="ledger-wrap">
+        <table class="master-comp">
+          <thead>
+            <tr>
+              <th style="width:14%;">制度维度</th>
+              <th style="width:24%;" class="col-cortex">CORTEX 终版条款</th>
+              <th style="width:10%;">实证编号</th>
+              <th style="width:30%;">v4.3 实证定量背书（LLM + 5 种子离线）</th>
+              <th style="width:22%;">实施前提与残余边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>双基准标的</b></td>
+              <td class="col-cortex"><b>CX-HGX8</b> 满配 8 卡训练节点 + <b>CX-CUI</b> 季度 CF_g 折算推理篮子（剥离电价）</td>
+              <td><span class="chip teal">M4</span></td>
+              <td>拆代使成交 -39.3%、价差 +34.0%；粗暴合并致误差放大 8.0 倍、2 家云厂破产（-$40.80M）</td>
+              <td>CF_g 须提前 90 天公告并由独立基准委员会审定</td>
+            </tr>
+            <tr>
+              <td><b>期限与组合簿</b></td>
+              <td class="col-cortex"><b>近 2 连月 + 远 8 季月</b>，配套原生 Spread / Strip 组合簿与保证金抵扣</td>
+              <td><span class="chip gold">M1</span></td>
+              <td>36 连月使成交 -50.1%、跨期簿 -70.9%、远端死水 52.7%、逼空猎手扭亏为盈 +$2.49M</td>
+              <td>待全市场日均成交跃升至数万手后再按需加密远端</td>
+            </tr>
+            <tr>
+              <td><b>实业抵押回购</b></td>
+              <td class="col-cortex">认证算力仓单抵 50% IM（审慎折扣率）+ <b>5.83% VM 变动保证金回购池</b></td>
+              <td><span class="chip teal">M2</span></td>
+              <td>高杠杆云厂破产率 100% → <b>0%</b>，价差 -13.7%，强平 -75%，清算所 $0 穿仓损耗</td>
+              <td>严禁放松至 95% 折扣/0 缓冲（loose 组反弹至 60% 破产）</td>
+            </tr>
+            <tr>
+              <td><b>持仓透明度</b></td>
+              <td class="col-cortex"><b>T+3 滞后、按板块汇总匿名 COT</b>（交易所内部 T+0 实时稽查）</td>
+              <td><span class="chip gold">M3</span></td>
+              <td>T+0 实时使猎手夏普 -0.64→+1.84 抽血 $10.51M；完全黑箱致做市盈利 -60.5%</td>
+              <td>须严格隔离内部风控权限与对外披露窗口</td>
+            </tr>
+            <tr>
+              <td><b>四支柱预言机</b></td>
+              <td class="col-cortex">实单优先 + 云巨头/长约并轨 + <b>单商 20% 封顶 + 3×MAD + $120k/日罚金 + 15% 限仓</b></td>
+              <td><span class="chip rust">M5</span></td>
+              <td>弱治理 15/78 自主砸盘（-895.7 bps）；四支柱实现 <b>0/78 自主威慑</b>、强制对抗压降 99.985%</td>
+              <td><b>残余盲区：</b>统计滤器难识隐蔽物理扣卡，须叠链下功耗/利用率审计</td>
+            </tr>
+            <tr>
+              <td><b>费率与风控</b></td>
+              <td class="col-cortex"><b>Maker -0.5 bps 返佣 / Taker +2.0 bps</b> + 危机梯度降温与 Velocity Logic</td>
+              <td><span class="chip teal">DFB 账本</span></td>
+              <td>3 家做市商净盈利 +$5.17M（回撤 ≤3.4%），费用池 $400.4k，准备金 $5.10M，主力 M1 零停牌</td>
+              <td>直接反驳 CME 约 30 bps 高费率必要性</td>
+            </tr>
+            <tr>
+              <td><b>交割与永续红线</b></td>
+              <td class="col-cortex">常规月 <b>21 日亚式纯现金</b> + 极端期 EFP/二分图；永续守<b>三红线</b>（8h ≤0.15% / Mark Price / 风险池物理隔离+≤5×杠杆）</td>
+              <td><span class="chip">结算 / Track 1</span></td>
+              <td>5 日均价将 48 次到期收敛偏差压缩 47.8%（4.54¢）；21 日亚式进一步平滑离散度至 $1.150</td>
+              <td>永续仅作独立沙盒试点，严禁与定期期货共享风险池</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- ACT 8 · 7 HIGH-RES EMPIRICAL FIGURES GALLERY + FULL PDF DOWNLOAD        -->
+<!-- ======================================================================= -->
+<section class="act" id="act-gallery" data-label="08 · 实证图库与完整报告" style="padding-bottom:124px;">
+  <div class="wrap">
+    <div class="eyebrow">ACT 08 · 高清实证图库与完整资料下载</div>
+    <h2 class="title">全部七张 300-DPI 实证高清图：<span class="accent-gold">点击任意图表放大细看</span></h2>
+    <p class="lead">
+      所有静态高清图表与完整中文 PDF 报告都已预生成并托管在仓库静态目录下，支持直接查看、放大核对或一键下载。
+    </p>
+
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="fig-card" data-src="./figures/fig1_dfb_vs_nodfb_real_economy.png" data-cap="图 1 · 核心因果识别（DFB vs No-DFB）：现货尾部削平、内生蛛网产能与 AI 实验室零破产">
+        <img src="./figures/fig1_dfb_vs_nodfb_real_economy.png" alt="Fig 1 DFB vs No-DFB" loading="lazy" />
+        <div class="fig-card-meta"><b>图 1 · DFB 实体供需稳定效应</b><span>现货削峰 -37.7% · AI Lab 破产 3/4→0/4</span></div>
+      </div>
+      <div class="fig-card" data-src="./figures/fig2_m1_m4_liquidity_and_multigen.png" data-cap="图 2 · M1 期限挂牌密度（36 连月 vs 2+8 季月）与 M4 跨代合约三角检验">
+        <img src="./figures/fig2_m1_m4_liquidity_and_multigen.png" alt="Fig 2 M1 and M4" loading="lazy" />
+        <div class="fig-card-meta"><b>图 2 · M1 期限密度 & M4 跨代三角</b><span>36 连月量腰斩 · 粗暴合并误差 8.0×</span></div>
+      </div>
+      <div class="fig-card" data-src="./figures/fig3_m2_warehouse_collateral_ladder.png" data-cap="图 3 · M2 实业仓单抵押四点非单调阶梯（none → im_only → im_plus_vm_repo → loose）">
+        <img src="./figures/fig3_m2_warehouse_collateral_ladder.png" alt="Fig 3 M2 Collateral Ladder" loading="lazy" />
+        <div class="fig-card-meta"><b>图 3 · M2 仓单抵押四点阶梯</b><span>IM+VM 回购 0 破产 · loose 道德风险回退</span></div>
+      </div>
+      <div class="fig-card" data-src="./figures/fig4_m3_cot_transparency_ablation.png" data-cap="图 4 · M3 COT 持仓披露三点消融（realtime vs delayed_3d vs opaque）">
+        <img src="./figures/fig4_m3_cot_transparency_ablation.png" alt="Fig 4 M3 COT Ablation" loading="lazy" />
+        <div class="fig-card-meta"><b>图 4 · M3 COT 持仓披露消融</b><span>实时猎手夏普 +1.84 · 黑箱做市 -60.5%</span></div>
+      </div>
+      <div class="fig-card" data-src="./figures/fig5_m5_giant_manipulation_governance.png" data-cap="图 5 · M5 云巨头垄断操纵压力测试（弱治理自主砸盘 vs CORTEX 四支柱 0/78 自主威慑）">
+        <img src="./figures/fig5_m5_giant_manipulation_governance.png" alt="Fig 5 M5 Manipulation" loading="lazy" />
+        <div class="fig-card-meta"><b>图 5 · M5 云巨头操纵与四支柱治理</b><span>弱治理 -895.7 bps · 四支柱 0/78 威慑</span></div>
+      </div>
+      <div class="fig-card" data-src="./figures/fig6_micro_ecology_and_cot.png" data-cap="图 6 · 微观生态分化（60 散户六原型、155 次战略放风信誉反转）与 DeepSeek-R1 思维链解剖">
+        <img src="./figures/fig6_micro_ecology_and_cot.png" alt="Fig 6 Micro Ecology & CoT" loading="lazy" />
+        <div class="fig-card-meta"><b>图 6 · 微观生态与思维链解剖</b><span>155 次放风信誉反转 · 1.49 亿推理 tokens</span></div>
+      </div>
+    </div>
+
+    <div class="split-45" style="align-items:center;">
+      <div class="fig-card" data-src="./figures/fig7_ifrs9_five_phase_and_ledger.png" data-cap="图 7 · 五阶段周期演化、v4.3 新口径 IFRS 9 最小方差回归、48 次到期平滑与交易所/做市商财务账本">
+        <img src="./figures/fig7_ifrs9_five_phase_and_ledger.png" alt="Fig 7 IFRS 9 & Ledger" loading="lazy" />
+        <div class="fig-card-meta"><b>图 7 · 五阶段周期、新口径 IFRS 9 与做市商账本</b><span>Q1/Q2 R² 85–87% · 3 做市商净盈 +$5.17M</span></div>
+      </div>
+
+      <div class="panel" style="border-color:var(--gold-line);padding:28px;">
+        <span class="chip gold">COMPLETE DELIVERABLES · 项目完整文档</span>
+        <h3 class="sub" style="font-size:1.4rem;margin:10px 0;">下载 18 页完整中文研究报告（PDF）</h3>
+        <p style="font-size:0.88rem;color:var(--ink-2);margin-bottom:18px;">
+          包含 Track 1 全球方案深度对标与双基准合约完整公式书、Track 2 全部 12 组 DeepSeek-R1 与 65 组五种子离线实证表、19 家机构完整账本、155 次战略放风、DeepSeek-R1 原始思维链摘录、新口径 IFRS 9 回归以及诚实边界披露。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a class="btn-gold" href="./report.pdf" target="_blank" rel="noopener">↓ 下载完整报告 report.pdf</a>
+          <a class="btn-outline" href="https://github.com/Mai-Xu/QuantProject-CORTEX" target="_blank" rel="noopener">访问 GitHub 公开仓库 ↗</a>
+          <a class="btn-outline" href="#act-hero">↺ 回到顶部</a>
+        </div>
+        <div style="margin-top:18px;font-family:var(--mono);font-size:0.75rem;color:var(--ink-3);">
+          CORTEX QUANTITATIVE RESEARCH · STATIC GITHUB PAGES EDITION · ALL DATA PRE-BAKED &amp; AUDIT-VERIFIED
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Bottom Minimal Chapter Rail -->
+<nav class="dock" aria-label="章节导航">
+  <button class="dock-item active" data-target="act-hero">序幕</button>
+  <button class="dock-item" data-target="act-origin">痛点对标</button>
+  <button class="dock-item" data-target="act-sandbox">84智能体</button>
+  <button class="dock-item" data-target="act-macro">实体稳定</button>
+  <button class="dock-item" data-target="act-lab">M1–M5实验</button>
+  <button class="dock-item" data-target="act-micro">微观账本</button>
+  <button class="dock-item" data-target="act-cot">思维链</button>
+  <button class="dock-item" data-target="act-design">终版规则</button>
+  <button class="dock-item" data-target="act-gallery">图库PDF</button>
+</nav>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="高清图表预览">
+  <img id="lightbox-img" src="" alt="Preview" />
+  <div id="lightbox-cap"></div>
+</div>
+
+<!-- Local self-contained scripts (zero CDN dependency!) -->
+<script src="./assets/vendor/three.min.js"></script>
+<script src="./assets/data.js"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>
