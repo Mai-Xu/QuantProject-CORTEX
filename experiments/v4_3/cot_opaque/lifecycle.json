@@ -1,0 +1,454 @@
+[
+  {
+    "day_idx": 30,
+    "date": "2023-02-13",
+    "event": "ONBOARD",
+    "agent_id": "ARB_SPREAD_A",
+    "role": "ARBITRAGEUR",
+    "reason": "stage1_liq(vol=511,oi=6010)"
+  },
+  {
+    "day_idx": 30,
+    "date": "2023-02-13",
+    "event": "ONBOARD",
+    "agent_id": "CTA_TREND_FAST",
+    "role": "CTA",
+    "reason": "stage1_liq(vol=511,oi=6010)"
+  },
+  {
+    "day_idx": 30,
+    "date": "2023-02-13",
+    "event": "ONBOARD",
+    "agent_id": "LAB_INFERENCE",
+    "role": "AI_LAB",
+    "reason": "stage1_liq(vol=511,oi=6010)"
+  },
+  {
+    "day_idx": 30,
+    "date": "2023-02-13",
+    "event": "ONBOARD",
+    "agent_id": "LAB_OPEN",
+    "role": "AI_LAB",
+    "reason": "stage1_liq(vol=511,oi=6010)"
+  },
+  {
+    "day_idx": 30,
+    "date": "2023-02-13",
+    "event": "ONBOARD",
+    "agent_id": "MM_GAMMA",
+    "role": "MARKET_MAKER",
+    "reason": "stage1_liq(vol=511,oi=6010)"
+  },
+  {
+    "day_idx": 30,
+    "date": "2023-02-13",
+    "event": "ONBOARD",
+    "agent_id": "NC_GIANT_LOW",
+    "role": "NEOCLOUD",
+    "reason": "stage1_liq(vol=511,oi=6010)"
+  },
+  {
+    "day_idx": 30,
+    "date": "2023-02-13",
+    "event": "ONBOARD",
+    "agent_id": "NC_SPEC_SMALL",
+    "role": "NEOCLOUD",
+    "reason": "stage1_liq(vol=511,oi=6010)"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_03",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_04",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_13",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_14",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_23",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_24",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_33",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_34",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_43",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_44",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_53",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 32,
+    "date": "2023-02-15",
+    "event": "ONBOARD",
+    "agent_id": "RTL_54",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_1"
+  },
+  {
+    "day_idx": 85,
+    "date": "2023-05-01",
+    "event": "ONBOARD",
+    "agent_id": "ARB_SPREAD_B",
+    "role": "ARBITRAGEUR",
+    "reason": "stage2_mature(vol=909,oi=9530)"
+  },
+  {
+    "day_idx": 85,
+    "date": "2023-05-01",
+    "event": "ONBOARD",
+    "agent_id": "CTA_TREND_SLOW",
+    "role": "CTA",
+    "reason": "stage2_mature(vol=909,oi=9530)"
+  },
+  {
+    "day_idx": 85,
+    "date": "2023-05-01",
+    "event": "ONBOARD",
+    "agent_id": "FUND_MACRO_B",
+    "role": "MACRO_FUND",
+    "reason": "stage2_mature(vol=909,oi=9530)"
+  },
+  {
+    "day_idx": 85,
+    "date": "2023-05-01",
+    "event": "ONBOARD",
+    "agent_id": "PREDATOR_APEX",
+    "role": "PREDATOR",
+    "reason": "stage2_mature(vol=909,oi=9530)"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_05",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_06",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_07",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_15",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_16",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_17",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_25",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_26",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_27",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_35",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_36",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_37",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_45",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_46",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_47",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_55",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_56",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 140,
+    "date": "2023-07-17",
+    "event": "ONBOARD",
+    "agent_id": "RTL_57",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_2"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_08",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_09",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_18",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_19",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_28",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_29",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_38",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_39",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_48",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_49",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_58",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 245,
+    "date": "2023-12-11",
+    "event": "ONBOARD",
+    "agent_id": "RTL_59",
+    "role": "RETAIL",
+    "reason": "retail_viral_wave_3"
+  },
+  {
+    "day_idx": 335,
+    "date": "2024-04-15",
+    "event": "LP_REDEMPTION",
+    "agent_id": "CTA_TREND_FAST",
+    "role": "CTA"
+  },
+  {
+    "day_idx": 972,
+    "date": "2026-09-23",
+    "event": "COVENANT_BREACH",
+    "agent_id": "NC_LEV_HIGH",
+    "role": "NEOCLOUD"
+  },
+  {
+    "day_idx": 987,
+    "date": "2026-10-14",
+    "event": "BRIDGE_RESCUE",
+    "agent_id": "NC_LEV_HIGH",
+    "role": "NEOCLOUD"
+  },
+  {
+    "day_idx": 1002,
+    "date": "2026-11-04",
+    "event": "INSOLVENCY",
+    "agent_id": "NC_LEV_HIGH",
+    "role": "NEOCLOUD"
+  }
+]

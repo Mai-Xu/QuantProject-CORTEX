@@ -2,6 +2,8 @@
 
 - **交互式项目展示页（GitHub Pages）**：https://mai-xu.github.io/QuantProject-CORTEX/
 - **完整中文研究报告（PDF）**：[`report.pdf`](./report.pdf)（18 页完整版，含 Track 1 全球对标与规则书 + Track 2 v4.3 全量实证）
+- **仿真交易所代码与复现指南**：[`sim/`](./sim/) · [`sim/REPRODUCE.md`](./sim/REPRODUCE.md)
+- **v3 + v4.3 完整交易日志与 LLM 思考轨迹**：[`experiments/`](./experiments/) · [`experiments/README.md`](./experiments/README.md)
 
 ---
 
@@ -10,8 +12,8 @@
 AI 训练与推理集群已形成千亿美元级别的资本开支周期，但 GPU 算力叠加了**不可储存、18–24 个月高速折旧、集群拓扑与区域电价异质**三重特征，导致算力期货的合约设计远比传统大宗商品复杂。因此，我们希望设计CORTEX期货交易所（COmpute Resource Trade Exchange），使用GPU合约帮助厂商套期保值，同时借助LLM技术进行高度仿真的市场运行模拟。
 
 本项目整合两条主线：
-1. **Track 1 · 行业对标与机构级规则书**：拆解 CME `GPU1/GPU2`（CFTC 延审至 2027-01-08）、ICE `OCPI/COIL`、Bitnomial × Luxor 哈希率期货与永续架构的结构性短板，提出按经济学可替代性解耦的 **双基准合约体系（`CX-HGX8` 满配 8 卡训练节点 + `CX-CUI` 季度性能折算推理篮子）**、四位一体反操纵现货预言机、常规 21 日亚式纯现金 + 极端期 EFP/二分图最小迁移交割，以及永续合约三条红线。
-2. **Track 2 · CORTEX CX-SIM v4.3 多智能体控制变量实证**：在包含 84 个异质主体（4 家算力云厂、4 家 AI 实验室、2 家宏观基金、2 家 CTA、1 家逼空猎手、3 家套利、3 家做市商、2 名危机风控官、3 位 LLM KOL 及 60 名行为散户）的 1,044 交易日（2023–2026）全匿名盲盒沙盒中，由 DeepSeek-R1 驱动全部战略决策，完成 **12 组全量 LLM 控制变量实验**（13,906 次唤醒、1.49 亿思维链 tokens、0 次规则降级、0 笔微美元守恒误差、**12/12 严格逐位重放审计通过**）与 **65 组五随机种子离线稳健性检验**。
+1. **Track 1 · 行业对标与机构级规则书**：拆解 CME `GPU1/GPU2`（CFTC 延审至 2027-01-08）、ICE `OCPI/COIL`、Bitnomial × Luxor 哈希率期货与永续架构的结构性短板，提出按经济学可替代性解耦的 **双基准合约体系（`CX-HGX8` 满配 8 卡训练节点 + `CX-CUI` 季度性能折算推理篮子）**、四支柱反操纵现货预言机、常规 21 日亚式纯现金 + 极端期 EFP/二分图最小迁移交割，以及永续合约三条红线。
+2. **Track 2 · CORTEX CX-SIM v4.3 多智能体控制变量实证**：在包含 84 个异质主体（4 家算力云厂、4 家 AI 实验室、2 家宏观基金、2 家 CTA、1 家逼空猎手、3 家套利、3 家做市商、2 名危机风控官、3 位 LLM KOL 及 60 名行为散户）的 1,044 交易日（2023–2026）全匿名盲盒沙盒中，由 DeepSeek-R1 驱动全部战略决策，完成 **12 组全量 LLM 控制变量实验**（13,906 次唤醒、1.49 亿思维链 tokens、0 次规则降级、0 笔微美元守恒误差、**12/12 严格逐位重放审计通过**）与 **65 组五随机种子离线稳健性检验**，并附带 **v3 同条件双模型对照（DeepSeek-Flash V4.1 vs DeepSeek-R1）**。
 
 ---
 
@@ -29,21 +31,67 @@ AI 训练与推理集群已形成千亿美元级别的资本开支周期，但 G
 
 ---
 
-## 仓库目录结构（纯静态托管安全版）
+## 快速上手与复现（支持零成本重放 + 自定义 API Key）
+
+完整操作步骤请见 **[`sim/REPRODUCE.md`](./sim/REPRODUCE.md)**。
+
+### 1. 安装仿真引擎与运行测试
+
+```bash
+cd sim
+pip install -e ".[llm,dev]"
+pytest -q
+```
+
+### 2. 零 API 成本逐位复现归档实验（\$0）
+
+直接重放仓库内归档的 12 组 v4.3 决策，验证订单簿成交、现货价格与微美元零误差：
+
+```bash
+python scripts/replay_archived_run.py --arm baseline_dfb
+python scripts/replay_archived_run.py --all
+```
+
+### 3. 接入你自己的大模型供应商与 API Key（BYOK）
+
+复制 `sim/.env.example` 为 `sim/.env`（已被 `.gitignore` 忽略），填入任意 OpenAI 兼容供应商（DeepSeek / OpenAI / OpenRouter / SiliconFlow / 本地 Ollama / vLLM / LM Studio）的接口与密钥：
+
+```dotenv
+CORTEX_LLM_API_KEY=your-api-key-here
+CORTEX_LLM_BASE_URL=https://api.deepseek.com/v1
+CORTEX_LLM_MODEL=deepseek-reasoner
+CORTEX_LLM_CONCURRENCY=4
+```
+
+先跑低成本 Pilot 冒烟测试（约 30 次调用），确认无误后再跑完整 1,044 交易日仿真：
+
+```bash
+python scripts/run_v4_3_llm_simulation.py --arm baseline_dfb --mode pilot --concurrency 4 --save-transcript
+python scripts/run_v4_3_llm_simulation.py --arm manip_cortex_gov --mode full --concurrency 4 --save-transcript
+```
+
+---
+
+## 仓库目录结构
 
 ```text
 QuantProject-CORTEX/
-├── index.html          # 交互式项目展示页入口（GitHub Pages 主页）
-├── report.pdf          # 完整中文研究报告 PDF（XeLaTeX 编译，含全部 7 张高清图）
-├── assets/
-│   ├── style.css       # 暗黑编辑风响应式样式表（无外部 CDN 依赖）
-│   ├── app.js          # WebGL 3D 远期曲面、动态回放、M1–M5 实验室与 CoT 解剖引擎
-│   ├── data.js         # 预生成的 v4.3 脱敏实验汇总数据（135 KB）
-│   ├── vendor/         # 本地打包的 Three.js / GSAP 库
-│   └── art/            # 8 张定制架构概念插画（含 Nano Banana 专题配图）
-├── figures/            # 7 张 300-DPI 静态实证高清图表（fig1–fig7）
+├── index.html              # GitHub Pages 交互式展示页入口
+├── report.pdf              # 18 页完整中文研究报告 PDF
+├── assets/                 # 展示页静态样式、交互脚本、脱敏汇总数据与 Nano Banana 概念图
+├── figures/                # 7 张 300-DPI 静态实证高清图表（fig1–fig7）
+├── sim/                    # 完整脱敏版 CORTEX v4.3 交易所与多智能体仿真系统
+│   ├── .env.example        # 自定义大模型供应商与 API Key 配置模板（BYOK）
+│   ├── REPRODUCE.md        # 零成本重放与 BYOK 完整复现指南
+│   ├── src/cortex_sim/     # 26 个核心引擎、撮合簿、84 智能体、宏观与预言机模块
+│   ├── scripts/            # 仿真启动器、ReplayOracle 校验器与轨迹还原工具
+│   └── tests/              # 12 套自动化单元测试
+├── experiments/            # 归档实验数据与完整 LLM 轨迹（仅含 v3 与 v4.3）
+│   ├── README.md           # 数据字典与 Python 读取示例
+│   ├── v3/                 # v3 双模型对照（DeepSeek-Flash vs DeepSeek-R1 完整日志与轨迹）
+│   └── v4_3/               # v4.3 全 12 组交易/账本/决策/重放缓存 + 8 组旗舰完整 LLM 轨迹 + 65 组离线矩阵
 ├── README.md
 └── LICENSE
 ```
 
-> **隐私与安全说明**：本公开仓库仅包含静态展示网页、脱敏汇总数据、高清图表与最终 PDF 报告，不包含任何身份凭证、运行日志或超大规模原始流水文件。
+> **隐私与安全说明**：本公开仓库已剔除全部私密登录凭证、API Key、校园代理脚本与本机路径，所有归档实验均支持独立核验与自由复现。

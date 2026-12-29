@@ -1,0 +1,19 @@
+{
+  "total_requests": 1172,
+  "local_disk_cache_hits": 0,
+  "api_calls": 1197,
+  "fallbacks": 0,
+  "invalid_responses": 25,
+  "usage_missing_responses": 0,
+  "replayed_cache_calls": 0,
+  "prompt_tokens": 13835283,
+  "cached_tokens": 5248256,
+  "cache_write_tokens": 0,
+  "uncached_input_tokens": 8587027,
+  "provider_cache_hit_rate_pct": 37.93,
+  "completion_tokens": 13691347,
+  "reasoning_tokens": 12995293,
+  "estimated_cost_usd": 8.3017,
+  "estimated_cost_without_cache_usd": 9.6242,
+  "estimated_savings_usd": 1.3226
+}
