@@ -209,10 +209,10 @@ section.act:first-child { border-top: none; }
 .eyebrow.rust::before { background: var(--rust); }
 
 h1.display {
-  font-size: clamp(2.45rem, 5.1vw, 4.45rem);
+  font-size: clamp(2.1rem, 4.1vw, 3.65rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.024em;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
   color: var(--ink);
   margin-bottom: 20px;
 }
@@ -346,7 +346,7 @@ h3.sub {
 /* Hero */
 #act-hero {
   min-height: 100vh;
-  padding: 96px 28px 86px;
+  padding: 96px 28px 118px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -373,7 +373,7 @@ h3.sub {
     linear-gradient(90deg, rgba(10,13,18,0.96) 0%, rgba(10,13,18,0.82) 48%, rgba(10,13,18,0.28) 78%, rgba(10,13,18,0.62) 100%),
     linear-gradient(180deg, rgba(10,13,18,0.58) 0%, transparent 25%, transparent 72%, #0A0D12 100%);
 }
-.hero-content { position: relative; z-index: 2; max-width: 790px; }
+.hero-content { position: relative; z-index: 2; max-width: 860px; }
 
 .hero-metrics {
   display: grid;
@@ -633,7 +633,7 @@ table.master-comp th.col-cortex, table.master-comp td.col-cortex {
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 .fig-card:hover { transform: translateY(-3px); border-color: var(--teal-line); }
-.fig-card img { width: 100%; aspect-ratio: 16 / 10.5; object-fit: cover; background: #fff; display: block; }
+.fig-card img { width: 100%; aspect-ratio: 16 / 10.5; object-fit: contain; padding: 6px; background: #fff; display: block; }
 .fig-card-meta { padding: 12px 14px; }
 .fig-card-meta b { font-size: 0.88rem; display: block; margin-bottom: 3px; color: var(--ink); }
 .fig-card-meta span { font-size: 0.78rem; color: var(--ink-3); }

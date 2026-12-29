@@ -1379,16 +1379,15 @@
         { y: 178, name: 'NC_SPEC_SMALL', sub: '可用仓单：北欧 C 区' },
       ];
       const edges = opt
-        ? [[0, 0, '$0 原位零迁移', '#6DA8B5'], [1, 1, '$0 原位零迁移', '#6DA8B5'], [2, 2, '$0 原位零迁移', '#6DA8B5']]
-        : [[0, 2, '跨洲迁移 $420k', '#C47474'], [1, 0, '跨云出口 $310k', '#C47474'], [2, 1, '跨洲迁移 $385k', '#C47474']];
+        ? [[0, 0, '$0 原位零迁移', '#6DA8B5', 460, 36], [1, 1, '$0 原位零迁移', '#6DA8B5', 460, 102], [2, 2, '$0 原位零迁移', '#6DA8B5', 460, 168]]
+        : [[0, 2, '跨洲迁移 $420k', '#C47474', 515, 148], [1, 0, '跨云出口 $310k', '#C47474', 415, 62], [2, 1, '跨洲迁移 $385k', '#C47474', 415, 178]];
 
       svg.innerHTML = `
-        ${edges.map(([bi, si, lbl, col]) => {
+        ${edges.map(([bi, si, lbl, col, mx, my]) => {
           const y1 = buyers[bi].y, y2 = sellers[si].y;
-          const mx = 460, my = (y1 + y2) / 2 - (opt ? 10 : (bi === 1 ? -14 : 8));
           return `
             <path d="M 275 ${y1} C 380 ${y1}, 540 ${y2}, 645 ${y2}" fill="none" stroke="${col}" stroke-width="${opt ? 2.6 : 2.1}" stroke-dasharray="${opt ? '' : '6 4'}" opacity="0.9"/>
-            <rect x="${mx - 62}" y="${my - 11}" width="124" height="20" rx="10" fill="#0A0D12" stroke="${col}" stroke-width="0.9"/>
+            <rect x="${mx - 64}" y="${my - 11}" width="128" height="20" rx="10" fill="#0A0D12" stroke="${col}" stroke-width="0.9"/>
             <text x="${mx}" y="${my + 3}" text-anchor="middle" fill="${col}" font-size="11" font-family="var(--mono)">${lbl}</text>
           `;
         }).join('')}
