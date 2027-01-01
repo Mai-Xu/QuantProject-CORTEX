@@ -18,6 +18,7 @@ from ..types import (
     StrategyDirective,
     TENOR_SLOTS,
     distribute_bucket_weights,
+    resolve_spread_targets_to_slots,
     usd_to_micro,
 )
 from .base import BaseAgent
@@ -152,10 +153,9 @@ class MacroFundAgent(BaseAgent):
             if not sp_targets and abs(self.directive.curve_slope_bet) > 0.12 and self.enable_native_spreads:
                 sb = -self.directive.curve_slope_bet
                 sp_targets = {"M1-M2": sb * 0.45, "M2-Q1": sb * 0.35, "Q1-Q2": sb * 0.20}
-            for pair_id, nslot, fslot in SPREAD_PAIRS:
-                sig_sp = float(sp_targets.get(pair_id, 0.0))
-                if abs(sig_sp) >= 0.05 and nslot in target_by_slot and fslot in target_by_slot:
-                    # v4.3 P1 FIX: Butterfly/spread overshoot take-profit guard prevents 21-day blind Q1 pile-in!
+            for nslot, fslot, sig_sp in resolve_spread_targets_to_slots(sp_targets, active_slots, suite_weights=suite_w):
+                if abs(sig_sp) >= 0.03 and nslot in target_by_slot and fslot in target_by_slot:
+                    # v4.3 P1 FIX: Butterfly/spread overshoot take-profit guard prevents 21-day blind pile-in!
                     if self.v43_realism:
                         nsym = snap.slot_to_symbol.get(nslot)
                         fsym = snap.slot_to_symbol.get(fslot)

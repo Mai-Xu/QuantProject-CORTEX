@@ -255,11 +255,11 @@
   // 3. ACT 2: HOTSPOT DIORAMA + 3-TIER PROMPT SANDWICH
   // =========================================================================
   const DIORAMA_INFO = {
-    nc: { title: '4 家算力云厂（Neocloud 卖方套保）', badge: 'DeepSeek-R1 · 3,833 次全组决策', desc: '差异化杠杆：高杠杆激进扩张型（NC_LEV_HIGH）、稳健中型（NC_MID_CONS）、35% 份额低杠杆云巨头（NC_GIANT_LOW）与中小专精云厂（NC_SPEC_SMALL）。自主决定套保率、期限权重、资本开支乘数与公开表态。' },
-    lab: { title: '4 家 AI 实验室（算力买方套保）', badge: 'DeepSeek-R1 · 3,699 次全组决策', desc: '覆盖前沿大模型（LAB_FRONTIER）、推理服务（LAB_INFERENCE）、开源社区（LAB_OPEN）与视频多模态（LAB_VIDEO）。面临下游 API 价格传导（r=0.9179）与周期缺卡生存压力。' },
-    mm: { title: '3 家竞争性做市商 + 3 家跨期/基差套利', badge: '快层连续限价簿核心流动性引擎', desc: '低费率返佣（Maker -0.5 / Taker +2.0 bps）下持续双边报价并打通原生 Spread 组合簿。在 DFB 基准中 3 家做市商净盈 +$5.17M，最大回撤不超 3.4%。' },
-    fund: { title: '2 家宏观对冲基金 + 2 家趋势 CTA', badge: '均耗 18,283 思维链 tokens', desc: '跨越 1,044 天捕捉产能周期、利率变动与算法效率冲击；在 12 组实验中思考深度居全市场首位（96.7% 算力用于内部推演）。' },
-    pred: { title: '1 家机会主义逼空猎手（PREDATOR_APEX）', badge: '82.8% 隐身下单 · COT 敏锐猎手', desc: '盯防近月空头拥挤度与纯现金追保弱点。在实时 COT 组夏普飙至 +1.84 抽血套保方 $10.51M；在 T+3 延迟披露与仓单回购保护下被有效牵制。' },
+    nc: { title: '4 家算力云厂（Neocloud 卖方套保）', badge: 'DeepSeek-R1 · 3,801 次全组决策', desc: '差异化杠杆：高杠杆激进扩张型（NC_LEV_HIGH）、稳健中型（NC_MID_CONS）、35% 份额低杠杆云巨头（NC_GIANT_LOW）与中小专精云厂（NC_SPEC_SMALL）。自主决定套保率、期限权重、资本开支乘数与公开表态。' },
+    lab: { title: '4 家 AI 实验室（算力买方套保）', badge: 'DeepSeek-R1 · 3,751 次全组决策', desc: '覆盖前沿大模型（LAB_FRONTIER）、推理服务（LAB_INFERENCE）、开源社区（LAB_OPEN）与视频多模态（LAB_VIDEO）。面临下游 API 价格传导（r=0.9104）与周期缺卡生存压力。' },
+    mm: { title: '3 家竞争性做市商 + 3 家跨期/基差套利', badge: '快层连续限价簿核心流动性引擎', desc: '低费率返佣（Maker -0.5 / Taker +2.0 bps）下持续双边报价并打通原生 Spread 组合簿。在 DFB 基准中 3 家做市商净盈 +$5.66M，最大回撤不超 2.72%。' },
+    fund: { title: '2 家宏观对冲基金 + 2 家趋势 CTA', badge: '均耗 21,733 思维链 tokens', desc: '跨越 1,044 天捕捉产能周期、利率变动与算法效率冲击；在 12 组实验中思考深度居全市场首位（97.1% 算力用于内部推演）。' },
+    pred: { title: '1 家机会主义逼空猎手（PREDATOR_APEX）', badge: '44.0% 冰山隐身 · COT 敏锐猎手', desc: '盯防近月空头拥挤度与纯现金追保弱点。在完全黑箱组净亏 -$2.21M（夏普 -1.18）；在统一 15% 近月单向限仓下，即便实时 COT 组其高频逼空盈利也被压制在 +$0.42M。' },
     risk: { title: '2 名危机风控官（RISK_MM / RISK_ARB）', badge: '梯度降温 · 主力 M1 零停牌', desc: '仅在极端波动与蝶式畸变时唤醒，通过放宽报价价差、压低库存上限与精准单停失真远月合约，保住全周期主力 M1 零停牌。' },
     kol: { title: '3 位异质 LLM 舆论 KOL', badge: '101 次全市场情绪广播', desc: 'AI 超级周期多头、泡沫质疑空头与开发者技术派，将多跳新闻与谣言转化为不同传播度的社交情绪波。' },
     retail: { title: '60 名行为金融散户（六大原型）', badge: '小世界社交传染网络', desc: '包含 AI 信仰死多派、追涨杀跌派、泡沫空头派、开发者外推派、社交跟单派与定投佛系派，完整呈现均值回归与单边趋势下的盈亏分化。' },
@@ -284,15 +284,15 @@
   const TIER_CONTENT = {
     t1: {
       title: 'TIER 1 · 系统交易与司库操作手册（固定缓存前缀）',
-      code: `# CORTEX CX-SIM v4.3 Autonomous Trading & Treasury Manual\n- Strict Blind-Box Firewall (masked_v4): NO real calendar years, NO real GPU/vendor names.\n- Output 16-dim JSON directive: target_ratio, tenor_weights[M1..Q3], execution_style,\n  margin_buffer_ratio, stop_loss_pct, capex_adjustment, demand_adjustment,\n  public_statement, giant_action (M5 arms only), memory_lesson.\n- Schema validation: 144/13,906 (1.04%) auto-repaired on Retry #1, 0 rule fallbacks.`
+      code: `# CORTEX CX-SIM v4.3 Autonomous Trading & Treasury Manual\n- Strict Blind-Box Firewall (masked_v4): NO real calendar years, NO real GPU/vendor names.\n- Output 16-dim JSON directive: target_ratio, tenor_weights[M1..Q3], execution_style,\n  margin_buffer_ratio, stop_loss_pct, capex_adjustment, demand_adjustment,\n  public_statement, giant_action (M5 arms only), memory_lesson.\n- Schema validation: 23/13,866 (0.17%) auto-repaired on Retry #1, 0 rule fallbacks.`
     },
     t2: {
-      title: 'TIER 2 · 跨主体共享日频市场快照（Prompt Cache 命中率 38.3%）',
+      title: 'TIER 2 · 跨主体共享日频市场快照（Prompt Cache 命中率 41.0%）',
       code: `[MARKET] session=538 spot=1.944 r5=-24.4% r20=-24.0% rvol20=47.0% sent=-0.36\n[CURVE]  M1=2.15(+0.21) M2=2.50(+0.56) Q1=2.62(+0.68) Q2=2.22(+0.28) Q3=2.66(+0.72)\n[COT]    mode=delayed_3d | prod_net=-6,412 | cons_net=+7,120 | top2_short_near=48.2%\n[NEWS]   hop0 INDUSTRY_INSIDER cred=0.82 sev=1.00 dir=-0.92: open-weight reasoning\n         efficiency leap (-20.4% demand, +42.4% efficiency, -28.8% API pricing)`
     },
     t3: {
       title: 'TIER 3 · 机构私有账本、信贷契约与永久复盘记忆库',
-      code: `[AGENT]  id=NC_LEV_HIGH role=NEOCLOUD | collateral=warehouse_im_plus_vm_repo\n[BOOKS]  eff_hedge=0.837 (lender band 65-85%) | im_util=0.197 | op_cash=$27.5M\n[CREDIT] private_revolver=19.50% APR vs warehouse_vm_repo=5.83% APR (spread 13.67%!)\n[MEMORY] 99.84% of all 13,906 decisions write an episodic memory_lesson injected into\n         subsequent wakeups — creating genuine drawdown trauma & adaptive learning.`
+      code: `[AGENT]  id=NC_LEV_HIGH role=NEOCLOUD | collateral=warehouse_im_plus_vm_repo\n[BOOKS]  eff_hedge=0.820 (lender band 65-85%) | im_util=0.214 | op_cash=$14.9M\n[CREDIT] private_revolver=18.50% APR vs warehouse_vm_repo=5.83% APR (spread 12.67%!)\n[MEMORY] 99.89% of all 13,866 decisions write an episodic memory_lesson injected into\n         subsequent wakeups — creating genuine drawdown trauma & adaptive learning.`
     }
   };
   function initPromptSandwich() {
@@ -587,7 +587,7 @@
       const arms = [
         ['baseline_dfb', 'DFB基准'],
         ['multigen_split', 'M4拆合约'],
-        ['term_dense_monthly', 'M1 36连月'],
+        ['term_dense_monthly', 'M1 24连月'],
         ['manip_cortex_gov', 'M5四支柱'],
         ['cot_opaque', 'M3黑箱'],
         ['warehouse_im_plus_vm_repo', 'M2仓单回购'],
@@ -641,73 +641,73 @@
   // =========================================================================
   const M_LABS = {
     M1: {
-      chip: 'M1 · 期限挂牌密度（2+8 季月 vs 36 连月）',
-      title: '仿 CME 挂牌 36 连月为何适得其反？日均成交腰斩，猎手反手净赚 +$2.49M',
+      chip: 'M1 · 期限挂牌密度（2+8 季月 vs 24 连月）',
+      title: '打通全月度动态价差路由后，24 连月仍致远端死水暴涨 4.8 倍、套保精度腰斩',
       art: './assets/art/trilemma_compute.jpg',
-      artCap: '远端 12–36 个月过度细切稀释做市深度，应坚持「近 2 连月 + 远 8 季月」主干',
+      artCap: '远端 12–24 个月过度细切稀释做市深度，应坚持「近 2 连月 + 远 8 季月」主干',
       kpis: [
-        ['-50.1%', '1,271 → 634 手/日', '全市场日均成交量', 'rust'],
-        ['-70.9%', '31.9万 → 9.3万手', '原生跨期价差簿成交', 'rust'],
-        ['52.7%', '基准仅 18.2% (2.9×)', '12–24 月远端零成交率', 'rust'],
-        ['+$2.49M', '基准 -$1.20M', '逼空猎手顺势扭亏为盈', 'gold'],
+        ['-28.2%', '1,227 → 881 手/日', '全市场日均成交量', 'rust'],
+        ['-40.3%', '32.5万 → 19.4万手', '原生跨期价差簿成交', 'rust'],
+        ['45.5%', '基准仅 9.4% (4.8×)', '12–24 月远端零成交率', 'rust'],
+        ['58.5%', '基准 Q2 R² 85.9%', '24 连月远端 IFRS 9 失真', 'gold'],
       ],
-      verdict: '在 5 种子离线交叉检验中，36 连月一致复现成交量下滑 32.4%、远端死水率 60.0%、强平次数扩大 2.8 倍。规则结论：算力期货培育期严禁盲目照搬 36 连月，应先将远期流动性集中在季月合约。',
+      verdict: '在 5 种子离线交叉检验中，24 连月一致复现成交量下滑 31.4%、曲线价差走阔 +57.1%、远端死水率 59.2%、到期偏差放大 +88.3% 与强平增加 2.7 倍。规则结论：算力期货培育期应先将远期流动性集中在季月合约。',
       warn: false,
     },
     M2: {
       chip: 'M2 · 实业仓单抵押四点非单调阶梯',
-      title: '仅抵 IM 救不了高杠杆云厂；IM+VM 回购实现 0 破产，但过度宽松立刻反噬',
+      title: '剥离假保护后呈真实倒 U 型：IM+VM 回购唯一零破产，92% 宽松抵押重回破产',
       art: './assets/art/m2_collateral_vault.jpg',
-      artCap: 'Nano Banana · 物理 GPU 算力机柜通过标准仓单回购桥接清算所（5.83% vs 19.5% 私募贷）',
+      artCap: 'Nano Banana · 物理 GPU 算力机柜通过标准仓单回购桥接清算所（5.83% vs 18.5% 私募贷）',
       kpis: [
-        ['0 / 8 破产', '5 种子离线 100%→0%', 'IM+VM 仓单回购彻底救活云厂', 'teal'],
-        ['-13.7%', '$0.0575 → $0.0496', '盘口平均买卖价差收窄', 'teal'],
-        ['-75% 强平', '4 次 → 1 次 · 穿仓 $0', '清算所零穿仓兜底损耗', 'teal'],
-        ['60% 破产', 'loose 组 5 种子反弹', '95% 折扣率引发道德风险回退', 'rust'],
+        ['0 / 8 破产', '5 种子离线 80%→0%', 'IM+VM 仓单回购唯一全员存活', 'teal'],
+        ['-14.3%', '$0.0644 → $0.0552', '盘口平均买卖价差收窄', 'teal'],
+        ['+$2.90M', '0 次强平 · 0 次重组', 'NC_LEV_HIGH 借事前托底改善', 'teal'],
+        ['31 天追保', 'loose 组重回破产 -$10.45M', '92% IM / 85% MM 触发反噬', 'rust'],
       ],
-      verdict: '四点实验（none → im_only → im_plus_vm_repo → loose）验证了清晰的非单调 U 型曲线：仅开放 IM 仍令高杠杆云厂死于日度现金 VM 挤兑；叠加 5.83% 仓单 VM 回购后全面通关且 0 穿仓；但放宽至 95% 折扣率/0 缓冲后立刻引发过度杠杆与指标回退。',
+      verdict: '剥离场外假破产保护后的四点实验（none → 75% IM/50% MM → IM+5.83% VM 回购 → 92% IM/85% MM 无缓冲）呈现纯粹真实的倒 U 型：IM+VM 回购凭事前信心托底令云厂敢于维持高套保比并实现 0 破产；过度放宽至 loose 则在 LLM 端重回破产（31 天追保）且 5 种子离线追保天数暴涨 15 倍。',
       warn: false,
     },
     M3: {
-      chip: 'M3 · COT 持仓披露延迟三点消融',
-      title: '实时 T+0 给逼空猎手递上狙击雷达；完全黑箱又重创做市商，T+3 是帕累托均衡',
+      chip: 'M3 · COT 持仓披露透明度三点消融',
+      title: '黑箱彻底冻死猎手（-$2.21M），而统一 15% 近月限仓显著压制了实时披露下的狙击空间',
       art: './assets/art/insolvency_storm.jpg',
-      artCap: '实时暴露单家套保拥挤度让高杠杆云厂提前 16 天破产；对外 T+3 滞后匿名兼顾安全与深度',
+      artCap: '对外 T+3 滞后匿名 COT 叠加到期前 15% 近月单向限仓，在透明度与防狙击之间取得稳健平衡',
       kpis: [
-        ['+1.84 夏普', '基准 -0.64 · +$3.57M', 'T+0 实时 COT 下猎手暴赚', 'rust'],
-        ['-$10.51M', '19 天曲线畸变', 'T+0 对实业套保方反向抽血', 'rust'],
-        ['-60.5%', '$5.17M → $2.04M', '完全黑箱组做市商盈利骤降', 'gold'],
-        ['T+3 滞后', '对内 T+0 · 对外 T+3', '反猎杀与市场透明度的帕累托点', 'teal'],
+        ['-$2.21M', '夏普 -1.18 · 0 次 COT 触发', '完全黑箱组猎手深度亏损', 'teal'],
+        ['+$0.42M', '夏普 +0.34 · 1,248 次拦截', '15% 限仓压制实时 COT 逼空', 'gold'],
+        ['-$4.28M', '较基准 -$18.73M 显著收窄', '黑箱组云厂减亏明显', 'teal'],
+        ['T+3 + 15%', '对内 T+0 · 对外延迟 + 硬限仓', '披露滞后与近月限仓互补联防', 'teal'],
       ],
-      verdict: '在 T+0 实时组，PREDATOR_APEX 触发 87 次 COT 拥挤狩猎，迫使 NC_LEV_HIGH 提前 16 天爆雷；完全黑箱虽把猎手收益压至 +$14k，却使成交下降 12.1%、做市与套利收益流失超半数。T+3 延迟匿名披露是最佳折中。',
+      verdict: '在全组统一启用 15% 近月单向限仓并封堵价差簿绕过后，完全黑箱令猎手 COT 触发归零并净亏 -$2.21M；而实时 COT 下猎手虽发起 59 次逼空，其盈利被 15% 硬限仓显著压制。对外延迟匿名披露叠加近月限仓是稳健治理组合。',
       warn: false,
     },
     M4: {
       chip: 'M4 · 跨代硬件合约体系三角检验',
-      title: '拆合约割裂流动性，粗暴合并把误差放大 8 倍砸垮两家云厂，唯有 CF 折算篮子通关',
+      title: '拆代割裂流动性，静态 50/50+1.50× 合并把误差放大 8.2 倍砸垮两家云厂，唯有动态 CF 篮子通关',
       art: './assets/art/cortex_monolith.jpg',
-      artCap: 'CX-HGX8 锁定满配训练节点，CX-CUI 用季度性能转换系数 CF_g 统一承接多代推理显卡',
+      artCap: 'CX-HGX8 锁定满配训练节点，CX-CUI 用季度动态性能转换系数 CF_g 统一承接多代推理显卡',
       kpis: [
-        ['-39.3% 量', '价差 +34.0% · 10 次强平', 'M4 拆代合约陷入流动性割裂', 'gold'],
-        ['8.0× 误差', '$0.064 → $0.513/hr', 'M4 粗暴合并引发灾难性基差失真', 'rust'],
-        ['2 / 4 破产', '含稳健云厂 NC_MID_CONS', '粗暴合并导致云厂总亏 -$37.82M', 'rust'],
-        ['$0.064/hr', '1,271 手/日统一深池', 'CF_g 折算篮子兼顾深度与精度', 'teal'],
+        ['+38.2% 差', '量 -17.4% · 19 次强平', 'M4 拆代合约陷入流动性割裂', 'gold'],
+        ['8.2× 误差', '$0.062 → $0.512/hr', '固定 50/50+1.50× 基差失真', 'rust'],
+        ['2 / 4 破产', '含稳健云厂 NC_MID_CONS', '静态合并导致云厂总亏 -$39.22M', 'rust'],
+        ['$0.062/hr', '1,227 手/日统一深池', '动态 CF_g 篮子兼顾深度与精度', 'teal'],
       ],
-      verdict: '无转换系数静态 50/50 拼接 Gen-1 与 Gen-2 是最危险的制度陷阱：失真的价格信号诱发全行业过度扩产，连稳健型云厂也一并拖垮，且 Q1 真实物理现货 IFRS 9 解释度跌破 80% 红线（78.2%）。',
+      verdict: '采用固定 50/50 权重叠加陈旧固定 1.50× 折算比拼接两代显卡是最危险的制度陷阱：失真价格信号连稳健型云厂也一并拖垮，且 63 日真实物理现货 IFRS 9 解释度跌破 80% 红线（75.8%）。',
       warn: false,
     },
     M5: {
       chip: 'M5 · 云巨头垄断操纵压力测试与四支柱治理',
-      title: '弱治理下大模型自主砸盘 15/78 次；CORTEX 四支柱实现 100% 自主威慑（0/78）',
+      title: '弱治理下大模型自主联用拉抬与物理扣卡（9/78）；CORTEX 四支柱实现 100% 自主威慑（0/78）',
       art: './assets/art/m5_oracle_shield.jpg',
-      artCap: 'Nano Banana · 35% 份额云巨头的报价冲击波经四支柱预言机过滤后平复为 0.00 bps',
+      artCap: 'Nano Banana · 35% 份额云巨头的操纵冲动经四支柱治理与单向限仓约束后平复为 0.00 bps',
       kpis: [
-        ['15 / 78 次', '单日最大 -895.7 bps', '弱治理下巨头自主算账砸盘', 'rust'],
-        ['0 / 78 次', '畸变 0.00 bps · 909 次限仓', 'CORTEX 四支柱 100% 自主威慑', 'teal'],
-        ['-99.985%', '136.20 → 0.02 bps', '5 种子强制对抗离线压力测试', 'teal'],
-        ['+$15.17M', '到期基差误差 -31.6%', 'AI 实验室相对弱治理显著减损', 'gold'],
+        ['9 / 78 次', '17 天失真 · 最大 +832.5 bps', '弱治理下自主联用拉抬+扣卡', 'rust'],
+        ['0 / 78 次', '畸变 0.00 bps · 688 次限仓', 'CORTEX 四支柱 100% 自主威慑', 'teal'],
+        ['-99.85%', '68.1 → 0.1 bps（5 种子）', '强制对抗离线测试压降基差 63.8%', 'teal'],
+        ['+$7.03M', '到期基差 $0.091 → $0.038', 'AI 实验室相对弱治理显著回升', 'gold'],
       ],
-      verdict: '诚实边界披露：20% 单商权重封顶 + 3×MAD 异常剔除 + $120k/日罚金彻底击碎了「报价偏斜」操纵；但纯统计预言机无法识破隐蔽的「物理扣卡（capacity_withholding）」，真实交易所必须叠加到期前 15% 硬持仓上限与链下机房功耗/利用率独立审计才能彻底封堵。',
+      verdict: '诚实边界披露：弱治理中已直接观测到大模型联用「正向报价偏斜 + 物理扣卡（capacity_withholding）」；20% 权重封顶 + 5% 中位数偏离过滤（规则书建议生产级 3×MAD）+ $120k/日罚金击碎了报价操纵，但纯统计预言机无法独自识破隐蔽物理扣卡，必须叠加到期前 15% 单向限仓与链下功耗/利用率独立审计。',
       warn: true,
     },
   };
@@ -770,7 +770,7 @@
         });
         ctx.font = '11px var(--sans)'; ctx.textAlign = 'left';
         ctx.fillStyle = PAL.teal; ctx.fillRect(pad.l, 8, 10, 10); ctx.fillStyle = PAL.ink2; ctx.fillText('基准：2 连月 + 8 季月', pad.l + 15, 17);
-        ctx.fillStyle = PAL.rust; ctx.fillRect(pad.l + 165, 8, 10, 10); ctx.fillStyle = PAL.ink2; ctx.fillText('M1 对照：36 连月（仿 CME）', pad.l + 180, 17);
+        ctx.fillStyle = PAL.rust; ctx.fillRect(pad.l + 165, 8, 10, 10); ctx.fillStyle = PAL.ink2; ctx.fillText('M1 对照：24 连月（对比 CME 36 连月）', pad.l + 180, 17);
       } else if (activeM === 'M2') {
         // Real 4-arm NC_LEV_HIGH cash trajectory across 2023-2026!
         const ts = DATA.ts, N = ts.d.length;
@@ -786,7 +786,7 @@
         const series = [
           { arr: ts.lev_cash_none, col: PAL.rust, lw: 1.8, dash: [4, 3], lbl: '纯现金 none (破产)' },
           { arr: ts.lev_cash_im, col: PAL.slate, lw: 1.6, dash: [2, 2], lbl: '仅抵 IM (11追保/破产)' },
-          { arr: ts.lev_cash_loose, col: PAL.gold, lw: 1.7, dash: [], lbl: '宽松 95% (道德风险回退)' },
+          { arr: ts.lev_cash_loose, col: PAL.gold, lw: 1.7, dash: [], lbl: '宽松 92% IM/85% MM (反噬破产)' },
           { arr: ts.lev_cash_repo, col: PAL.teal, lw: 2.6, dash: [], lbl: 'IM+VM 仓单回购 (0破产获救!)' },
         ];
         series.forEach(s => {
@@ -906,7 +906,7 @@
         ctx.beginPath(); ctx.moveTo(pad.l, y0); ctx.lineTo(w - pad.r, y0); ctx.stroke();
 
         ctx.font = '11px var(--sans)'; ctx.textAlign = 'left';
-        ctx.fillStyle = PAL.rust; ctx.fillRect(pad.l, 8, 10, 10); ctx.fillStyle = PAL.ink2; ctx.fillText('弱治理：15/78 自主报价砸盘（最大 -895.7 bps）', pad.l + 15, 17);
+        ctx.fillStyle = PAL.rust; ctx.fillRect(pad.l, 8, 10, 10); ctx.fillStyle = PAL.ink2; ctx.fillText('弱治理：9/78 自主拉抬+扣卡（最大 +832.5 bps）', pad.l + 15, 17);
         ctx.fillStyle = PAL.teal; ctx.fillRect(pad.l + 305, 8, 10, 10); ctx.fillStyle = PAL.ink2; ctx.fillText('CORTEX 四支柱：0/78 自主威慑（0.00 bps）', pad.l + 320, 17);
         ctx.font = '11px var(--mono)'; ctx.textAlign = 'center'; ctx.fillStyle = PAL.ink3;
         ['2023', '2024', '2025', '2026'].forEach((yr, idx) => ctx.fillText(yr, pad.l + (idx + 0.5) / 4 * cw, h - 10));
@@ -928,7 +928,7 @@
     const LABELS = {
       baseline_dfb: ['DFB 基准', '基准'],
       nodfb: ['No-DFB 对照', '因果'],
-      term_dense_monthly: ['M1 36连月', 'M1'],
+      term_dense_monthly: ['M1 24连月', 'M1'],
       warehouse_im_only: ['M2 仓单仅IM', 'M2'],
       warehouse_im_plus_vm_repo: ['M2 仓单+回购', 'M2'],
       warehouse_loose: ['M2 宽松仓单', 'M2'],

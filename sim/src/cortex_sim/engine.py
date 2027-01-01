@@ -27,7 +27,9 @@ from .types import (
     AgentRole,
     COTReport,
     EventCategory,
+    OrderType,
     SCALE,
+    Side,
     TENOR_SLOTS,
     TICK_SIZE,
     VALID_COT_MODES,
@@ -183,7 +185,7 @@ class SimulationConfig:
             fast_ema=True,
             settlement_avg_days=5,
             warehouse_collateral_mode="none",
-            m1_expiry_pos_limit_share=None,
+            m1_expiry_pos_limit_share=0.15,
         )
 
         if arm == "baseline_dfb":
@@ -882,6 +884,51 @@ class SimulationEngine:
         self._trajectory_hist: Deque[Dict[str, Any]] = deque(maxlen=90)
         self._recent_liq_tape: Deque[Dict[str, Any]] = deque(maxlen=12)
         self._institutional_rules_dict: Dict[str, Any] = self._build_institutional_rules_dict()
+        if self.config.v43_realism:
+            self._refresh_bona_fide_hedge_caps()
+            self.exchange.intraday_margin_hook = self._intraday_margin_hook
+            self.exchange.default_cure_hook = self._default_cure_hook
+
+    def _refresh_bona_fide_hedge_caps(self) -> None:
+        """Update CME-style spot-month bona-fide physical hedge caps (strictly 1-sided in verified physical direction)."""
+        if not self.config.v43_realism:
+            return
+        for a in self.hedger_agents:
+            if a.physical is None or not a.active or a.physical.is_insolvent:
+                self.exchange.bona_fide_hedge_caps.pop(a.agent_id, None)
+                continue
+            if a.role is AgentRole.AI_LAB:
+                cap = max(160, int(round(a.physical.monthly_gpu_contracts * 0.45)))
+                self.exchange.bona_fide_hedge_caps[a.agent_id] = (Side.BUY, cap)
+            elif a.role is AgentRole.NEOCLOUD:
+                res_sh = float(getattr(a, "reserved_share", 0.25))
+                cap = max(160, int(round(a.physical.monthly_gpu_contracts * (1.0 - res_sh) * 0.45)))
+                self.exchange.bona_fide_hedge_caps[a.agent_id] = (Side.SELL, cap)
+
+    def _intraday_margin_hook(self, agent_id: str) -> float:
+        ag = self.agent_map.get(agent_id)
+        if ag is not None and ag.role in (AgentRole.NEOCLOUD, AgentRole.AI_LAB) and hasattr(ag, "emergency_intraday_margin_transfer"):
+            return float(ag.emergency_intraday_margin_transfer(self.exchange))  # type: ignore[attr-defined]
+        return 0.0
+
+    def _default_cure_hook(self, agent_id: str, deficit_micro: int) -> int:
+        """Require corporate clearing member to cure negative variation-margin wallet balance before tapping mutualized IF."""
+        if deficit_micro <= 0:
+            return 0
+        ag = self.agent_map.get(agent_id)
+        if ag is None or ag.physical is None or ag.physical.is_insolvent:
+            return 0
+        allow_repo = bool(ag.role is AgentRole.NEOCLOUD and hasattr(ag, "_use_vm_repo") and ag._use_vm_repo())  # type: ignore[attr-defined]
+        need_usd = (deficit_micro / SCALE) + 1.0
+        got_usd = ag.physical.pull_cash(need_usd, allow_warehouse_repo=allow_repo)
+        cure_micro = min(deficit_micro, max(0, usd_to_micro(got_usd)))
+        if cure_micro > 0:
+            self.exchange.deposit(agent_id, cure_micro)
+            ag.physical.cum_margin_injected += cure_micro / SCALE
+        if self.exchange.equity(agent_id) < 0:
+            ag.physical.is_insolvent = True
+            ag.physical.distressed = True
+        return cure_micro
 
     def _build_institutional_rules_dict(self) -> Dict[str, Any]:
         return {
@@ -917,6 +964,8 @@ class SimulationEngine:
 
     def _update_warehouse_collateral_pledges(self, spot_ref: float) -> None:
         """Update verified compute warehouse-receipt capacity pledges & secured VM repo ceilings for solvent Neoclouds."""
+        if self.config.v43_realism:
+            self._refresh_bona_fide_hedge_caps()
         wh_mode = self.config.warehouse_collateral_mode
         if wh_mode == "none":
             self.exchange.pledged_short_contracts.clear()
@@ -1099,7 +1148,9 @@ class SimulationEngine:
         for a in self.strategic_agents:
             if not a.active or a.role is AgentRole.RISK_OFFICER:
                 continue
-            if a.role is not AgentRole.KOL and self.exchange.accounts[a.agent_id].is_bankrupt:
+            if a.role is not AgentRole.KOL and (
+                self.exchange.accounts[a.agent_id].is_bankrupt or (a.physical is not None and a.physical.is_insolvent)
+            ):
                 continue
             if a.role is AgentRole.KOL:
                 assert isinstance(a, RetailKOLAgent)
@@ -1149,7 +1200,9 @@ class SimulationEngine:
         for a in self.strategic_agents:
             if not a.active:
                 continue
-            if a.role not in (AgentRole.KOL, AgentRole.RISK_OFFICER) and self.exchange.accounts[a.agent_id].is_bankrupt:
+            if a.role not in (AgentRole.KOL, AgentRole.RISK_OFFICER) and (
+                self.exchange.accounts[a.agent_id].is_bankrupt or (a.physical is not None and a.physical.is_insolvent)
+            ):
                 continue
             reason: Optional[WakeupReason] = None
             is_forced = date_str in forced_dates and (forced_agents is None or a.agent_id in forced_agents)
@@ -1288,11 +1341,12 @@ class SimulationEngine:
             if self.config.enable_giant_manipulation:
                 g_ag = self.agent_map.get("NC_GIANT_LOW")
                 if g_ag is not None and g_ag.active and g_ag.directive.giant_action:
-                    # Tactical "punching the close" window: active in final settlement window (DTE <= settlement_avg_days + 2)
+                    # Tactical "punching the close" window: due to 1-day spot_index lag, day t bench feeds day t+1 spot_index,
+                    # so settlement manipulation operates on 1 <= DTE <= settlement_avg_days + 1 (0 on DTE==0 prevents post-expiry leak!)
                     cur_s2sym, _ = self.calendar.slot_map(day_idx)
                     m1_dte_now = self.calendar.dte(cur_s2sym[_canonical_slot_for("M1", cur_s2sym)], day_idx)
-                    win_dte = self.config.exchange_config.settlement_avg_days + 2
-                    if m1_dte_now <= win_dte:
+                    win_dte = self.config.exchange_config.settlement_avg_days + 1
+                    if 1 <= m1_dte_now <= win_dte:
                         giant_skew = float(g_ag.directive.giant_action.get("spot_quote_skew", 0.0))
                         giant_withhold = float(g_ag.directive.giant_action.get("capacity_withholding", 0.0))
 
@@ -1367,7 +1421,7 @@ class SimulationEngine:
             if self.config.enable_crisis_officers:
                 for ro in self.risk_officers:
                     assert isinstance(ro, CrisisRiskOfficerAgent)
-                    ov = ro.active_override(day_idx)
+                    ov = ro.active_override(day_idx, self.calendar.slot_names)
                     if ro.target_role is AgentRole.MARKET_MAKER:
                         for m in self.mm_agents:
                             m.current_override = ov  # type: ignore[attr-defined]
@@ -1710,8 +1764,24 @@ class SimulationEngine:
                         if cov_ev == "INSOLVENCY":
                             self.exchange.cancel_all_for_agent(a.agent_id)
                             acc_ins = self.exchange.accounts[a.agent_id]
-                            for sym in list(acc_ins.positions.keys()):
-                                self.exchange._adl_takeover_position(a.agent_id, sym)
+                            if self.config.v43_realism:
+                                for sym in sorted(
+                                    list(acc_ins.positions.keys()),
+                                    key=lambda s: (self.calendar.dte(s, day_idx), -abs(acc_ins.qty(s))),
+                                ):
+                                    q_ins = acc_ins.qty(sym)
+                                    if q_ins == 0:
+                                        continue
+                                    side_ins = Side.SELL if q_ins > 0 else Side.BUY
+                                    self.exchange.submit_order(
+                                        a.agent_id, sym, side_ins, abs(q_ins),
+                                        OrderType.MARKET, reduce_only=True, is_liquidation=True,
+                                    )
+                                    if acc_ins.qty(sym) != 0:
+                                        self.exchange._adl_takeover_position(a.agent_id, sym)
+                            else:
+                                for sym in list(acc_ins.positions.keys()):
+                                    self.exchange._adl_takeover_position(a.agent_id, sym)
                             if self.config.v43_realism and acc_ins.total_abs_qty() == 0 and acc_ins.wallet_balance < 0:
                                 ins_liqs = self.exchange.finalize_post_settlement_deficits()
                                 for le in ins_liqs:
@@ -1876,7 +1946,15 @@ class SimulationEngine:
             base_cap = cap_base + max(0.0, net_dep - (a.onboarding_cash_usd if a.init_futures_cash == 0.0 else 0.0)) + (a.physical.credit_limit if a.physical else 0.0)
             peak_f = np.maximum.accumulate(np.maximum(cum_f, cap_base))
             mdd_f = float(np.min((cum_f - peak_f) / max(1.0, base_cap))) if a.effective_init_capital > 0 else 0.0
-            sharpe_tot = float((dp.mean() / dp.std()) * np.sqrt(252.0)) if dp.std() > 1e-6 else 0.0
+            dp_sharpe = (
+                dp[a.onboard_day:]
+                if (self.config.v43_realism and a.onboard_day > 0 and len(dp) > a.onboard_day + 5)
+                else dp
+            )
+            sharpe_tot = float((dp_sharpe.mean() / dp_sharpe.std()) * np.sqrt(252.0)) if dp_sharpe.std() > 1e-6 else 0.0
+            exch_bankrupt = bool(acc.is_bankrupt or (self.config.v43_realism and acc.ever_bankrupt))
+            corp_insolv = bool(a.physical.is_insolvent) if a.physical else False
+            is_bankrupt_any = bool(exch_bankrupt or corp_insolv) if self.config.v43_realism else bool(acc.is_bankrupt)
             summary_rows.append({
                 "agent_id": a.agent_id,
                 "name": a.name,
@@ -1893,8 +1971,12 @@ class SimulationEngine:
                 "fees_paid": acc.fees_paid / SCALE,
                 "liquidations": acc.liquidation_count,
                 "adl_haircut": acc.adl_haircut_paid / SCALE,
-                "bankrupt": acc.is_bankrupt,
+                "bankrupt": is_bankrupt_any,
+                "exchange_bankrupt": exch_bankrupt,
+                "corp_insolvent": corp_insolv,
                 "margin_call_days": a.physical.margin_call_days if a.physical else 0,
+                "distressed_mc_days": a.physical.distressed_margin_call_days if a.physical else 0,
+                "repo_mc_days": a.physical.repo_funded_mc_days if a.physical else 0,
                 "credit_exhausted_days": a.physical.credit_exhausted_days if a.physical else 0,
                 "distressed": a.physical.distressed if a.physical else False,
                 "final_op_cash": a.physical.operating_cash if a.physical else 0.0,
@@ -1902,6 +1984,7 @@ class SimulationEngine:
                 "final_wh_repo_drawn": a.physical.warehouse_repo_drawn if a.physical else 0.0,
                 "cum_interest_paid": a.physical.cum_interest_paid if a.physical else 0.0,
                 "cum_surveillance_fines": a.physical.cum_surveillance_fines if a.physical else 0.0,
+                "pos_limit_rejections": self.exchange.pos_limit_rejections_by_agent.get(a.agent_id, 0),
                 "wakeups": a.wakeup_count,
                 # v4 extra audit fields
                 "onboard_day": a.onboard_day,

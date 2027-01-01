@@ -16,6 +16,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from cortex_sim.analytics import compute_ifrs9_hedge_effectiveness
+
 OUT_ROOT = ROOT / "outputs"
 FIG_DIR = OUT_ROOT / "report_figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -154,8 +158,12 @@ def extract_arm_row(b: Dict[str, Any]) -> Dict[str, Any]:
         "nc_bankrupt_cnt": int(ag.loc[ncs, "bankrupt"].sum()),
         "nc_mc_days": int(ag.loc[ncs, "margin_call_days"].sum()),
         "nc_lev_bankrupt": bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
+        "nc_lev_corp_insolvent": bool(ag.loc["NC_LEV_HIGH", "corp_insolvent"]) if "corp_insolvent" in ag.columns else bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
+        "nc_lev_exch_bankrupt": bool(ag.loc["NC_LEV_HIGH", "exchange_bankrupt"]) if "exchange_bankrupt" in ag.columns else bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
         "nc_lev_restr": int(ag.loc["NC_LEV_HIGH", "restructurings"]),
         "nc_lev_mc_days": int(ag.loc["NC_LEV_HIGH", "margin_call_days"]),
+        "nc_lev_distressed_mc_days": int(ag.loc["NC_LEV_HIGH", "distressed_mc_days"]) if "distressed_mc_days" in ag.columns else 0,
+        "nc_lev_repo_mc_days": int(ag.loc["NC_LEV_HIGH", "repo_mc_days"]) if "repo_mc_days" in ag.columns else 0,
         "nc_lev_tot_pnl": round(float(ag.loc["NC_LEV_HIGH", "total_pnl"]), 0),
         "nc_giant_fut_pnl": round(float(ag.loc["NC_GIANT_LOW", "futures_pnl"]), 0),
         "nc_giant_tot_pnl": round(float(ag.loc["NC_GIANT_LOW", "total_pnl"]), 0),
@@ -163,12 +171,21 @@ def extract_arm_row(b: Dict[str, Any]) -> Dict[str, Any]:
         "lab_phys_pnl": round(float(ag.loc[labs, "physical_pnl"].sum()), 0),
         "lab_tot_pnl": round(float(ag.loc[labs, "total_pnl"].sum()), 0),
         "lab_bankrupt_cnt": int(ag.loc[labs, "bankrupt"].sum()),
+        "ifrs9_21d_r2": compute_ifrs9_hedge_effectiveness(df, horizon_days=21)["r2"],
         "mm_pnl": round(float(ag.loc[mms, "futures_pnl"].sum()), 0),
         "arb_pnl": round(float(ag.loc[arbs, "futures_pnl"].sum()), 0),
         "macro_pnl": round(float(ag.loc[macros, "futures_pnl"].sum()), 0),
         "cta_pnl": round(float(ag.loc[ctas, "futures_pnl"].sum()), 0),
         "pred_pnl": round(float(ag.loc["PREDATOR_APEX", "futures_pnl"]), 0),
-        "pred_sharpe": round(float(ag.loc["PREDATOR_APEX", "sharpe" if "sharpe" in ag.columns else "futures_sharpe"]), 3) if any(c in ag.columns for c in ("sharpe", "futures_sharpe")) else 0.0,
+        "pred_sharpe": round(
+            float(
+                ag.loc[
+                    "PREDATOR_APEX",
+                    "sharpe_total" if "sharpe_total" in ag.columns else ("sharpe" if "sharpe" in ag.columns else "futures_sharpe"),
+                ]
+            ),
+            3,
+        ) if any(c in ag.columns for c in ("sharpe_total", "sharpe", "futures_sharpe")) else 0.0,
         "pred_wakeups": len(pred_decs),
         "pred_cot_triggers": pred_cot_triggers,
         "pred_squeezes": pred_squeezes,
@@ -198,11 +215,12 @@ def plot_fig1_dfb_vs_nodfb(bundles: Dict[str, Any], summary_df: pd.DataFrame) ->
 
     # Panel A: Spot True Trajectory
     ax = axes[0, 0]
+    scarcity_pct = (r_dfb["scarcity_days_450"] - r_no["scarcity_days_450"]) / max(1.0, float(r_no["scarcity_days_450"])) * 100.0
     ax.plot(nodfb["dt"], nodfb["spot_true"], color=PALETTE["coral"], lw=1.6, alpha=0.88, label=f"No-DFB (std=${r_no['spot_std']:.2f}, max=${r_no['spot_max']:.2f})")
     ax.plot(dfb["dt"], dfb["spot_true"], color=PALETTE["navy"], lw=1.8, label=f"Baseline DFB (std=${r_dfb['spot_std']:.2f}, max=${r_dfb['spot_max']:.2f})")
     ax.axhline(4.50, color=PALETTE["crimson"], ls=":", lw=1.2, label="Scarcity Threshold ($4.50/GPU-hr)")
     ax.fill_between(nodfb["dt"], 4.50, np.maximum(4.50, nodfb["spot_true"]), color=PALETTE["coral"], alpha=0.14)
-    ax.set_title("A. Physical Spot Price & Scarcity Suppression (-37.7% Scarcity Days)")
+    ax.set_title(f"A. Physical Spot Price & Scarcity ({scarcity_pct:+.1f}% Scarcity Days)")
     ax.set_ylabel("GPU Spot Price ($/GPU-hr)")
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
@@ -210,10 +228,11 @@ def plot_fig1_dfb_vs_nodfb(bundles: Dict[str, Any], summary_df: pd.DataFrame) ->
 
     # Panel B: Utilization & Crunch Days
     ax = axes[0, 1]
+    crunch_pct = (r_dfb["crunch_days_90"] - r_no["crunch_days_90"]) / max(1.0, float(r_no["crunch_days_90"])) * 100.0
     ax.plot(nodfb["dt"], nodfb["utilization"] * 100, color=PALETTE["coral"], lw=1.5, alpha=0.85, label=f"No-DFB (≥90% crunch: {int(r_no['crunch_days_90'])}d)")
     ax.plot(dfb["dt"], dfb["utilization"] * 100, color=PALETTE["teal"], lw=1.8, label=f"Baseline DFB (≥90% crunch: {int(r_dfb['crunch_days_90'])}d)")
     ax.axhline(90.0, color=PALETTE["crimson"], ls=":", lw=1.2, label="Severe Crunch (90% Utilization)")
-    ax.set_title("B. GPU Fleet Utilization (-29.7% Severe Crunch Days)")
+    ax.set_title(f"B. GPU Fleet Utilization ({crunch_pct:+.1f}% Severe Crunch Days)")
     ax.set_ylabel("Fleet Utilization (%)")
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
@@ -224,10 +243,13 @@ def plot_fig1_dfb_vs_nodfb(bundles: Dict[str, Any], summary_df: pd.DataFrame) ->
     labs = ["LAB_FRONTIER", "LAB_INFERENCE", "LAB_OPEN", "LAB_VIDEO"]
     ag_dfb = bundles["baseline_dfb"]["agents"].loc[labs]
     ag_no = bundles["nodfb"]["agents"].loc[labs]
+    no_bk_n = int(ag_no["bankrupt"].sum())
+    dfb_bk_n = int(ag_dfb["bankrupt"].sum())
+    lab_swing_m = (r_dfb["lab_tot_pnl"] - r_no["lab_tot_pnl"]) / 1e6
     x = np.arange(len(labs))
     w = 0.36
-    b1 = ax.bar(x - w / 2, ag_no["total_pnl"] / 1e6, width=w, color=PALETTE["coral"], label="No-DFB (3/4 Bankrupt!)")
-    b2 = ax.bar(x + w / 2, ag_dfb["total_pnl"] / 1e6, width=w, color=PALETTE["navy"], label="Baseline DFB (0/4 Bankrupt!)")
+    b1 = ax.bar(x - w / 2, ag_no["total_pnl"] / 1e6, width=w, color=PALETTE["coral"], label=f"No-DFB ({no_bk_n}/4 Bankrupt)")
+    b2 = ax.bar(x + w / 2, ag_dfb["total_pnl"] / 1e6, width=w, color=PALETTE["navy"], label=f"Baseline DFB ({dfb_bk_n}/4 Bankrupt)")
     ax.axhline(0, color="#334155", lw=0.9)
     for i, lab in enumerate(labs):
         if bool(ag_no.loc[lab, "bankrupt"]):
@@ -236,7 +258,7 @@ def plot_fig1_dfb_vs_nodfb(bundles: Dict[str, Any], summary_df: pd.DataFrame) ->
     ax.set_xticks(x)
     ax.set_xticklabels(["Frontier", "Inference", "Open", "Video"])
     ax.set_ylabel("4-Year Total Corporate PnL ($M)")
-    ax.set_title("C. AI Lab Solvency & Welfare (+$47.27M Combined Swing)")
+    ax.set_title(f"C. AI Lab Solvency & Welfare ({lab_swing_m:+.2f}M USD Combined Swing)")
     ax.legend(loc="upper right", fontsize=8.5)
 
     # Panel D: Ecosystem Depth & Stabilization Summary
@@ -289,12 +311,14 @@ def plot_fig2_m1_m4(summary_df: pd.DataFrame) -> Path:
     ax.set_xticklabels(labels_m1)
     ax.set_ylabel("Avg Daily Volume (contracts)", color=PALETTE["navy"])
     ax2.set_ylabel("Far 12-24m Dead Sessions (%)", color=PALETTE["crimson"])
-    ax.set_ylim(0, 1550)
-    ax2.set_ylim(0, 68)
+    ax.set_ylim(0, max(r0["avg_vol"], r1["avg_vol"]) * 1.25 + 50)
+    ax2.set_ylim(0, max(r0["far_zvol_pct"], r1["far_zvol_pct"]) * 1.30 + 5)
+    vol_chg = (r1["avg_vol"] - r0["avg_vol"]) / max(1.0, float(r0["avg_vol"])) * 100.0
+    zvol_mult = float(r1["far_zvol_pct"]) / max(0.1, float(r0["far_zvol_pct"]))
     ax.text(0 - w / 2, r0["avg_vol"] + 25, f"{r0['avg_vol']:.0f}", ha="center", fontweight="bold")
-    ax.text(1 - w / 2, r1["avg_vol"] + 25, f"{r1['avg_vol']:.0f}\n(-50.1%)", ha="center", fontweight="bold", color=PALETTE["crimson"])
+    ax.text(1 - w / 2, r1["avg_vol"] + 25, f"{r1['avg_vol']:.0f}\n({vol_chg:+.1f}%)", ha="center", fontweight="bold", color=PALETTE["crimson"])
     ax2.text(0 + w / 2, r0["far_zvol_pct"] + 1.5, f"{r0['far_zvol_pct']:.1f}%", ha="center", fontweight="bold")
-    ax2.text(1 + w / 2, r1["far_zvol_pct"] + 1.5, f"{r1['far_zvol_pct']:.1f}%\n(2.9×)", ha="center", fontweight="bold", color=PALETTE["crimson"])
+    ax2.text(1 + w / 2, r1["far_zvol_pct"] + 1.5, f"{r1['far_zvol_pct']:.1f}%\n({zvol_mult:.1f}×)", ha="center", fontweight="bold", color=PALETTE["crimson"])
     ax.set_title("A. M1 Term Cadence: Volume & Far-Tenor Dead-Book Rate")
 
     # Panel B: M1 Spreads, Expiry Gap, Kinks, Predator Extraction
@@ -311,7 +335,9 @@ def plot_fig2_m1_m4(summary_df: pd.DataFrame) -> Path:
         ax.text(i + w / 2, v_dm[i] + (0.4 if v_dm[i] >= 0 else -1.1), f"{v_dm[i]:.1f}", ha="center", fontsize=8.5, fontweight="bold")
     ax.set_xticks(xm)
     ax.set_xticklabels(m1_cats)
-    ax.set_ylim(-3.5, 19.5)
+    y_lo = min(min(v_sp), min(v_dm), 0.0) - 3.0
+    y_hi = max(max(v_sp), max(v_dm)) * 1.22 + 2.0
+    ax.set_ylim(y_lo, y_hi)
     ax.set_title("B. M1 Market Quality Degradation & Predatory Extraction")
     ax.legend(loc="upper left", fontsize=8.5)
 
@@ -406,10 +432,10 @@ def plot_fig3_m2_collateral(summary_df: pd.DataFrame, offline_df: pd.DataFrame) 
         ax.text(i + w / 2, liqs[i] + 0.3, f"{liqs[i]}", ha="center", fontweight="bold", fontsize=9)
     ax.set_xticks(x)
     ax.set_xticklabels(m2_lbls, fontsize=8.5)
-    ax.set_ylim(0, max(max(mc_days), max(liqs)) + 3)
+    ax.set_ylim(0, max(max(mc_days), max(liqs)) * 1.18 + 3)
     ax.set_ylabel("Count (4-Year Full LLM)")
     ax.set_title("B. Margin-Call Churn & Liquidation Stress")
-    ax.legend(loc="upper right", fontsize=8)
+    ax.legend(loc="upper left", fontsize=8)
 
     # Panel C: Curve Bid-Ask Spread & Offline Liquidations (Haircut Boundary)
     ax = axes[2]
@@ -448,7 +474,7 @@ def plot_fig4_m3_cot(summary_df: pd.DataFrame) -> Path:
 
     fig, axes = plt.subplots(1, 3, figsize=(15.0, 4.9))
     fig.suptitle(
-        "Mechanism M3 — 3-Point COT Transparency Ablation: Why 3-Day Delayed Weekly COT Is the Sweet Spot",
+        "Mechanism M3 — 3-Point COT Transparency Ablation (Under Unified 15% Near-Month Limit)",
         fontsize=13.0, fontweight="bold", y=1.01,
     )
 
@@ -456,25 +482,25 @@ def plot_fig4_m3_cot(summary_df: pd.DataFrame) -> Path:
     ax = axes[0]
     p_pnl = [summary_df.loc[a, "pred_pnl"] / 1e6 for a in m3_arms]
     p_trig = [int(summary_df.loc[a, "pred_cot_triggers"]) for a in m3_arms]
-    ax.bar(x - w / 2, p_pnl, width=w, color=[PALETTE["crimson"], PALETTE["emerald"], PALETTE["slate"]], label="Predator PnL ($M)")
+    ax.bar(x - w / 2, p_pnl, width=w, color=[PALETTE["amber"], PALETTE["emerald"], PALETTE["slate"]], label="Predator PnL ($M)")
     ax.axhline(0, color="#334155", lw=0.9)
     ax2 = ax.twinx()
     ax2.plot(x, p_trig, color=PALETTE["purple"], marker="s", lw=2.2, ms=7, label="COT_CROWDING Wakeups")
     for i in range(3):
         va = "bottom" if p_pnl[i] >= 0 else "top"
-        off = 0.15 if p_pnl[i] >= 0 else -0.18
+        off = 0.16 if p_pnl[i] >= 0 else -0.18
         ax.text(i - w / 2, p_pnl[i] + off, f"${p_pnl[i]:+.2f}M", ha="center", va=va, fontweight="bold", fontsize=8.5)
         ax2.text(i + 0.08, p_trig[i] + 3, f"{p_trig[i]}", ha="left", fontweight="bold", color=PALETTE["purple"], fontsize=8.5)
     ax.set_xticks(x)
     ax.set_xticklabels(m3_lbls, fontsize=8.5)
     ax.set_ylabel("PREDATOR_APEX Futures PnL ($M)")
     ax2.set_ylabel("COT_CROWDING Triggers", color=PALETTE["purple"])
-    ax.set_ylim(-2.2, 4.6)
-    ax2.set_ylim(-5, 105)
+    ax.set_ylim(min(min(p_pnl), 0.0) - 1.2, max(max(p_pnl), 1.0) * 1.45 + 0.8)
+    ax2.set_ylim(-5, max(max(p_trig), 40) * 1.45)
     ax.set_title("A. Predatory Alpha & Squeeze Triggers")
     l1, lb1 = ax.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
-    ax.legend(l1 + l2, lb1 + lb2, loc="upper right", fontsize=7.8)
+    ax.legend(l1 + l2, lb1 + lb2, loc="upper left", fontsize=7.6)
 
     # Panel B: Commercial Hedger Welfare (Neocloud + AI Lab)
     ax = axes[1]
@@ -484,14 +510,14 @@ def plot_fig4_m3_cot(summary_df: pd.DataFrame) -> Path:
     ax.bar(x + w / 2, lab_tot, width=w, color=PALETTE["teal"], label="AI Lab Total PnL ($M)")
     ax.axhline(0, color="#334155", lw=0.9)
     for i in range(3):
-        ax.text(i - w / 2, nc_tot[i] + (0.35 if nc_tot[i] >= 0 else -0.55), f"${nc_tot[i]:+.1f}M", ha="center", fontsize=8.5, fontweight="bold")
-        ax.text(i + w / 2, lab_tot[i] + (0.35 if lab_tot[i] >= 0 else -0.55), f"${lab_tot[i]:+.1f}M", ha="center", fontsize=8.5, fontweight="bold")
+        ax.text(i - w / 2, nc_tot[i] + (0.6 if nc_tot[i] >= 0 else -1.1), f"${nc_tot[i]:+.1f}M", ha="center", va="bottom" if nc_tot[i] >= 0 else "top", fontsize=8.3, fontweight="bold")
+        ax.text(i + w / 2, lab_tot[i] + (0.6 if lab_tot[i] >= 0 else -1.1), f"${lab_tot[i]:+.1f}M", ha="center", va="bottom" if lab_tot[i] >= 0 else "top", fontsize=8.3, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels(m3_lbls, fontsize=8.5)
-    ax.set_ylim(-8.0, 9.5)
+    ax.set_ylim(min(min(nc_tot), min(lab_tot), 0.0) * 1.24 - 2.0, max(max(nc_tot), max(lab_tot), 2.0) * 1.38 + 2.0)
     ax.set_ylabel("4-Year Combined Total PnL ($M)")
     ax.set_title("B. Commercial Hedger Protection")
-    ax.legend(loc="upper left", fontsize=8)
+    ax.legend(loc="lower right", fontsize=7.8)
 
     # Panel C: Opacity Tradeoff — Volume, MM PnL, Extreme Kinks
     ax = axes[2]
@@ -501,12 +527,12 @@ def plot_fig4_m3_cot(summary_df: pd.DataFrame) -> Path:
     ax2 = ax.twinx()
     ax2.bar(x + w / 2, kinks, width=w, color=PALETTE["crimson"], alpha=0.78, label="|Bfly| > $0.50 Days")
     for i in range(3):
-        ax.text(i - w / 2, vols[i] + 22, f"{vols[i]:.0f}", ha="center", fontsize=8.5, fontweight="bold")
+        ax.text(i - w / 2, vols[i] + 30, f"{vols[i]:.0f}", ha="center", fontsize=8.5, fontweight="bold")
         ax2.text(i + w / 2, kinks[i] + 0.5, f"{kinks[i]}d", ha="center", fontsize=8.5, fontweight="bold", color=PALETTE["crimson"])
     ax.set_xticks(x)
     ax.set_xticklabels(m3_lbls, fontsize=8.5)
-    ax.set_ylim(0, 1520)
-    ax2.set_ylim(0, 24)
+    ax.set_ylim(0, max(vols) * 1.30 + 100)
+    ax2.set_ylim(0, max(max(kinks), 10) * 1.45 + 3)
     ax.set_ylabel("Avg Daily Volume (contracts)")
     ax2.set_ylabel("Extreme Curve Kink Days (|Bfly|>$0.50)", color=PALETTE["crimson"])
     ax.set_title("C. Market Depth vs Curve Dislocations")
@@ -536,13 +562,13 @@ def plot_fig5_m5_manipulation(bundles: Dict[str, Any], summary_df: pd.DataFrame)
 
     # Panel A: Daily |index_manip_bps| Timeline
     ax = axes[0]
-    ax.plot(wk_df["dt"], wk_df["index_manip_bps"].abs(), color=PALETTE["crimson"], lw=1.4, label=f"Weak Gov (49d, max {r_wk['manip_max_bps']:.0f} bps)")
-    ax.plot(cx_df["dt"], cx_df["index_manip_bps"].abs(), color=PALETTE["emerald"], lw=2.0, label="CORTEX 4-Pillar (0d, 0.0 bps — Deterred!)")
+    ax.plot(wk_df["dt"], wk_df["index_manip_bps"].abs(), color=PALETTE["crimson"], lw=1.4, label=f"Weak Gov ({int(r_wk['manip_days'])}d, max {r_wk['manip_max_bps']:.0f} bps)")
+    ax.plot(cx_df["dt"], cx_df["index_manip_bps"].abs(), color=PALETTE["emerald"], lw=2.0, label=f"CORTEX 4-Pillar ({int(r_cx['manip_days'])}d, max {r_cx['manip_max_bps']:.1f} bps)")
     ax.set_title("A. Settlement Benchmark Distortion Timeline")
     ax.set_ylabel("|Index Manipulation| (bps)")
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax.set_ylim(-30, 1120)
+    ax.set_ylim(-30, max(100.0, float(r_wk["manip_max_bps"]) * 1.15))
     ax.legend(loc="upper right", fontsize=8.2)
 
     # Panel B: Deterrence & Enforcement Metrics
@@ -554,14 +580,15 @@ def plot_fig5_m5_manipulation(bundles: Dict[str, Any], summary_df: pd.DataFrame)
     w = 0.36
     ax.bar(x - w / 2, v_wk, width=w, color=PALETTE["crimson"], label="Weak Governance")
     ax.bar(x + w / 2, v_cx, width=w, color=PALETTE["emerald"], label="CORTEX 4-Pillar")
-    labels_wk = [f"{int(r_wk['giant_skew_cnt'])}/78", f"{int(r_wk['manip_days'])}d", f"{r_wk['exp_gap_mean']*100:.2f}¢", "0"]
-    labels_cx = [f"{int(r_cx['giant_skew_cnt'])}/78", "0d", f"{r_cx['exp_gap_mean']*100:.2f}¢", f"{int(r_cx['pos_limit_rejections'])}"]
+    labels_wk = [f"{int(r_wk['giant_skew_cnt'])}/{int(r_wk['giant_wakeups'])}", f"{int(r_wk['manip_days'])}d", f"{r_wk['exp_gap_mean']*100:.2f}¢", f"{int(r_wk['pos_limit_rejections'])}"]
+    labels_cx = [f"{int(r_cx['giant_skew_cnt'])}/{int(r_cx['giant_wakeups'])}", f"{int(r_cx['manip_days'])}d", f"{r_cx['exp_gap_mean']*100:.2f}¢", f"{int(r_cx['pos_limit_rejections'])}"]
+    ymax_b = max(max(v_wk), max(v_cx), 10.0)
     for i in range(len(cats)):
-        ax.text(i - w / 2, v_wk[i] + 1.2, labels_wk[i], ha="center", fontsize=8.2, fontweight="bold", color=PALETTE["crimson"])
-        ax.text(i + w / 2, v_cx[i] + 1.2, labels_cx[i], ha="center", fontsize=8.2, fontweight="bold", color=PALETTE["emerald"])
+        ax.text(i - w / 2, v_wk[i] + ymax_b * 0.025, labels_wk[i], ha="center", fontsize=8.2, fontweight="bold", color=PALETTE["crimson"])
+        ax.text(i + w / 2, v_cx[i] + ymax_b * 0.025, labels_cx[i], ha="center", fontsize=8.2, fontweight="bold", color=PALETTE["emerald"])
     ax.set_xticks(x)
     ax.set_xticklabels(cats, fontsize=8.5)
-    ax.set_ylim(0, 60)
+    ax.set_ylim(0, ymax_b * 1.25)
     ax.set_title("B. Autonomous Deterrence & Position Limits")
     ax.legend(loc="upper right", fontsize=8.2)
 
@@ -571,6 +598,7 @@ def plot_fig5_m5_manipulation(bundles: Dict[str, Any], summary_df: pd.DataFrame)
     w_wk = [r_wk["lab_tot_pnl"] / 1e6, r_wk["nc_giant_tot_pnl"] / 1e6, r_wk["arb_pnl"] / 1e6, r_wk["pred_pnl"] / 1e6]
     w_cx = [r_cx["lab_tot_pnl"] / 1e6, r_cx["nc_giant_tot_pnl"] / 1e6, r_cx["arb_pnl"] / 1e6, r_cx["pred_pnl"] / 1e6]
     w_bs = [r_base["lab_tot_pnl"] / 1e6, r_base["nc_giant_tot_pnl"] / 1e6, r_base["arb_pnl"] / 1e6, r_base["pred_pnl"] / 1e6]
+    lab_gain_m = (r_cx["lab_tot_pnl"] - r_wk["lab_tot_pnl"]) / 1e6
     xr = np.arange(len(roles))
     w3 = 0.26
     ax.bar(xr - w3, w_bs, width=w3, color=PALETTE["slate"], alpha=0.8, label="Clean Baseline")
@@ -583,8 +611,9 @@ def plot_fig5_m5_manipulation(bundles: Dict[str, Any], summary_df: pd.DataFrame)
     ax.set_xticks(xr)
     ax.set_xticklabels(roles, fontsize=8.5)
     ax.set_ylabel("4-Year Total PnL ($M)")
-    ax.set_ylim(-7.5, 12.8)
-    ax.set_title("C. Welfare Redistribution (+$15.2M AI Lab Gain)")
+    all_w = w_wk + w_cx + w_bs
+    ax.set_ylim(min(all_w) * 1.25 - 1.5, max(all_w) * 1.25 + 1.5)
+    ax.set_title(f"C. Welfare Redistribution ({lab_gain_m:+.1f}M USD AI Lab Delta)")
     ax.legend(loc="upper right", fontsize=8.0)
 
     plt.tight_layout()

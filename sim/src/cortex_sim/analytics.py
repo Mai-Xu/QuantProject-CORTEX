@@ -280,3 +280,77 @@ def check_rumor_reactions(res: SimulationResult) -> pd.DataFrame:
             "spot_move_5d_pct": 100.0 * (s5 / s0 - 1.0),
         })
     return pd.DataFrame(rows)
+
+
+def roll_adjusted_futures_price_series(
+    df: pd.DataFrame,
+    price_col: str = "M1_price",
+    sym_col: str = "M1_sym",
+    next_price_col: str = "M2_price",
+    next_sym_col: str = "M2_sym",
+) -> pd.Series:
+    """Construct a roll-free cumulative futures price-level series by stitching exact same-contract daily changes.
+
+    Avoids spurious roll-day basis jumps when evaluating multi-week IFRS-9 hedge effectiveness R^2.
+    """
+    prices = df[price_col].to_numpy(dtype=float)
+    syms = df[sym_col].astype(str).to_numpy() if sym_col in df.columns else None
+    has_next = (next_price_col in df.columns) and (next_sym_col in df.columns)
+    next_prices = df[next_price_col].to_numpy(dtype=float) if has_next else None
+    next_syms = df[next_sym_col].astype(str).to_numpy() if has_next else None
+
+    deltas = np.zeros(len(prices), dtype=float)
+    for i in range(1, len(prices)):
+        if syms is None or syms[i] == syms[i - 1]:
+            deltas[i] = prices[i] - prices[i - 1]
+        elif has_next and next_syms is not None and next_prices is not None and syms[i] == next_syms[i - 1]:
+            deltas[i] = prices[i] - next_prices[i - 1]
+        else:
+            deltas[i] = 0.0
+    base = float(prices[0]) if len(prices) > 0 else 0.0
+    return pd.Series(base + np.cumsum(deltas), index=df.index, name=f"{price_col}_roll_adj")
+
+
+def compute_ifrs9_hedge_effectiveness(
+    df: pd.DataFrame,
+    horizon_days: int = 21,
+    spot_col: str = "spot_true",
+) -> Dict[str, float]:
+    """Compute roll-adjusted IFRS-9 hedge effectiveness regression (dS_h vs roll-free dF_h) over `horizon_days`.
+
+    In split_single_model arms (where `G2_M1_price` & `gen2_share` exist), also computes the dynamic
+    two-contract (G1 + G2 weighted by active market share) composite hedge effectiveness R^2.
+    """
+    h = max(1, int(horizon_days))
+    if len(df) <= h + 5:
+        return {"horizon_days": float(h), "r2": 0.0, "beta": 0.0, "corr": 0.0}
+
+    f1_cont = roll_adjusted_futures_price_series(df, "M1_price", "M1_sym", "M2_price", "M2_sym")
+    ds = df[spot_col].diff(h)
+
+    if "G2_M1_price" in df.columns and "gen2_share" in df.columns and "gen1_spot_true" in df.columns:
+        # In split-model arms, M1_price tracks G1_M1 while G2_M1 tracks GEN2; evaluate dynamic fleet-weighted hedge
+        df1_1d = f1_cont.diff(1).fillna(0.0)
+        # Exclude roll jumps on G2_M1 (roll days align with M1_sym changes)
+        same_m1 = (df["M1_sym"] == df["M1_sym"].shift(1)).fillna(True)
+        dg2_1d = df["G2_M1_price"].diff(1).where(same_m1, 0.0).fillna(0.0)
+        w_g2 = df["gen2_share"].clip(0.0, 1.0).shift(1).fillna(df["gen2_share"].iloc[0])
+        comp_1d = (1.0 - w_g2) * df1_1d + w_g2 * dg2_1d
+        f_used = float(df["spot_true"].iloc[0]) + comp_1d.cumsum()
+        df_h = f_used.diff(h)
+        # True physical composite exposure
+        s_comp_1d = (1.0 - w_g2) * df["gen1_spot_true"].diff(1).fillna(0.0) + w_g2 * df["gen2_spot_norm_true"].diff(1).fillna(0.0)
+        ds = (float(df["spot_true"].iloc[0]) + s_comp_1d.cumsum()).diff(h)
+    else:
+        df_h = f1_cont.diff(h)
+
+    valid = pd.concat([ds.rename("ds"), df_h.rename("df")], axis=1).dropna()
+    if len(valid) < 10 or float(valid["df"].std()) < 1e-9 or float(valid["ds"].std()) < 1e-9:
+        return {"horizon_days": float(h), "r2": 0.0, "beta": 0.0, "corr": 0.0}
+    slope, _, r_val, _, _ = stats.linregress(valid["df"].to_numpy(), valid["ds"].to_numpy())
+    return {
+        "horizon_days": float(h),
+        "r2": round(float(r_val ** 2), 4),
+        "beta": round(float(slope), 4),
+        "corr": round(float(r_val), 4),
+    }

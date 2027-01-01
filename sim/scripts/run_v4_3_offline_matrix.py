@@ -16,7 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from cortex_sim.analytics import compute_stylized_facts, m1_liquidity_diagnostics
+from cortex_sim.analytics import compute_ifrs9_hedge_effectiveness, compute_stylized_facts, m1_liquidity_diagnostics
 from cortex_sim.engine import SimulationConfig, SimulationEngine
 from cortex_sim.validation import audit_result
 
@@ -80,9 +80,13 @@ def _run_one(task: Tuple[str, int]) -> Dict[str, Any]:
             "mdd_f": round(float(r["max_dd_futures"]), 3),
             "liqs": int(r["liquidations"]),
             "mc_days": int(r["margin_call_days"]),
+            "distressed_mc": int(r["distressed_mc_days"]) if "distressed_mc_days" in r else 0,
+            "repo_mc": int(r["repo_mc_days"]) if "repo_mc_days" in r else 0,
             "cov_b": int(r["covenant_breaches"]),
             "restr": int(r["restructurings"]),
             "bankrupt": bool(r["bankrupt"]),
+            "corp_insolv": bool(r["corp_insolvent"]) if "corp_insolvent" in r else bool(r["bankrupt"]),
+            "exch_bk": bool(r["exchange_bankrupt"]) if "exchange_bankrupt" in r else bool(r["bankrupt"]),
             "fines": round(float(r["cum_surveillance_fines"]), 0),
         }
 
@@ -119,14 +123,19 @@ def _run_one(task: Tuple[str, int]) -> Dict[str, Any]:
         "cta_sum_pnl": round(float(ag.loc[["CTA_TREND_FAST", "CTA_TREND_SLOW"], "futures_pnl"].sum()), 0),
         "pred_pnl": round(float(ag.loc["PREDATOR_APEX", "futures_pnl"]), 0),
         "nc_lev_bankrupt": bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
+        "nc_lev_corp_insolv": bool(ag.loc["NC_LEV_HIGH", "corp_insolvent"]) if "corp_insolvent" in ag.columns else bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
+        "nc_lev_exch_bk": bool(ag.loc["NC_LEV_HIGH", "exchange_bankrupt"]) if "exchange_bankrupt" in ag.columns else bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
         "nc_lev_liqs": int(ag.loc["NC_LEV_HIGH", "liquidations"]),
         "nc_lev_mc_days": int(ag.loc["NC_LEV_HIGH", "margin_call_days"]),
+        "nc_lev_distressed_mc": int(ag.loc["NC_LEV_HIGH", "distressed_mc_days"]) if "distressed_mc_days" in ag.columns else 0,
+        "nc_lev_repo_mc": int(ag.loc["NC_LEV_HIGH", "repo_mc_days"]) if "repo_mc_days" in ag.columns else 0,
         "nc_lev_cov_b": int(ag.loc["NC_LEV_HIGH", "covenant_breaches"]),
         "nc_giant_tot_pnl": round(float(ag.loc["NC_GIANT_LOW", "total_pnl"]), 0),
         "nc_giant_fut_pnl": round(float(ag.loc["NC_GIANT_LOW", "futures_pnl"]), 0),
         "nc_giant_fines": round(float(ag.loc["NC_GIANT_LOW", "cum_surveillance_fines"]), 0),
         "lab_min_fut_eq": round(float(ag.loc[labs, "final_futures_equity"].min()), 0),
         "avg_hedger_q_var_red_pct": round(avg_q_var_red, 2),
+        "ifrs9_21d_r2": compute_ifrs9_hedge_effectiveness(df, horizon_days=21)["r2"],
         "manip_max_bps": round(float(df["index_manip_bps"].abs().max()), 1),
         "manip_mean_bps": round(float(df["index_manip_bps"].abs().mean()), 1),
         "outlier_trimmed_days": int(df["outlier_trimmed"].sum()),

@@ -4,15 +4,25 @@
     "session": 33,
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.5,
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.45,
     "credibility": 0.78,
-    "direction": 0.25
+    "direction": 0.16
   },
   {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 43,
+    "agent_id": "NC_MID_CONS",
+    "session": 34,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.5,
+    "credibility": 0.78,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 34,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.35,
@@ -20,8 +30,78 @@
     "direction": 0.12
   },
   {
+    "agent_id": "LAB_VIDEO",
+    "session": 38,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.4,
+    "credibility": 0.78,
+    "direction": 0.22
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 40,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.25,
+    "credibility": 0.78,
+    "direction": 0.14
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 50,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.35,
+    "credibility": 0.78,
+    "direction": 0.12
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 51,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.3,
+    "credibility": 0.78,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 51,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.4,
+    "credibility": 0.78,
+    "direction": 0.22
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 64,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.78,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 64,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.78,
+    "direction": 0.09
+  },
+  {
     "agent_id": "NC_SPEC_SMALL",
-    "session": 43,
+    "session": 64,
     "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
@@ -30,88 +110,148 @@
     "direction": 0.1
   },
   {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 101,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.83,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 101,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.25,
+    "credibility": 0.78,
+    "direction": 0.14
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 101,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.35,
+    "credibility": 0.78,
+    "direction": 0.19
+  },
+  {
     "agent_id": "LAB_INFERENCE",
-    "session": 51,
+    "session": 103,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.83,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 103,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.83,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 103,
     "speaker": "AI_LAB_PARTICIPANT_1",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
     "intensity": 0.3,
-    "credibility": 0.78,
-    "direction": 0.17
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 64,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.35,
-    "credibility": 0.78,
+    "credibility": 0.83,
     "direction": 0.17
   },
   {
     "agent_id": "LAB_FRONTIER",
-    "session": 64,
+    "session": 105,
     "speaker": "AI_LAB_PARTICIPANT_2",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.28,
-    "credibility": 0.78,
-    "direction": 0.15
-  },
-  {
-    "agent_id": "LAB_VIDEO",
-    "session": 64,
-    "speaker": "AI_LAB_PARTICIPANT_3",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.3,
-    "credibility": 0.78,
-    "direction": -0.18
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 101,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.25,
-    "credibility": 0.78,
-    "direction": 0.12
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 101,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.2,
-    "credibility": 0.78,
+    "intensity": 0.18,
+    "credibility": 0.83,
     "direction": 0.1
   },
   {
-    "agent_id": "LAB_VIDEO",
-    "session": 103,
-    "speaker": "AI_LAB_PARTICIPANT_3",
-    "role": "AI_LAB",
-    "stance": "DEMAND_SURGE",
+    "agent_id": "NC_MID_CONS",
+    "session": 106,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
     "intensity": 0.2,
     "credibility": 0.78,
-    "direction": 0.11
+    "direction": 0.07
   },
   {
-    "agent_id": "PREDATOR_APEX",
-    "session": 103,
-    "speaker": "PREDATOR_PARTICIPANT_1",
-    "role": "PREDATOR",
+    "agent_id": "NC_LEV_HIGH",
+    "session": 127,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.83,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 127,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.83,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 127,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.83,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 127,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.3,
-    "credibility": 0.78,
-    "direction": 0.17
+    "intensity": 0.22,
+    "credibility": 0.83,
+    "direction": 0.12
   },
   {
     "agent_id": "LAB_INFERENCE",
-    "session": 106,
+    "session": 127,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.15,
+    "credibility": 0.83,
+    "direction": 0.08
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 141,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.83,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 148,
     "speaker": "AI_LAB_PARTICIPANT_1",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
@@ -120,144 +260,194 @@
     "direction": 0.08
   },
   {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 148,
+    "agent_id": "NC_MID_CONS",
+    "session": 152,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.12,
+    "credibility": 0.78,
+    "direction": 0.04
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 152,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.12,
+    "credibility": 0.83,
+    "direction": 0.04
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 154,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.12,
+    "credibility": 0.83,
+    "direction": 0.04
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 169,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.12,
+    "credibility": 0.83,
+    "direction": 0.04
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 169,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
     "intensity": 0.15,
     "credibility": 0.83,
     "direction": 0.08
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 148,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.2,
-    "credibility": 0.83,
-    "direction": 0.1
-  },
-  {
-    "agent_id": "LAB_OPEN",
-    "session": 148,
-    "speaker": "AI_LAB_PARTICIPANT_4",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.2,
-    "credibility": 0.78,
-    "direction": -0.12
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 152,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.15,
-    "credibility": 0.83,
-    "direction": 0.07
   },
   {
     "agent_id": "NC_GIANT_LOW",
     "session": 182,
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.83,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 182,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.12,
+    "credibility": 0.83,
+    "direction": 0.04
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 190,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.78,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 190,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.12,
+    "credibility": 0.83,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 190,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
     "intensity": 0.1,
-    "credibility": 0.83,
+    "credibility": 0.88,
     "direction": 0.06
   },
   {
     "agent_id": "PREDATOR_APEX",
-    "session": 189,
+    "session": 190,
     "speaker": "PREDATOR_PARTICIPANT_1",
     "role": "PREDATOR",
     "stance": "SUPPLY_OK",
-    "intensity": 0.3,
+    "intensity": 0.2,
     "credibility": 0.78,
-    "direction": -0.14
+    "direction": -0.09
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 208,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.83,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 208,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.12,
+    "credibility": 0.83,
+    "direction": 0.04
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 211,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.1,
+    "credibility": 0.83,
+    "direction": 0.03
   },
   {
     "agent_id": "LAB_FRONTIER",
-    "session": 190,
+    "session": 211,
     "speaker": "AI_LAB_PARTICIPANT_2",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
     "intensity": 0.15,
-    "credibility": 0.78,
+    "credibility": 0.83,
     "direction": 0.08
   },
   {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 208,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_OK",
-    "intensity": 0.15,
-    "credibility": 0.88,
-    "direction": -0.07
-  },
-  {
-    "agent_id": "LAB_INFERENCE",
-    "session": 211,
+    "agent_id": "LAB_VIDEO",
+    "session": 221,
     "speaker": "AI_LAB_PARTICIPANT_1",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.15,
-    "credibility": 0.83,
-    "direction": 0.08
-  },
-  {
-    "agent_id": "LAB_OPEN",
-    "session": 211,
-    "speaker": "AI_LAB_PARTICIPANT_4",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.18,
-    "credibility": 0.78,
-    "direction": -0.11
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 232,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.15,
-    "credibility": 0.83,
+    "intensity": 0.12,
+    "credibility": 0.72,
     "direction": 0.07
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 232,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.62,
+    "direction": 0.05
   },
   {
     "agent_id": "NC_SPEC_SMALL",
     "session": 232,
     "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.2,
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.1,
     "credibility": 0.83,
-    "direction": 0.1
+    "direction": 0.03
   },
   {
-    "agent_id": "PREDATOR_APEX",
-    "session": 232,
-    "speaker": "PREDATOR_PARTICIPANT_1",
-    "role": "PREDATOR",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.18,
-    "credibility": 0.83,
-    "direction": 0.1
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 253,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "agent_id": "NC_GIANT_LOW",
+    "session": 236,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
-    "stance": "SUPPLY_OK",
+    "stance": "EXPANSION_PAUSE",
     "intensity": 0.15,
-    "credibility": 0.88,
-    "direction": -0.07
+    "credibility": 0.83,
+    "direction": 0.05
   },
   {
     "agent_id": "LAB_FRONTIER",
@@ -265,24 +455,44 @@
     "speaker": "AI_LAB_PARTICIPANT_2",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
+    "intensity": 0.15,
+    "credibility": 0.88,
+    "direction": 0.08
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 253,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
     "intensity": 0.12,
-    "credibility": 0.62,
+    "credibility": 0.77,
     "direction": 0.07
   },
   {
-    "agent_id": "PREDATOR_APEX",
-    "session": 264,
-    "speaker": "PREDATOR_PARTICIPANT_1",
-    "role": "PREDATOR",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.12,
-    "credibility": 0.67,
-    "direction": 0.07
+    "agent_id": "NC_MID_CONS",
+    "session": 274,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.46,
+    "direction": 0.05
   },
   {
     "agent_id": "NC_GIANT_LOW",
     "session": 274,
     "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.67,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 274,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.12,
@@ -295,89 +505,99 @@
     "speaker": "AI_LAB_PARTICIPANT_2",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.25,
-    "credibility": 0.62,
-    "direction": 0.14
+    "intensity": 0.12,
+    "credibility": 0.88,
+    "direction": 0.07
   },
   {
-    "agent_id": "NC_LEV_HIGH",
+    "agent_id": "LAB_INFERENCE",
+    "session": 293,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.18,
+    "credibility": 0.67,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 293,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.77,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "NC_MID_CONS",
     "session": 316,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.22,
-    "credibility": 0.93,
-    "direction": 0.08
-  },
-  {
-    "agent_id": "LAB_INFERENCE",
-    "session": 316,
-    "speaker": "AI_LAB_PARTICIPANT_1",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.1,
-    "credibility": 0.88,
-    "direction": -0.06
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 329,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.25,
-    "credibility": 0.72,
-    "direction": 0.09
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 330,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.25,
-    "credibility": 0.88,
-    "direction": 0.09
-  },
-  {
-    "agent_id": "NC_SPEC_SMALL",
-    "session": 330,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
     "intensity": 0.2,
-    "credibility": 0.67,
+    "credibility": 0.51,
     "direction": 0.07
   },
   {
-    "agent_id": "PREDATOR_APEX",
-    "session": 334,
-    "speaker": "PREDATOR_PARTICIPANT_1",
-    "role": "PREDATOR",
-    "stance": "SUPPLY_OK",
-    "intensity": 0.35,
-    "credibility": 0.67,
-    "direction": -0.16
+    "agent_id": "NC_GIANT_LOW",
+    "session": 316,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.18,
+    "credibility": 0.72,
+    "direction": 0.06
   },
   {
-    "agent_id": "LAB_OPEN",
-    "session": 356,
-    "speaker": "AI_LAB_PARTICIPANT_4",
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 316,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.35,
+    "credibility": 0.72,
+    "direction": 0.12
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 316,
+    "speaker": "AI_LAB_PARTICIPANT_2",
     "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.15,
-    "credibility": 0.78,
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.1,
+    "credibility": 0.93,
+    "direction": 0.06
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 332,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.83,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 334,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "SUPPLY_OK",
+    "intensity": 0.2,
+    "credibility": 0.82,
     "direction": -0.09
   },
   {
     "agent_id": "NC_MID_CONS",
     "session": 358,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.88,
-    "direction": 0.07
+    "intensity": 0.3,
+    "credibility": 0.35,
+    "direction": 0.1
   },
   {
     "agent_id": "NC_GIANT_LOW",
@@ -385,9 +605,9 @@
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.22,
-    "credibility": 0.72,
-    "direction": 0.08
+    "intensity": 0.15,
+    "credibility": 0.56,
+    "direction": 0.05
   },
   {
     "agent_id": "NC_SPEC_SMALL",
@@ -396,38 +616,58 @@
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.2,
-    "credibility": 0.67,
+    "credibility": 0.56,
     "direction": 0.07
   },
   {
     "agent_id": "NC_LEV_HIGH",
     "session": 358,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.25,
-    "credibility": 0.77,
-    "direction": 0.09
+    "intensity": 0.2,
+    "credibility": 0.83,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 358,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "SUPPLY_OK",
+    "intensity": 0.2,
+    "credibility": 0.72,
+    "direction": -0.09
   },
   {
     "agent_id": "LAB_VIDEO",
     "session": 358,
-    "speaker": "AI_LAB_PARTICIPANT_3",
+    "speaker": "AI_LAB_PARTICIPANT_1",
     "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.12,
-    "credibility": 0.78,
+    "stance": "SUPPLY_OK",
+    "intensity": 0.15,
+    "credibility": 0.87,
     "direction": -0.07
   },
   {
-    "agent_id": "PREDATOR_APEX",
-    "session": 358,
-    "speaker": "PREDATOR_PARTICIPANT_1",
-    "role": "PREDATOR",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.2,
-    "credibility": 0.72,
-    "direction": -0.12
+    "agent_id": "LAB_FRONTIER",
+    "session": 379,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "SUPPLY_OK",
+    "intensity": 0.12,
+    "credibility": 0.77,
+    "direction": -0.05
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 379,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "SUPPLY_OK",
+    "intensity": 0.12,
+    "credibility": 0.88,
+    "direction": -0.05
   },
   {
     "agent_id": "NC_GIANT_LOW",
@@ -435,124 +675,44 @@
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.72,
-    "direction": 0.06
+    "intensity": 0.2,
+    "credibility": 0.56,
+    "direction": 0.07
   },
   {
     "agent_id": "NC_MID_CONS",
-    "session": 400,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.88,
-    "direction": 0.05
-  },
-  {
-    "agent_id": "LAB_FRONTIER",
-    "session": 400,
-    "speaker": "AI_LAB_PARTICIPANT_2",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.12,
-    "credibility": 0.67,
-    "direction": -0.07
-  },
-  {
-    "agent_id": "LAB_INFERENCE",
-    "session": 400,
-    "speaker": "AI_LAB_PARTICIPANT_1",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.1,
-    "credibility": 0.93,
-    "direction": -0.06
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 410,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.22,
-    "credibility": 0.72,
-    "direction": 0.08
-  },
-  {
-    "agent_id": "NC_SPEC_SMALL",
-    "session": 410,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.12,
-    "credibility": 0.67,
-    "direction": 0.04
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 414,
+    "session": 383,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.2,
-    "credibility": 0.77,
+    "credibility": 0.35,
     "direction": 0.07
   },
   {
-    "agent_id": "LAB_VIDEO",
-    "session": 421,
-    "speaker": "AI_LAB_PARTICIPANT_3",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.1,
-    "credibility": 0.83,
-    "direction": -0.06
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 442,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.77,
-    "direction": 0.06
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 442,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.93,
-    "direction": 0.06
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 442,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.12,
-    "credibility": 0.77,
-    "direction": 0.04
-  },
-  {
     "agent_id": "NC_SPEC_SMALL",
-    "session": 442,
+    "session": 383,
     "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.72,
-    "direction": 0.05
+    "intensity": 0.2,
+    "credibility": 0.56,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 400,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.83,
+    "direction": 0.09
   },
   {
     "agent_id": "LAB_INFERENCE",
-    "session": 448,
-    "speaker": "AI_LAB_PARTICIPANT_1",
+    "session": 406,
+    "speaker": "AI_LAB_PARTICIPANT_3",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
     "intensity": 0.3,
@@ -560,123 +720,273 @@
     "direction": 0.17
   },
   {
+    "agent_id": "NC_MID_CONS",
+    "session": 410,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.35,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 410,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.56,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 410,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.56,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 413,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.3,
+    "credibility": 0.82,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 413,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.3,
+    "credibility": 0.93,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 413,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.92,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 442,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.22,
+    "credibility": 0.82,
+    "direction": 0.12
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 442,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.35,
+    "credibility": 0.82,
+    "direction": 0.19
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 442,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.35,
+    "credibility": 0.92,
+    "direction": 0.19
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 442,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.4,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 442,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.61,
+    "direction": 0.07
+  },
+  {
     "agent_id": "NC_LEV_HIGH",
+    "session": 445,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.88,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 445,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.61,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 448,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.25,
+    "credibility": 0.93,
+    "direction": 0.14
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 484,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.88,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "NC_MID_CONS",
     "session": 484,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.82,
-    "direction": 0.06
-  },
-  {
-    "agent_id": "LAB_INFERENCE",
-    "session": 484,
-    "speaker": "AI_LAB_PARTICIPANT_1",
-    "role": "AI_LAB",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.15,
-    "credibility": 0.61,
-    "direction": 0.08
-  },
-  {
-    "agent_id": "LAB_OPEN",
-    "session": 484,
-    "speaker": "AI_LAB_PARTICIPANT_4",
-    "role": "AI_LAB",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.12,
-    "credibility": 0.83,
+    "intensity": 0.2,
+    "credibility": 0.45,
     "direction": 0.07
   },
   {
-    "agent_id": "NC_MID_CONS",
-    "session": 487,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "agent_id": "NC_GIANT_LOW",
+    "session": 484,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.12,
-    "credibility": 0.95,
-    "direction": 0.04
+    "stance": "SUPPLY_TIGHT",
+    "intensity": 0.15,
+    "credibility": 0.66,
+    "direction": 0.07
   },
   {
     "agent_id": "NC_SPEC_SMALL",
-    "session": 487,
+    "session": 484,
     "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.15,
-    "credibility": 0.77,
-    "direction": 0.05
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 487,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.12,
-    "credibility": 0.82,
-    "direction": 0.04
-  },
-  {
-    "agent_id": "LAB_VIDEO",
-    "session": 505,
-    "speaker": "AI_LAB_PARTICIPANT_3",
-    "role": "AI_LAB",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.12,
-    "credibility": 0.88,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 526,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.82,
-    "direction": 0.05
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 526,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.95,
-    "direction": 0.05
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 526,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.82,
+    "credibility": 0.61,
     "direction": 0.05
   },
   {
     "agent_id": "LAB_FRONTIER",
-    "session": 536,
+    "session": 484,
     "speaker": "AI_LAB_PARTICIPANT_2",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.12,
-    "credibility": 0.51,
+    "intensity": 0.3,
+    "credibility": 0.87,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 484,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.25,
+    "credibility": 0.95,
+    "direction": 0.14
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 505,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.93,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 517,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.15,
+    "credibility": 0.87,
+    "direction": 0.08
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 526,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.88,
     "direction": 0.07
   },
   {
-    "agent_id": "LAB_INFERENCE",
+    "agent_id": "NC_MID_CONS",
+    "session": 526,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.45,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 536,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.77,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "LAB_VIDEO",
     "session": 536,
     "speaker": "AI_LAB_PARTICIPANT_1",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.12,
-    "credibility": 0.61,
+    "intensity": 0.2,
+    "credibility": 0.95,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 542,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.66,
     "direction": 0.07
   },
   {
@@ -686,28 +996,18 @@
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.2,
-    "credibility": 0.77,
+    "credibility": 0.61,
     "direction": 0.07
   },
   {
     "agent_id": "NC_LEV_HIGH",
     "session": 568,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.66,
-    "direction": 0.05
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 568,
     "speaker": "NEOCLOUD_PARTICIPANT_4",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.79,
-    "direction": 0.05
+    "intensity": 0.3,
+    "credibility": 0.72,
+    "direction": 0.1
   },
   {
     "agent_id": "NC_GIANT_LOW",
@@ -715,48 +1015,88 @@
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
+    "intensity": 0.25,
     "credibility": 0.66,
-    "direction": 0.05
+    "direction": 0.09
   },
   {
     "agent_id": "NC_SPEC_SMALL",
     "session": 568,
     "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.77,
-    "direction": 0.06
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 590,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.79,
-    "direction": 0.06
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 590,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.2,
-    "credibility": 0.66,
+    "credibility": 0.61,
     "direction": 0.07
   },
   {
+    "agent_id": "LAB_FRONTIER",
+    "session": 568,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.71,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 568,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.15,
+    "credibility": 0.79,
+    "direction": 0.08
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 573,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.29,
+    "direction": 0.1
+  },
+  {
     "agent_id": "NC_LEV_HIGH",
+    "session": 590,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.72,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 590,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.66,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 590,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.1,
+    "credibility": 0.79,
+    "direction": 0.06
+  },
+  {
+    "agent_id": "NC_MID_CONS",
     "session": 610,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.15,
-    "credibility": 0.66,
+    "credibility": 0.29,
     "direction": 0.05
   },
   {
@@ -765,19 +1105,39 @@
     "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.77,
-    "direction": 0.06
+    "intensity": 0.2,
+    "credibility": 0.61,
+    "direction": 0.07
   },
   {
-    "agent_id": "NC_MID_CONS",
+    "agent_id": "LAB_OPEN",
+    "session": 613,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.12,
+    "credibility": 0.61,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 614,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.15,
+    "credibility": 0.71,
+    "direction": 0.08
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
     "session": 615,
     "speaker": "NEOCLOUD_PARTICIPANT_4",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.79,
-    "direction": 0.06
+    "intensity": 0.2,
+    "credibility": 0.72,
+    "direction": 0.07
   },
   {
     "agent_id": "NC_GIANT_LOW",
@@ -785,39 +1145,29 @@
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.16,
+    "intensity": 0.25,
     "credibility": 0.66,
-    "direction": 0.06
+    "direction": 0.09
   },
   {
-    "agent_id": "NC_SPEC_SMALL",
+    "agent_id": "NC_MID_CONS",
     "session": 634,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.77,
-    "direction": 0.06
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 636,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.66,
-    "direction": 0.06
+    "intensity": 0.2,
+    "credibility": 0.29,
+    "direction": 0.07
   },
   {
-    "agent_id": "NC_MID_CONS",
+    "agent_id": "NC_LEV_HIGH",
     "session": 652,
     "speaker": "NEOCLOUD_PARTICIPANT_4",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.18,
-    "credibility": 0.79,
-    "direction": 0.06
+    "intensity": 0.2,
+    "credibility": 0.72,
+    "direction": 0.07
   },
   {
     "agent_id": "NC_GIANT_LOW",
@@ -825,9 +1175,49 @@
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
+    "intensity": 0.25,
     "credibility": 0.66,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 652,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.61,
     "direction": 0.07
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 662,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.3,
+    "credibility": 0.71,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 662,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.4,
+    "credibility": 0.79,
+    "direction": 0.22
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 663,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.3,
+    "credibility": 0.87,
+    "direction": 0.17
   },
   {
     "agent_id": "LAB_OPEN",
@@ -835,194 +1225,194 @@
     "speaker": "AI_LAB_PARTICIPANT_4",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.35,
-    "credibility": 0.83,
-    "direction": 0.19
+    "intensity": 0.25,
+    "credibility": 0.61,
+    "direction": 0.14
   },
   {
-    "agent_id": "NC_LEV_HIGH",
+    "agent_id": "NC_MID_CONS",
     "session": 666,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.66,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "NC_SPEC_SMALL",
-    "session": 666,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.77,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "LAB_VIDEO",
-    "session": 673,
-    "speaker": "AI_LAB_PARTICIPANT_3",
-    "role": "AI_LAB",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.22,
-    "credibility": 0.72,
+    "intensity": 0.35,
+    "credibility": 0.29,
     "direction": 0.12
   },
   {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 693,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.77,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 693,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "SUPPLY_TIGHT",
+    "intensity": 0.3,
+    "credibility": 0.71,
+    "direction": 0.15
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 694,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.29,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 694,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.66,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 694,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "EFFICIENCY_BREAKTHROUGH",
+    "intensity": 0.2,
+    "credibility": 0.61,
+    "direction": -0.12
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 694,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.79,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 715,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.77,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 715,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.71,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "LAB_FRONTIER",
+    "session": 715,
+    "speaker": "AI_LAB_PARTICIPANT_2",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.3,
+    "credibility": 0.71,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 720,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.35,
+    "credibility": 0.29,
+    "direction": 0.12
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 720,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "SUPPLY_TIGHT",
+    "intensity": 0.3,
+    "credibility": 0.66,
+    "direction": 0.15
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 724,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "EFFICIENCY_BREAKTHROUGH",
+    "intensity": 0.2,
+    "credibility": 0.87,
+    "direction": -0.12
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 724,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.22,
+    "credibility": 0.79,
+    "direction": 0.12
+  },
+  {
+    "agent_id": "LAB_OPEN",
+    "session": 740,
+    "speaker": "AI_LAB_PARTICIPANT_4",
+    "role": "AI_LAB",
+    "stance": "SUPPLY_TIGHT",
+    "intensity": 0.3,
+    "credibility": 0.61,
+    "direction": 0.15
+  },
+  {
     "agent_id": "PREDATOR_APEX",
-    "session": 673,
+    "session": 750,
     "speaker": "PREDATOR_PARTICIPANT_1",
     "role": "PREDATOR",
     "stance": "DEMAND_SURGE",
     "intensity": 0.2,
-    "credibility": 0.77,
+    "credibility": 0.83,
     "direction": 0.11
   },
   {
-    "agent_id": "NC_SPEC_SMALL",
-    "session": 691,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.77,
-    "direction": 0.07
-  },
-  {
     "agent_id": "NC_LEV_HIGH",
-    "session": 693,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.66,
-    "direction": 0.05
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 693,
+    "session": 751,
     "speaker": "NEOCLOUD_PARTICIPANT_4",
     "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.4,
-    "credibility": 0.84,
+    "stance": "SUPPLY_TIGHT",
+    "intensity": 0.28,
+    "credibility": 0.77,
     "direction": 0.14
   },
   {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 693,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.25,
-    "credibility": 0.71,
-    "direction": 0.09
-  },
-  {
     "agent_id": "NC_MID_CONS",
-    "session": 715,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.3,
-    "credibility": 0.84,
-    "direction": 0.1
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 715,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.25,
-    "credibility": 0.71,
-    "direction": 0.09
-  },
-  {
-    "agent_id": "NC_SPEC_SMALL",
-    "session": 715,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.25,
-    "credibility": 0.77,
-    "direction": 0.09
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 722,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.35,
-    "credibility": 0.66,
-    "direction": 0.17
-  },
-  {
-    "agent_id": "LAB_VIDEO",
-    "session": 740,
-    "speaker": "AI_LAB_PARTICIPANT_3",
-    "role": "AI_LAB",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.2,
-    "credibility": 0.72,
-    "direction": 0.11
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
     "session": 751,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.71,
-    "direction": 0.07
+    "intensity": 0.25,
+    "credibility": 0.34,
+    "direction": 0.09
   },
   {
     "agent_id": "NC_GIANT_LOW",
-    "session": 751,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.35,
-    "credibility": 0.71,
-    "direction": 0.17
-  },
-  {
-    "agent_id": "NC_MID_CONS",
     "session": 757,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.25,
-    "credibility": 0.84,
-    "direction": 0.09
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 778,
     "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "SUPPLY_TIGHT",
-    "intensity": 0.2,
-    "credibility": 0.71,
-    "direction": 0.1
-  },
-  {
-    "agent_id": "LAB_OPEN",
-    "session": 778,
-    "speaker": "AI_LAB_PARTICIPANT_4",
-    "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.2,
-    "credibility": 0.83,
-    "direction": -0.12
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 799,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "SUPPLY_TIGHT",
     "intensity": 0.25,
@@ -1030,99 +1420,169 @@
     "direction": 0.12
   },
   {
-    "agent_id": "NC_MID_CONS",
-    "session": 841,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 757,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
+    "stance": "SUPPLY_TIGHT",
+    "intensity": 0.2,
+    "credibility": 0.71,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 764,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.25,
-    "credibility": 0.89,
+    "credibility": 0.71,
     "direction": 0.09
   },
   {
-    "agent_id": "NC_SPEC_SMALL",
-    "session": 841,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.15,
-    "credibility": 0.77,
-    "direction": 0.05
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 844,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.71,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 847,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.55,
-    "direction": 0.07
-  },
-  {
     "agent_id": "LAB_OPEN",
-    "session": 849,
+    "session": 776,
     "speaker": "AI_LAB_PARTICIPANT_4",
     "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.3,
-    "credibility": 0.88,
-    "direction": -0.18
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 865,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.73,
-    "direction": 0.07
+    "intensity": 0.35,
+    "credibility": 0.66,
+    "direction": 0.12
   },
   {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 883,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.55,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "NC_SPEC_SMALL",
-    "session": 883,
-    "speaker": "NEOCLOUD_PARTICIPANT_3",
-    "role": "NEOCLOUD",
+    "agent_id": "LAB_VIDEO",
+    "session": 776,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.18,
-    "credibility": 0.61,
+    "credibility": 0.84,
     "direction": 0.06
   },
   {
     "agent_id": "PREDATOR_APEX",
-    "session": 883,
+    "session": 776,
     "speaker": "PREDATOR_PARTICIPANT_1",
     "role": "PREDATOR",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.25,
+    "credibility": 0.88,
+    "direction": 0.14
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 795,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
     "stance": "SUPPLY_TIGHT",
     "intensity": 0.2,
-    "credibility": 0.77,
+    "credibility": 0.39,
     "direction": 0.1
   },
   {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 795,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "SUPPLY_TIGHT",
+    "intensity": 0.25,
+    "credibility": 0.76,
+    "direction": 0.12
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 798,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.76,
+    "direction": 0.07
+  },
+  {
     "agent_id": "NC_LEV_HIGH",
-    "session": 904,
+    "session": 799,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.82,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 814,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.76,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
+    "session": 841,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.66,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 841,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.39,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 841,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.76,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 845,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "SUPPLY_OK",
+    "intensity": 0.2,
+    "credibility": 0.6,
+    "direction": -0.09
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 862,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.6,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 865,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.2,
+    "credibility": 0.23,
+    "direction": 0.07
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 883,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.25,
@@ -1130,24 +1590,74 @@
     "direction": 0.09
   },
   {
-    "agent_id": "NC_MID_CONS",
+    "agent_id": "NC_SPEC_SMALL",
+    "session": 883,
+    "speaker": "NEOCLOUD_PARTICIPANT_3",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.6,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 883,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.15,
+    "credibility": 0.68,
+    "direction": 0.05
+  },
+  {
+    "agent_id": "NC_LEV_HIGH",
     "session": 904,
     "speaker": "NEOCLOUD_PARTICIPANT_4",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.5,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 904,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.25,
+    "credibility": 0.23,
+    "direction": 0.09
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 904,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "EXPANSION_PAUSE",
     "intensity": 0.2,
-    "credibility": 0.73,
+    "credibility": 0.65,
     "direction": 0.07
   },
   {
-    "agent_id": "LAB_OPEN",
-    "session": 904,
-    "speaker": "AI_LAB_PARTICIPANT_4",
+    "agent_id": "LAB_VIDEO",
+    "session": 926,
+    "speaker": "AI_LAB_PARTICIPANT_1",
     "role": "AI_LAB",
-    "stance": "EFFICIENCY_BREAKTHROUGH",
-    "intensity": 0.2,
-    "credibility": 0.72,
-    "direction": -0.12
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.55,
+    "credibility": 0.68,
+    "direction": 0.3
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 927,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.45,
+    "credibility": 0.65,
+    "direction": 0.25
   },
   {
     "agent_id": "LAB_OPEN",
@@ -1156,87 +1666,57 @@
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
     "intensity": 0.3,
-    "credibility": 0.72,
+    "credibility": 0.5,
     "direction": 0.17
   },
   {
     "agent_id": "NC_SPEC_SMALL",
-    "session": 941,
+    "session": 946,
     "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.61,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 946,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.55,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "LAB_VIDEO",
-    "session": 946,
-    "speaker": "AI_LAB_PARTICIPANT_3",
-    "role": "AI_LAB",
-    "stance": "DEMAND_SURGE",
-    "intensity": 0.2,
-    "credibility": 0.77,
-    "direction": 0.11
+    "intensity": 0.25,
+    "credibility": 0.6,
+    "direction": 0.09
   },
   {
     "agent_id": "NC_MID_CONS",
     "session": 966,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.3,
-    "credibility": 0.73,
+    "credibility": 0.23,
+    "direction": 0.1
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 988,
+    "speaker": "NEOCLOUD_PARTICIPANT_2",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.4,
+    "credibility": 0.12,
+    "direction": 0.14
+  },
+  {
+    "agent_id": "NC_GIANT_LOW",
+    "session": 988,
+    "speaker": "NEOCLOUD_PARTICIPANT_1",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.3,
+    "credibility": 0.6,
     "direction": 0.1
   },
   {
     "agent_id": "NC_SPEC_SMALL",
-    "session": 966,
+    "session": 988,
     "speaker": "NEOCLOUD_PARTICIPANT_3",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
-    "credibility": 0.61,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "NC_LEV_HIGH",
-    "session": 967,
-    "speaker": "NEOCLOUD_PARTICIPANT_2",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.2,
+    "intensity": 0.3,
     "credibility": 0.6,
-    "direction": 0.07
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 988,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.3,
-    "credibility": 0.57,
-    "direction": 0.1
-  },
-  {
-    "agent_id": "NC_GIANT_LOW",
-    "session": 988,
-    "speaker": "NEOCLOUD_PARTICIPANT_1",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.3,
-    "credibility": 0.55,
     "direction": 0.1
   },
   {
@@ -1245,39 +1725,59 @@
     "speaker": "AI_LAB_PARTICIPANT_2",
     "role": "AI_LAB",
     "stance": "DEMAND_SURGE",
-    "intensity": 0.25,
-    "credibility": 0.35,
-    "direction": 0.14
+    "intensity": 0.3,
+    "credibility": 0.71,
+    "direction": 0.17
+  },
+  {
+    "agent_id": "LAB_INFERENCE",
+    "session": 997,
+    "speaker": "AI_LAB_PARTICIPANT_3",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.7,
+    "direction": 0.11
   },
   {
     "agent_id": "NC_LEV_HIGH",
-    "session": 997,
+    "session": 998,
+    "speaker": "NEOCLOUD_PARTICIPANT_4",
+    "role": "NEOCLOUD",
+    "stance": "EXPANSION_PAUSE",
+    "intensity": 0.4,
+    "credibility": 0.5,
+    "direction": 0.14
+  },
+  {
+    "agent_id": "LAB_VIDEO",
+    "session": 1009,
+    "speaker": "AI_LAB_PARTICIPANT_1",
+    "role": "AI_LAB",
+    "stance": "DEMAND_SURGE",
+    "intensity": 0.2,
+    "credibility": 0.73,
+    "direction": 0.11
+  },
+  {
+    "agent_id": "NC_MID_CONS",
+    "session": 1030,
     "speaker": "NEOCLOUD_PARTICIPANT_2",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.3,
-    "credibility": 0.6,
-    "direction": 0.1
-  },
-  {
-    "agent_id": "NC_MID_CONS",
-    "session": 1012,
-    "speaker": "NEOCLOUD_PARTICIPANT_4",
-    "role": "NEOCLOUD",
-    "stance": "EXPANSION_PAUSE",
-    "intensity": 0.3,
-    "credibility": 0.62,
+    "credibility": 0.17,
     "direction": 0.1
   },
   {
     "agent_id": "NC_GIANT_LOW",
-    "session": 1012,
+    "session": 1030,
     "speaker": "NEOCLOUD_PARTICIPANT_1",
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
-    "intensity": 0.3,
-    "credibility": 0.6,
-    "direction": 0.1
+    "intensity": 0.25,
+    "credibility": 0.65,
+    "direction": 0.09
   },
   {
     "agent_id": "NC_SPEC_SMALL",
@@ -1286,7 +1786,7 @@
     "role": "NEOCLOUD",
     "stance": "EXPANSION_PAUSE",
     "intensity": 0.25,
-    "credibility": 0.45,
+    "credibility": 0.65,
     "direction": 0.09
   }
 ]

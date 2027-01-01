@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 from .calendar import TradingCalendar
 from .orderbook import LimitOrderBook
@@ -41,6 +41,7 @@ class FuturesAccount:
     liquidation_count: int = 0
     adl_haircut_paid: int = 0
     is_bankrupt: bool = False
+    ever_bankrupt: bool = False
 
     def qty(self, symbol: str) -> int:
         pos = self.positions.get(symbol)
@@ -119,7 +120,11 @@ class Exchange:
         # v4.3 Warehouse Receipt collateral & expiry position limit state
         self.pledged_short_contracts: Dict[str, int] = {}
         self.pos_limit_exempt_agents: set[str] = set()
+        self.bona_fide_hedge_caps: Dict[str, tuple[Side, int]] = {}
         self.pos_limit_rejections: int = 0
+        self.pos_limit_rejections_by_agent: Dict[str, int] = {}
+        self.intraday_margin_hook: Optional[Callable[[str], float]] = None
+        self.default_cure_hook: Optional[Callable[[str, int], int]] = None
         self.active_spread_pairs: tuple[tuple[str, str, str], ...] = build_spread_pairs_for_slots(calendar.slot_names)
 
     def register_account(self, agent_id: str, initial_cash_usd: float) -> FuturesAccount:
@@ -383,6 +388,34 @@ class Exchange:
             p.qty for acc in self.accounts.values() if (p := acc.positions.get(symbol)) is not None and p.qty > 0
         )
 
+    def _record_pos_limit_rejection(self, agent_id: str) -> None:
+        self.pos_limit_rejections += 1
+        self.pos_limit_rejections_by_agent[agent_id] = self.pos_limit_rejections_by_agent.get(agent_id, 0) + 1
+
+    def _near_expiry_pos_limit_cap(self, agent_id: str, symbol: str, side: Side, qty: int) -> int:
+        """Return max allowed contracts in [0, qty] under front-month near-expiry position limit & bona-fide hedge exemption."""
+        pos_lim_share = self.config.m1_expiry_pos_limit_share
+        if (
+            pos_lim_share is None
+            or qty <= 0
+            or agent_id in self.pos_limit_exempt_agents
+            or self._is_reducing(agent_id, symbol, side, qty)
+            or self.calendar.dte(symbol, self.day_idx) > self.config.near_expiry_dte
+        ):
+            return qty
+        book = self.books.get(symbol)
+        if book is None:
+            return 0
+        spec_cap = max(self.config.m1_expiry_pos_limit_floor, int(book.open_interest * pos_lim_share))
+        bf = self.bona_fide_hedge_caps.get(agent_id)
+        dir_cap = max(spec_cap, bf[1]) if (bf is not None and bf[0] is side) else spec_cap
+        cur_q = self.accounts[agent_id].qty(symbol)
+        if side is Side.BUY:
+            allowed = max(0, dir_cap - cur_q)
+        else:
+            allowed = max(0, dir_cap + cur_q)
+        return min(qty, allowed)
+
     def submit_order(
         self,
         agent_id: str,
@@ -414,25 +447,13 @@ class Exchange:
             qty = min(qty, max_close)
 
         # v4.3 Front-month near-expiry position limit (CORTEX anti-cornering / anti-manipulation governance)
-        pos_lim_share = self.config.m1_expiry_pos_limit_share
-        if (
-            pos_lim_share is not None
-            and not is_liquidation
-            and not reduce_only
-            and agent_id not in self.pos_limit_exempt_agents
-            and not self._is_reducing(agent_id, symbol, side, qty)
-            and self.calendar.dte(symbol, self.day_idx) <= self.config.near_expiry_dte
-        ):
-            cap_qty = max(self.config.m1_expiry_pos_limit_floor, int(book.open_interest * pos_lim_share))
-            cur_q = acc.qty(symbol)
-            dq = qty if side is Side.BUY else -qty
-            if abs(cur_q + dq) > cap_qty:
-                allowed = max(0, cap_qty - abs(cur_q))
-                if allowed <= 0:
-                    self.pos_limit_rejections += 1
-                    dummy = Order(0, agent_id, symbol, side, order_type, price, qty, 0, self._seq, status=OrderStatus.REJECTED)
-                    return dummy, []
-                qty = min(qty, allowed)
+        if not is_liquidation and not reduce_only:
+            allowed = self._near_expiry_pos_limit_cap(agent_id, symbol, side, qty)
+            if allowed <= 0:
+                self._record_pos_limit_rejection(agent_id)
+                dummy = Order(0, agent_id, symbol, side, order_type, price, qty, 0, self._seq, status=OrderStatus.REJECTED)
+                return dummy, []
+            qty = allowed
 
         # Margin check for risk-increasing orders
         if not is_liquidation and not reduce_only and not self._is_reducing(agent_id, symbol, side, qty):
@@ -685,6 +706,15 @@ class Exchange:
         if acc.is_bankrupt:
             return None, 0
 
+        far_side = Side.SELL if side is Side.BUY else Side.BUY
+        allow_n = self._near_expiry_pos_limit_cap(agent_id, sb.near_symbol, side, qty)
+        allow_f = self._near_expiry_pos_limit_cap(agent_id, sb.far_symbol, far_side, qty)
+        allowed_sp = min(qty, allow_n, allow_f)
+        if allowed_sp <= 0:
+            self._record_pos_limit_rejection(agent_id)
+            return None, 0
+        qty = allowed_sp
+
         before_n, before_f = acc.qty(sb.near_symbol), acc.qty(sb.far_symbol)
 
         if order_type is not OrderType.MARKET:
@@ -713,6 +743,19 @@ class Exchange:
             prices = self._leg_prices(nb, fb, fill.spread_price)
             if prices is None:
                 return resting.order_id
+            r_far_side = Side.SELL if resting.side is Side.BUY else Side.BUY
+            if (
+                self._near_expiry_pos_limit_cap(resting.agent_id, sb.near_symbol, resting.side, fill.qty) < fill.qty
+                or self._near_expiry_pos_limit_cap(resting.agent_id, sb.far_symbol, r_far_side, fill.qty) < fill.qty
+            ):
+                self._record_pos_limit_rejection(resting.agent_id)
+                return resting.order_id
+            if (
+                self._near_expiry_pos_limit_cap(sorder.agent_id, sb.near_symbol, side, fill.qty) < fill.qty
+                or self._near_expiry_pos_limit_cap(sorder.agent_id, sb.far_symbol, far_side, fill.qty) < fill.qty
+            ):
+                self._record_pos_limit_rejection(sorder.agent_id)
+                return sorder.order_id
             if self._spread_budget(resting, sb, fill.qty, *prices, maker=True) is None:
                 return resting.order_id
             if self._spread_budget(sorder, sb, fill.qty, *prices, maker=False) is None:
@@ -844,7 +887,7 @@ class Exchange:
         """Liquidate any account whose equity < maintenance margin; loop to handle cascading liquidations."""
         events: List[LiquidationEvent] = []
         protected = protected_agents or set()
-        for _ in range(12):  # bounded cascade rounds
+        for round_idx in range(12):  # bounded cascade rounds
             self.refresh_all_mark_prices()
             breached: List[Tuple[float, str, int, int]] = []
             for aid, acc in self.accounts.items():
@@ -862,6 +905,8 @@ class Exchange:
             any_closed = False
             for _, aid, eq_before, mm_before in breached:
                 acc = self.accounts[aid]
+                if round_idx >= 1 and self.intraday_margin_hook is not None:
+                    self.intraday_margin_hook(aid)
                 _, mm_now = self.position_margins(aid)
                 eq_now = self.equity(aid)
                 if eq_now >= mm_now or acc.total_abs_qty() == 0:
@@ -904,9 +949,13 @@ class Exchange:
 
                 deficit = covered_if = covered_adl = 0
                 if acc.total_abs_qty() == 0 and self.equity(aid) < 0:
-                    deficit, covered_if, covered_adl = self._cover_deficit(aid)
-                    if self.equity(aid) <= 0:
-                        acc.is_bankrupt = True
+                    if self.default_cure_hook is not None:
+                        self.default_cure_hook(aid, -self.equity(aid))
+                    if self.equity(aid) < 0:
+                        deficit, covered_if, covered_adl = self._cover_deficit(aid)
+                        if self.equity(aid) <= 0:
+                            acc.is_bankrupt = True
+                            acc.ever_bankrupt = True
 
                 if closed_total > 0 or deficit > 0:
                     acc.liquidation_count += 1
@@ -954,14 +1003,18 @@ class Exchange:
         events: List[LiquidationEvent] = []
         for aid, acc in self.accounts.items():
             if acc.total_abs_qty() == 0 and acc.wallet_balance < 0:
-                deficit, c_if, c_adl = self._cover_deficit(aid)
-                if deficit > 0:
-                    acc.is_bankrupt = True
-                    self.cancel_all_for_agent(aid)
-                    acc.liquidation_count += 1
-                    ev = LiquidationEvent(self.day_idx, self.slice_idx, aid, -deficit, 0, 0, deficit, c_if, c_adl, 0)
-                    self.liquidations.append(ev)
-                    events.append(ev)
+                if self.default_cure_hook is not None:
+                    self.default_cure_hook(aid, -acc.wallet_balance)
+                if acc.wallet_balance < 0:
+                    deficit, c_if, c_adl = self._cover_deficit(aid)
+                    if deficit > 0:
+                        acc.is_bankrupt = True
+                        acc.ever_bankrupt = True
+                        self.cancel_all_for_agent(aid)
+                        acc.liquidation_count += 1
+                        ev = LiquidationEvent(self.day_idx, self.slice_idx, aid, -deficit, 0, 0, deficit, c_if, c_adl, 0)
+                        self.liquidations.append(ev)
+                        events.append(ev)
         return events
 
     def settle_expiring_contract(

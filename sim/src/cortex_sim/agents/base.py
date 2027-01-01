@@ -63,6 +63,8 @@ class PhysicalLedger:
     cum_warehouse_repo_interest: float = 0.0
     cum_capex_cash_spent: float = 0.0
     cum_surveillance_fines: float = 0.0
+    distressed_margin_call_days: int = 0
+    repo_funded_mc_days: int = 0
     daily_rev_hist: List[float] = field(default_factory=list)
     daily_cost_hist: List[float] = field(default_factory=list)
     daily_int_hist: List[float] = field(default_factory=list)
@@ -81,26 +83,61 @@ class PhysicalLedger:
 
     @property
     def liquid_available(self) -> float:
-        return max(0.0, self.operating_cash) + self.credit_available + self.warehouse_repo_available
+        """Unrestricted off-exchange corporate liquidity usable for operating expenses, debt service & covenants."""
+        return max(0.0, self.operating_cash) + self.credit_available
+
+    @property
+    def margin_liquidity_available(self) -> float:
+        """Total off-exchange liquidity usable for futures variation margin (includes clearinghouse VM repo)."""
+        return self.liquid_available + self.warehouse_repo_available
 
     @property
     def net_operating_worth(self) -> float:
         """Net liquid off-exchange worth excluding fixed hardware asset."""
         return self.operating_cash - self.credit_drawn - self.warehouse_repo_drawn - self.debt_principal
 
-    def pull_cash(self, amount_usd: float, allow_warehouse_repo: bool = False) -> float:
-        """Draw up to `amount_usd`: operating cash -> secured warehouse receipt repo (if enabled) -> expensive revolver."""
+    def pull_cash(
+        self,
+        amount_usd: float,
+        allow_warehouse_repo: bool = False,
+        cash_reserve_floor: float = 0.0,
+    ) -> float:
+        """Draw up to `amount_usd` for exchange margin or deficit cure.
+
+        When `allow_warehouse_repo=True` and `cash_reserve_floor > 0`, treasury preserves
+        core operating working capital (`cash_reserve_floor`) by tapping spare cash above floor first,
+        then low-cost secured clearinghouse VM repo (`fed + 1.5%`), before dipping into core operating cash
+        or expensive distressed revolver credit.
+        """
         if amount_usd <= 0.0:
             return 0.0
-        from_cash = min(max(0.0, self.operating_cash), amount_usd)
-        self.operating_cash -= from_cash
-        rem = amount_usd - from_cash
-
+        rem = amount_usd
+        from_cash = 0.0
         from_repo = 0.0
+
+        if allow_warehouse_repo and cash_reserve_floor > 0.0 and self.warehouse_repo_available > 0.0:
+            spare_cash = max(0.0, self.operating_cash - cash_reserve_floor)
+            take_spare = min(spare_cash, rem)
+            self.operating_cash -= take_spare
+            from_cash += take_spare
+            rem -= take_spare
+
+            if rem > 0.0 and self.warehouse_repo_available > 0.0:
+                from_repo = min(self.warehouse_repo_available, rem)
+                self.warehouse_repo_drawn += from_repo
+                rem -= from_repo
+
+        if rem > 0.0 and self.operating_cash > 0.0:
+            take_core = min(max(0.0, self.operating_cash), rem)
+            self.operating_cash -= take_core
+            from_cash += take_core
+            rem -= take_core
+
         if allow_warehouse_repo and rem > 0.0 and self.warehouse_repo_available > 0.0:
-            from_repo = min(self.warehouse_repo_available, rem)
-            self.warehouse_repo_drawn += from_repo
-            rem -= from_repo
+            extra_repo = min(self.warehouse_repo_available, rem)
+            self.warehouse_repo_drawn += extra_repo
+            from_repo += extra_repo
+            rem -= extra_repo
 
         from_cred = min(self.credit_available, rem) if rem > 0.0 else 0.0
         self.credit_drawn += from_cred
@@ -119,23 +156,45 @@ class PhysicalLedger:
         amount_usd: float,
         allow_warehouse_repo: bool = False,
         cred_fee_rate: float = 0.0015,
+        cash_reserve_floor: float = 0.0,
     ) -> tuple[float, float]:
         """T+0 emergency margin wire: capped at 70% op_cash + 80% warehouse repo (if enabled) + 50% private revolver."""
         if amount_usd <= 0.0:
             return 0.0, 0.0
         cash_cap = max(0.0, self.operating_cash) * 0.70
-        from_cash = min(cash_cap, amount_usd)
-        self.operating_cash -= from_cash
-        rem = amount_usd - from_cash
-
+        rem = amount_usd
+        from_cash = 0.0
         from_repo = 0.0
         fee = 0.0
-        if allow_warehouse_repo and rem > 0.0 and self.warehouse_repo_available > 0.0:
-            repo_cap = self.warehouse_repo_available * 0.80
-            from_repo = min(repo_cap, rem)
-            self.warehouse_repo_drawn += from_repo
-            rem -= from_repo
-            fee += from_repo * 0.0005  # 5 bps clearinghouse repo settlement fee
+        repo_cap = (self.warehouse_repo_available * 0.80) if allow_warehouse_repo else 0.0
+
+        if allow_warehouse_repo and cash_reserve_floor > 0.0 and repo_cap > 0.0:
+            spare_cap = min(cash_cap, max(0.0, self.operating_cash - cash_reserve_floor))
+            take_spare = min(spare_cap, rem)
+            self.operating_cash -= take_spare
+            from_cash += take_spare
+            rem -= take_spare
+
+            if rem > 0.0 and repo_cap > 0.0:
+                from_repo = min(repo_cap, rem)
+                self.warehouse_repo_drawn += from_repo
+                rem -= from_repo
+                fee += from_repo * 0.0005  # 5 bps clearinghouse repo settlement fee
+
+        rem_cash_cap = max(0.0, cash_cap - from_cash)
+        if rem > 0.0 and rem_cash_cap > 0.0:
+            take_core = min(rem_cash_cap, rem)
+            self.operating_cash -= take_core
+            from_cash += take_core
+            rem -= take_core
+
+        rem_repo_cap = max(0.0, repo_cap - from_repo)
+        if allow_warehouse_repo and rem > 0.0 and rem_repo_cap > 0.0:
+            extra_repo = min(rem_repo_cap, rem)
+            self.warehouse_repo_drawn += extra_repo
+            from_repo += extra_repo
+            rem -= extra_repo
+            fee += extra_repo * 0.0005
 
         cred_cap = self.credit_available * 0.50
         from_cred = min(cred_cap, rem) if rem > 0.0 else 0.0

@@ -1,3 +1,1 @@
 day_idx,date,slice_idx,agent_id,role,equity_before,mm_before,contracts_closed,deficit,covered_by_if,covered_by_adl,adl_takeover_qty
-52,2023-03-15,0,RTL_22,RETAIL,23681.502801,31245.5,49,0.0,0.0,0.0,0
-53,2023-03-16,0,RTL_52,RETAIL,5568.718588,5626.5,11,0.0,0.0,0.0,0

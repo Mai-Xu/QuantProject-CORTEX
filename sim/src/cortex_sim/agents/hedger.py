@@ -130,7 +130,9 @@ class NeocloudAgent(BaseAgent):
         revolver_rate = eff_rate + p.revolver_spread_extra
         repo_rate = fed_rate + 0.015  # secured clearinghouse warehouse-receipt repo rate
         repo_int = (p.warehouse_repo_drawn * repo_rate) / 252.0
-        interest = (p.debt_principal * eff_rate + p.credit_drawn * revolver_rate) / 252.0 + repo_int
+        overdraft_arrears = max(0.0, -p.operating_cash) if self.v43_realism else 0.0
+        overdraft_int = (overdraft_arrears * (revolver_rate + 0.04)) / 252.0
+        interest = (p.debt_principal * eff_rate + p.credit_drawn * revolver_rate) / 252.0 + repo_int + overdraft_int
         scale_ratio = p.monthly_gpu_contracts / max(1.0, p.init_monthly_gpu_contracts)
         opex_today = self.fixed_opex_per_day * (0.65 + 0.35 * scale_ratio)
         fine_today = max(0.0, float(surveillance_fine_usd))
@@ -195,14 +197,24 @@ class NeocloudAgent(BaseAgent):
         target_eq = max(mm_u * 1.35, im_u * 1.05)
         need = max(0.0, target_eq - eq)
         cred_fee = 0.0035 if self.v43_realism else 0.0015
+        cred_before = self.physical.credit_drawn
+        repo_before = self.physical.warehouse_repo_drawn
+        reserve_floor = (self.target_cash_floor * 0.85) if self.v43_realism else 0.0
         got, _ = self.physical.pull_intraday_emergency_cash(
-            need, allow_warehouse_repo=self._use_vm_repo(), cred_fee_rate=cred_fee,
+            need,
+            allow_warehouse_repo=self._use_vm_repo(),
+            cred_fee_rate=cred_fee,
+            cash_reserve_floor=reserve_floor,
         )
         if got > 1.0:
             exchange.deposit(self.agent_id, usd_to_micro(got))
             self.physical.cum_margin_injected += got
             self.physical.margin_call_days += 1
             self._since_wakeup_mcs += 1
+            if self.physical.warehouse_repo_drawn > repo_before + 1.0:
+                self.physical.repo_funded_mc_days += 1
+        if (self.physical.credit_drawn > cred_before + 1.0) or (got + 10_000.0 < need):
+            self.physical.distressed_margin_call_days += 1
         if eq + got < mm_u:
             self.physical.distressed = True
         return got
@@ -218,24 +230,65 @@ class NeocloudAgent(BaseAgent):
         buf_ratio = self.directive.margin_buffer_ratio
         if self.v4_mode and self.directive.risk_mode == "DEFENSIVE":
             buf_ratio = max(buf_ratio, 0.50)
-        target_eq = im_u * (1.0 + buf_ratio)
+        if self.v43_realism and self.warehouse_collateral_mode in ("im_only", "im_plus_vm_repo"):
+            # Prudent treasury keeps daily variation-margin cushion proportional to unoffset notional volatility,
+            # freeing 75% of base cash IM without stripping daily MTM working buffer (unlike reckless loose_no_haircut!)
+            short_notional = sum(
+                abs(p.qty) * (exchange.books[s].mark_price / SCALE) * MULTIPLIER
+                for s, p in acc.positions.items()
+                if p.qty < 0 and s in exchange.books
+            )
+            vm_cushion = buf_ratio * max(im_u, 0.15 * short_notional)
+            target_eq = im_u + vm_cushion
+        else:
+            target_eq = im_u * (1.0 + buf_ratio)
         work_floor = self._working_margin_floor(exchange, target_eq)
 
         # 1) Mandatory margin call / negative-equity coverage
         if (eq < 0.0) or (im_u > 0 and (eq < im_u * 1.05 or eq < mm_u * 1.35)):
             need = max(0.0, max(target_eq, 250_000.0 if eq < 0.0 else 0.0) - eq)
             cred_before = self.physical.credit_drawn
-            got = self.physical.pull_cash(need, allow_warehouse_repo=self._use_vm_repo())
+            repo_before = self.physical.warehouse_repo_drawn
+            reserve_floor = (self.target_cash_floor * 0.85) if self.v43_realism else 0.0
+            got = self.physical.pull_cash(
+                need,
+                allow_warehouse_repo=self._use_vm_repo(),
+                cash_reserve_floor=reserve_floor,
+            )
             if got > 1.0:
                 exchange.deposit(self.agent_id, usd_to_micro(got))
                 self.physical.cum_margin_injected += got
-            used_distressed_source = (not self._use_vm_repo()) or (self.physical.credit_drawn > cred_before + 1.0) or (got + 10_000.0 < need)
-            if (eq < im_u or eq < 0.0) and used_distressed_source:
+            if eq < im_u or eq < 0.0:
                 self.physical.margin_call_days += 1
                 self._since_wakeup_mcs += 1
+                if self.physical.warehouse_repo_drawn > repo_before + 1.0:
+                    self.physical.repo_funded_mc_days += 1
+                if (self.physical.credit_drawn > cred_before + 1.0) or (got + 10_000.0 < need):
+                    self.physical.distressed_margin_call_days += 1
             if got + 10_000.0 < (max(im_u, 0.0) - eq):
                 self.physical.distressed = True
-        # 2) v4.3 P0 FIX: Silent working-capital replenishment from spare operating cash (prevents low-equity deadlock!)
+        # 2) v4.3 Treasury Liquidity Recall: if operating cash is below floor or expensive revolver is drawn,
+        # recall unencumbered excess exchange margin above safe working requirement to pay operating bills / debt!
+        elif (
+            self.v43_realism
+            and (self.physical.operating_cash < self.target_cash_floor * 0.60 or self.physical.credit_drawn > 1.0)
+            and eq > max(target_eq * 1.15, mm_u * 1.50) + 25_000.0
+        ):
+            safe_keep = max(
+                target_eq * 1.15,
+                mm_u * 1.50,
+                0.0 if self.physical.operating_cash < 0.0 else min(work_floor * 0.70, max(target_eq * 1.20, 200_000.0)),
+            )
+            cash_need = max(0.0, self.target_cash_floor * 0.75 - self.physical.operating_cash) + self.physical.credit_drawn
+            recall = min(max(0.0, eq - safe_keep), cash_need)
+            if recall > 10_000.0:
+                withdrawn = exchange.withdraw(self.agent_id, usd_to_micro(recall)) / SCALE
+                if withdrawn > 0.0:
+                    self.physical.operating_cash += withdrawn
+                    self.physical.cum_margin_injected -= withdrawn
+                    self.physical.repay_credit_if_excess(self.target_cash_floor * 0.60)
+                    self.peak_equity_usd = max(1.0, self.peak_equity_usd - withdrawn)
+        # 3) v4.3 P0 FIX: Silent working-capital replenishment from spare operating cash (prevents low-equity deadlock!)
         elif self.v43_realism and not self.physical.distressed and eq < work_floor:
             spare_cash = max(0.0, self.physical.operating_cash - self.target_cash_floor * 1.05)
             topup = min(spare_cash, work_floor - eq)
@@ -243,7 +296,7 @@ class NeocloudAgent(BaseAgent):
                 self.physical.operating_cash -= topup
                 exchange.deposit(self.agent_id, usd_to_micro(topup))
                 self.physical.cum_margin_injected += topup
-        # 3) Sweep excess margin back to operating cash (always leaving >= working floor on exchange!)
+        # 4) Sweep excess margin back to operating cash (always leaving >= working floor on exchange!)
         elif eq > max(target_eq * 1.65, work_floor * 1.50, self.effective_init_capital * 1.25):
             keep = max(target_eq * 1.35, work_floor * 1.15)
             excess = max(0.0, (eq - keep) * 0.40)
@@ -271,15 +324,17 @@ class NeocloudAgent(BaseAgent):
         cred_util = p.credit_drawn / max(1.0, p.credit_limit)
         fut_dd = self.transfer_adjusted_drawdown() if self.v43_realism else ((eq - self.peak_equity_usd) / max(1.0, self.peak_equity_usd))
 
-        # Level 2: Severe cash exhaustion -> Dilutive Bridge Rescue (or bankruptcy on 2nd failure)
-        if p.operating_cash < -400_000.0 and p.credit_available < 50_000.0 and p.warehouse_repo_available < 50_000.0:
+        # Level 2: Severe corporate cash exhaustion -> Dilutive Bridge Rescue (or bankruptcy on 2nd failure).
+        # Note: unused warehouse_repo_available is an exchange VM-only facility and NEVER shields operating insolvency!
+        if p.operating_cash < -400_000.0 and p.credit_available < 50_000.0:
             self._last_covenant_day = day_idx
             p.covenant_breaches += 1
             p.restructuring_count += 1
             if p.restructuring_count >= 2:
                 p.is_insolvent = True
                 p.distressed = True
-                acc.is_bankrupt = True
+                if not self.v43_realism:
+                    acc.is_bankrupt = True
                 return "INSOLVENCY"
             rescue = max(1_200_000.0, -p.operating_cash + 900_000.0)
             p.operating_cash += rescue
@@ -291,7 +346,11 @@ class NeocloudAgent(BaseAgent):
             return "BRIDGE_RESCUE"
 
         # Level 1: Covenant Breach ONLY when corporate liquidity is genuinely strained
-        if (p.liquid_available < covenant_floor) or (cred_util > 0.85) or (fut_dd < -0.55 and im_u > eq * 0.85 and p.liquid_available < im_u * 2.5):
+        if (
+            (p.liquid_available < covenant_floor)
+            or (cred_util > 0.85)
+            or (fut_dd < -0.55 and im_u > eq * 0.85 and p.margin_liquidity_available < im_u * 2.5)
+        ):
             self._last_covenant_day = day_idx
             p.covenant_breaches += 1
             p.debt_spread_extra = min(0.10, p.debt_spread_extra + 0.014)
@@ -332,9 +391,17 @@ class NeocloudAgent(BaseAgent):
         acc = exchange.accounts[self.agent_id]
         if self.v4_mode:
             eq = exchange.equity(self.agent_id) / SCALE
-            im, _ = exchange.position_margins(self.agent_id)
-            im_util = (im / SCALE) / max(1.0, eq)
-            if im_util > max(0.86, 1.0 - self.directive.stop_loss_pct * 0.5):
+            im, mm = exchange.position_margins(self.agent_id)
+            im_u, mm_u = im / SCALE, mm / SCALE
+            im_util = im_u / max(1.0, eq)
+            has_vm_repo_backstop = (
+                self.v43_realism
+                and self._use_vm_repo()
+                and self.warehouse_collateral_mode == "im_plus_vm_repo"
+                and self.physical.warehouse_repo_available > max(250_000.0, im_u * 1.5)
+                and eq > mm_u * 1.30
+            )
+            if im_util > max(0.86, 1.0 - self.directive.stop_loss_pct * 0.5) and not has_vm_repo_backstop:
                 total_short = int(total_short * 0.65)
                 urg = "URGENT"
                 self._stop_loss_triggered_today = True
@@ -404,7 +471,7 @@ class NeocloudAgent(BaseAgent):
                 elast = max(0.35, min(1.45, 1.0 + 1.8 * rel_basis))
             target_q = -int(round(total_short * slot_weights.get(slot, 0.0) * elast))
             # If giant is explicitly attempting upward/downward expiry manipulation, overlay tactical front-month push!
-            if abs(giant_skew_bias) > 0.04 and slot in ("M1", "G1_M1") and cs.dte <= 10:
+            if abs(giant_skew_bias) > 0.04 and slot in ("M1", "G1_M1") and 1 <= cs.dte <= 10:
                 tactical_push = int(round(giant_skew_bias * 4_500.0))
                 target_q += tactical_push
             delta = target_q - acc.qty(sym)
@@ -511,7 +578,9 @@ class AILabAgent(BaseAgent):
         scale_ratio = p.monthly_gpu_contracts / max(1.0, p.init_monthly_gpu_contracts)
         opex_today = self.fixed_opex_per_day * (0.70 + 0.30 * scale_ratio)
         credit_rate = fed_rate + credit_spread + p.debt_spread_extra + (p.revolver_spread_extra if self.v43_realism else 0.015)
-        interest = (p.credit_drawn * credit_rate + p.debt_principal * (fed_rate + credit_spread + p.debt_spread_extra)) / 252.0
+        overdraft_arrears = max(0.0, -p.operating_cash) if self.v43_realism else 0.0
+        overdraft_int = (overdraft_arrears * (credit_rate + 0.04)) / 252.0
+        interest = (p.credit_drawn * credit_rate + p.debt_principal * (fed_rate + credit_spread + p.debt_spread_extra)) / 252.0 + overdraft_int
         pnl = rev - cost - opex_today - interest
 
         p.operating_cash += pnl
@@ -558,13 +627,17 @@ class AILabAgent(BaseAgent):
         if eq >= mm_u * 1.15:
             return 0.0
         target_eq = max(mm_u * 1.35, im_u * 1.05)
+        need = max(0.0, target_eq - eq)
         cred_fee = 0.0030 if self.v43_realism else 0.0015
-        got, _ = self.physical.pull_intraday_emergency_cash(max(0.0, target_eq - eq), cred_fee_rate=cred_fee)
+        cred_before = self.physical.credit_drawn
+        got, _ = self.physical.pull_intraday_emergency_cash(need, cred_fee_rate=cred_fee)
         if got > 1.0:
             exchange.deposit(self.agent_id, usd_to_micro(got))
             self.physical.cum_margin_injected += got
             self.physical.margin_call_days += 1
             self._since_wakeup_mcs += 1
+        if (self.physical.credit_drawn > cred_before + 1.0) or (got + 10_000.0 < need):
+            self.physical.distressed_margin_call_days += 1
         if eq + got < mm_u:
             self.physical.distressed = True
         return got
@@ -585,6 +658,7 @@ class AILabAgent(BaseAgent):
 
         if (eq < 0.0) or (im_u > 0 and (eq < im_u * 1.05 or eq < mm_u * 1.35)):
             need = max(0.0, max(target_eq, 250_000.0 if eq < 0.0 else 0.0) - eq)
+            cred_before = self.physical.credit_drawn
             got = self.physical.pull_cash(need)
             if got > 1.0:
                 exchange.deposit(self.agent_id, usd_to_micro(got))
@@ -592,8 +666,29 @@ class AILabAgent(BaseAgent):
             if eq < im_u or eq < 0.0:
                 self.physical.margin_call_days += 1
                 self._since_wakeup_mcs += 1
+                if (self.physical.credit_drawn > cred_before + 1.0) or (got + 10_000.0 < need):
+                    self.physical.distressed_margin_call_days += 1
             if got + 10_000.0 < (max(im_u, 0.0) - eq):
                 self.physical.distressed = True
+        elif (
+            self.v43_realism
+            and (self.physical.operating_cash < self.target_cash_floor * 0.60 or self.physical.credit_drawn > 1.0)
+            and eq > max(target_eq * 1.15, mm_u * 1.50) + 25_000.0
+        ):
+            safe_keep = max(
+                target_eq * 1.15,
+                mm_u * 1.50,
+                0.0 if self.physical.operating_cash < 0.0 else min(work_floor * 0.70, max(target_eq * 1.20, 200_000.0)),
+            )
+            cash_need = max(0.0, self.target_cash_floor * 0.75 - self.physical.operating_cash) + self.physical.credit_drawn
+            recall = min(max(0.0, eq - safe_keep), cash_need)
+            if recall > 10_000.0:
+                withdrawn = exchange.withdraw(self.agent_id, usd_to_micro(recall)) / SCALE
+                if withdrawn > 0.0:
+                    self.physical.operating_cash += withdrawn
+                    self.physical.cum_margin_injected -= withdrawn
+                    self.physical.repay_credit_if_excess(self.target_cash_floor * 0.60)
+                    self.peak_equity_usd = max(1.0, self.peak_equity_usd - withdrawn)
         elif self.v43_realism and not self.physical.distressed and eq < work_floor:
             spare_cash = max(0.0, self.physical.operating_cash - self.target_cash_floor * 1.05)
             topup = min(spare_cash, work_floor - eq)
@@ -628,7 +723,8 @@ class AILabAgent(BaseAgent):
             if p.restructuring_count >= 2:
                 p.is_insolvent = True
                 p.distressed = True
-                acc.is_bankrupt = True
+                if not self.v43_realism:
+                    acc.is_bankrupt = True
                 return "INSOLVENCY"
             rescue = max(1_500_000.0, -p.operating_cash + 1_000_000.0)
             p.operating_cash += rescue

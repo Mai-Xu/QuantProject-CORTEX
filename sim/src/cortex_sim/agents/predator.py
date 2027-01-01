@@ -16,6 +16,7 @@ from ..types import (
     StrategyDirective,
     TENOR_SLOTS,
     distribute_bucket_weights,
+    resolve_spread_targets_to_slots,
     usd_to_micro,
 )
 from .base import BaseAgent
@@ -157,17 +158,15 @@ class PredatorFundAgent(BaseAgent):
             for slot in active_slots
         }
 
-        # Add explicit spread targets (maps M1-M2 onto G1_M1-G1_M2 if split-model)
+        # Add explicit spread targets (dynamically resolves canonical M1-M2/M2-Q1 AND native pairs across all active suites!)
         sp_targets = dict(self.directive.spread_targets)
-        front_pair = f"{active_slots[0]}-{active_slots[1]}" if len(active_slots) >= 2 else "M1-M2"
         if not sp_targets and self.enable_native_spreads:
             if mode == "SQUEEZE_LONG":
-                sp_targets[front_pair] = 0.45
+                sp_targets["M1-M2"] = 0.45
             elif mode == "SQUEEZE_SHORT":
-                sp_targets[front_pair] = -0.45
-        for pair_id, nslot, fslot in getattr(exchange, "active_spread_pairs", SPREAD_PAIRS):
-            sp_sig = float(sp_targets.get(pair_id, sp_targets.get(pair_id.replace("G1_", ""), 0.0)))
-            if abs(sp_sig) >= 0.08 and nslot in target_by_slot and fslot in target_by_slot:
+                sp_targets["M1-M2"] = -0.45
+        for nslot, fslot, sp_sig in resolve_spread_targets_to_slots(sp_targets, active_slots, suite_weights=suite_w):
+            if abs(sp_sig) >= 0.04 and nslot in target_by_slot and fslot in target_by_slot:
                 leg_q = int(round(sp_sig * base_contracts * 0.42))
                 target_by_slot[nslot] += leg_q
                 target_by_slot[fslot] -= leg_q

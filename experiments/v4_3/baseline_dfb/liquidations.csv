@@ -1,5 +1,2 @@
 day_idx,date,slice_idx,agent_id,role,equity_before,mm_before,contracts_closed,deficit,covered_by_if,covered_by_adl,adl_takeover_qty
-88,2023-05-04,1,RTL_14,RETAIL,19872.78629,20534.4,46,0.0,0.0,0.0,0
-89,2023-05-05,0,RTL_13,RETAIL,29811.098828,38395.5,43,0.0,0.0,0.0,0
-89,2023-05-05,1,RTL_21,RETAIL,22527.104091,22694.1,39,0.0,0.0,0.0,0
-89,2023-05-05,1,RTL_24,RETAIL,18393.755469,24403.5,8,0.0,0.0,0.0,0
+52,2023-03-15,2,RTL_23,RETAIL,20108.729145,26859.8,58,0.0,0.0,0.0,0

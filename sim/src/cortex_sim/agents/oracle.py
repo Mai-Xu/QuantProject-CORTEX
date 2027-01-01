@@ -24,6 +24,8 @@ from ..types import (
     VALID_EXECUTION_STYLES,
     VALID_PREDATOR_MODES,
     WakeupReason,
+    is_syntactic_slot_token,
+    is_valid_spread_target_key,
 )
 from .prompts import (
     DIRECTIVE_JSON_SCHEMA,
@@ -559,6 +561,8 @@ def _validate_response(data: Dict[str, Any], ctx: StrategyContext) -> None:
             data["public_statement"] = {"stance": "NONE", "intensity": 0.0}
         if ctx.role is not AgentRole.PREDATOR and data.get("predator_mode") is None:
             data["predator_mode"] = "STAND_ASIDE"
+        if data.get("execution_style") == "PATIENT_LADDER":
+            data["execution_style"] = "PASSIVE_LADDER"
         if ctx.role in (AgentRole.RISK_OFFICER, AgentRole.KOL):
             for k, dv in (
                 ("target_ratio", 0.0), ("margin_buffer_ratio", 0.35),
@@ -600,10 +604,20 @@ def _validate_response(data: Dict[str, Any], ctx: StrategyContext) -> None:
         if name in data and data[name] not in allowed:
             raise ValueError(f"Invalid {name}={data[name]!r}")
     targets = data.get("spread_targets", {})
-    if not isinstance(targets, dict) or any(
-        key not in SPREAD_PAIR_IDS or not numeric(v) for key, v in targets.items()
-    ):
+    curve_slots = [str(c.get("slot", "")) for c in ctx.curve if c.get("slot")]
+    spread_pairs = [str(sc.get("pair", "")) for sc in ctx.spread_curve if sc.get("pair")]
+    if not isinstance(targets, dict):
         raise ValueError(f"Invalid spread targets: {targets!r}")
+    if is_v4_any:
+        if any(
+            not is_valid_spread_target_key(str(key).strip().upper(), active_slots=curve_slots, active_pairs=spread_pairs)
+            or not numeric(v)
+            for key, v in targets.items()
+        ):
+            raise ValueError(f"Invalid spread targets: {targets!r}")
+    else:
+        if any(key not in SPREAD_PAIR_IDS or not numeric(v) for key, v in targets.items()):
+            raise ValueError(f"Invalid spread targets: {targets!r}")
     if not isinstance(data["rationale"], str) or not isinstance(data.get("memory_lesson", ""), str):
         raise ValueError("Expected text rationale and memory")
     if ctx.role is AgentRole.RISK_OFFICER:
@@ -611,9 +625,18 @@ def _validate_response(data: Dict[str, Any], ctx: StrategyContext) -> None:
         if (not isinstance(ov, dict) or not isinstance(ov.get("halted_slots"), list)
                 or any(not numeric(ov.get(k)) for k in ("spread_mult", "size_mult", "inventory_cap_mult"))):
             raise ValueError("Incomplete risk officer override")
+        if is_v4_any:
+            allowed_slots = set(TENOR_SLOTS) | set(curve_slots)
+            for hs in ov.get("halted_slots", []):
+                hs_u = str(hs).strip().upper()
+                if not (hs_u in allowed_slots or (not curve_slots and is_syntactic_slot_token(hs_u))):
+                    raise ValueError(f"Invalid halted_slots entry: {hs!r}")
     if ctx.role is AgentRole.KOL:
         sig = data.get("kol_signal")
-        if (not isinstance(sig, dict) or sig.get("target_slot") not in TENOR_SLOTS
+        tslot_raw = str(sig.get("target_slot", "")).strip().upper() if isinstance(sig, dict) else ""
+        valid_kol_slots = (set(TENOR_SLOTS) | set(curve_slots)) if is_v4_any else set(TENOR_SLOTS)
+        slot_ok = (tslot_raw in valid_kol_slots) or (is_v4_any and not curve_slots and is_syntactic_slot_token(tslot_raw))
+        if (not isinstance(sig, dict) or not slot_ok
                 or not numeric(sig.get("sentiment_call")) or not numeric(sig.get("virality"))):
             raise ValueError("Incomplete KOL signal")
     ga = data.get("giant_action")

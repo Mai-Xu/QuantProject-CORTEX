@@ -5,7 +5,7 @@
     "event": "ONBOARD",
     "agent_id": "ARB_SPREAD_A",
     "role": "ARBITRAGEUR",
-    "reason": "stage1_liq(vol=491,oi=5647)"
+    "reason": "stage1_liq(vol=551,oi=5057)"
   },
   {
     "day_idx": 30,
@@ -13,7 +13,7 @@
     "event": "ONBOARD",
     "agent_id": "CTA_TREND_FAST",
     "role": "CTA",
-    "reason": "stage1_liq(vol=491,oi=5647)"
+    "reason": "stage1_liq(vol=551,oi=5057)"
   },
   {
     "day_idx": 30,
@@ -21,7 +21,7 @@
     "event": "ONBOARD",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB",
-    "reason": "stage1_liq(vol=491,oi=5647)"
+    "reason": "stage1_liq(vol=551,oi=5057)"
   },
   {
     "day_idx": 30,
@@ -29,7 +29,7 @@
     "event": "ONBOARD",
     "agent_id": "LAB_OPEN",
     "role": "AI_LAB",
-    "reason": "stage1_liq(vol=491,oi=5647)"
+    "reason": "stage1_liq(vol=551,oi=5057)"
   },
   {
     "day_idx": 30,
@@ -37,7 +37,7 @@
     "event": "ONBOARD",
     "agent_id": "MM_GAMMA",
     "role": "MARKET_MAKER",
-    "reason": "stage1_liq(vol=491,oi=5647)"
+    "reason": "stage1_liq(vol=551,oi=5057)"
   },
   {
     "day_idx": 30,
@@ -45,7 +45,7 @@
     "event": "ONBOARD",
     "agent_id": "NC_GIANT_LOW",
     "role": "NEOCLOUD",
-    "reason": "stage1_liq(vol=491,oi=5647)"
+    "reason": "stage1_liq(vol=551,oi=5057)"
   },
   {
     "day_idx": 30,
@@ -53,7 +53,7 @@
     "event": "ONBOARD",
     "agent_id": "NC_SPEC_SMALL",
     "role": "NEOCLOUD",
-    "reason": "stage1_liq(vol=491,oi=5647)"
+    "reason": "stage1_liq(vol=551,oi=5057)"
   },
   {
     "day_idx": 32,
@@ -157,7 +157,7 @@
     "event": "ONBOARD",
     "agent_id": "ARB_SPREAD_B",
     "role": "ARBITRAGEUR",
-    "reason": "stage2_mature(vol=953,oi=10245)"
+    "reason": "stage2_mature(vol=792,oi=7505)"
   },
   {
     "day_idx": 85,
@@ -165,7 +165,7 @@
     "event": "ONBOARD",
     "agent_id": "CTA_TREND_SLOW",
     "role": "CTA",
-    "reason": "stage2_mature(vol=953,oi=10245)"
+    "reason": "stage2_mature(vol=792,oi=7505)"
   },
   {
     "day_idx": 85,
@@ -173,7 +173,7 @@
     "event": "ONBOARD",
     "agent_id": "FUND_MACRO_B",
     "role": "MACRO_FUND",
-    "reason": "stage2_mature(vol=953,oi=10245)"
+    "reason": "stage2_mature(vol=792,oi=7505)"
   },
   {
     "day_idx": 85,
@@ -181,7 +181,7 @@
     "event": "ONBOARD",
     "agent_id": "PREDATOR_APEX",
     "role": "PREDATOR",
-    "reason": "stage2_mature(vol=953,oi=10245)"
+    "reason": "stage2_mature(vol=792,oi=7505)"
   },
   {
     "day_idx": 140,
@@ -424,141 +424,141 @@
     "reason": "retail_viral_wave_3"
   },
   {
-    "day_idx": 362,
-    "date": "2024-05-22",
+    "day_idx": 414,
+    "date": "2024-08-02",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 382,
-    "date": "2024-06-19",
+    "day_idx": 434,
+    "date": "2024-08-30",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 402,
-    "date": "2024-07-17",
+    "day_idx": 454,
+    "date": "2024-09-27",
     "event": "BRIDGE_RESCUE",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 427,
-    "date": "2024-08-21",
+    "day_idx": 502,
+    "date": "2024-12-04",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 447,
-    "date": "2024-09-18",
+    "day_idx": 522,
+    "date": "2025-01-01",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 467,
-    "date": "2024-10-16",
+    "day_idx": 691,
+    "date": "2025-08-26",
+    "event": "COVENANT_BREACH",
+    "agent_id": "LAB_INFERENCE",
+    "role": "AI_LAB"
+  },
+  {
+    "day_idx": 711,
+    "date": "2025-09-23",
+    "event": "COVENANT_BREACH",
+    "agent_id": "LAB_INFERENCE",
+    "role": "AI_LAB"
+  },
+  {
+    "day_idx": 731,
+    "date": "2025-10-21",
     "event": "INSOLVENCY",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 537,
-    "date": "2025-01-22",
-    "event": "LP_REDEMPTION",
-    "agent_id": "FUND_MACRO_B",
-    "role": "MACRO_FUND"
-  },
-  {
-    "day_idx": 564,
-    "date": "2025-02-28",
-    "event": "LP_REDEMPTION",
-    "agent_id": "FUND_MACRO_A",
-    "role": "MACRO_FUND"
-  },
-  {
-    "day_idx": 778,
-    "date": "2025-12-25",
+    "day_idx": 779,
+    "date": "2025-12-26",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_OPEN",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 798,
-    "date": "2026-01-22",
+    "day_idx": 799,
+    "date": "2026-01-23",
     "event": "BRIDGE_RESCUE",
     "agent_id": "LAB_OPEN",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 818,
-    "date": "2026-02-19",
+    "day_idx": 819,
+    "date": "2026-02-20",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_OPEN",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 824,
-    "date": "2026-02-27",
+    "day_idx": 820,
+    "date": "2026-02-23",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_VIDEO",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 838,
-    "date": "2026-03-19",
-    "event": "INSOLVENCY",
-    "agent_id": "LAB_OPEN",
-    "role": "AI_LAB"
-  },
-  {
-    "day_idx": 844,
-    "date": "2026-03-27",
-    "event": "BRIDGE_RESCUE",
-    "agent_id": "LAB_VIDEO",
-    "role": "AI_LAB"
-  },
-  {
-    "day_idx": 848,
-    "date": "2026-04-02",
+    "day_idx": 831,
+    "date": "2026-03-10",
     "event": "LP_REDEMPTION",
     "agent_id": "CTA_TREND_SLOW",
     "role": "CTA"
   },
   {
-    "day_idx": 854,
-    "date": "2026-04-10",
+    "day_idx": 839,
+    "date": "2026-03-20",
+    "event": "INSOLVENCY",
+    "agent_id": "LAB_OPEN",
+    "role": "AI_LAB"
+  },
+  {
+    "day_idx": 840,
+    "date": "2026-03-23",
+    "event": "BRIDGE_RESCUE",
+    "agent_id": "LAB_VIDEO",
+    "role": "AI_LAB"
+  },
+  {
+    "day_idx": 868,
+    "date": "2026-04-30",
+    "event": "COVENANT_BREACH",
+    "agent_id": "LAB_VIDEO",
+    "role": "AI_LAB"
+  },
+  {
+    "day_idx": 876,
+    "date": "2026-05-12",
     "event": "LP_REDEMPTION",
-    "agent_id": "FUND_MACRO_B",
-    "role": "MACRO_FUND"
+    "agent_id": "CTA_TREND_SLOW",
+    "role": "CTA"
   },
   {
-    "day_idx": 871,
-    "date": "2026-05-05",
+    "day_idx": 888,
+    "date": "2026-05-28",
     "event": "COVENANT_BREACH",
     "agent_id": "LAB_VIDEO",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 891,
-    "date": "2026-06-02",
-    "event": "COVENANT_BREACH",
-    "agent_id": "LAB_VIDEO",
-    "role": "AI_LAB"
-  },
-  {
-    "day_idx": 911,
-    "date": "2026-06-30",
+    "day_idx": 908,
+    "date": "2026-06-25",
     "event": "INSOLVENCY",
     "agent_id": "LAB_VIDEO",
     "role": "AI_LAB"
   },
   {
-    "day_idx": 1037,
-    "date": "2026-12-23",
+    "day_idx": 997,
+    "date": "2026-10-28",
     "event": "LP_REDEMPTION",
     "agent_id": "CTA_TREND_FAST",
     "role": "CTA"

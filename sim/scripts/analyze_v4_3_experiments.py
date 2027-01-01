@@ -69,6 +69,7 @@ def summarize_output_dir(out_dir: Path) -> Dict[str, Any]:
     return {
         "arm": val["arm"],
         "seed": val["seed"],
+        "out_dir": out_dir.name,
         "gate_pass": val["gate_pass"],
         "fallbacks": val["fallbacks"],
         "invalid_responses": val["invalid_responses"],
@@ -93,8 +94,12 @@ def summarize_output_dir(out_dir: Path) -> Dict[str, Any]:
         "arb_basis_pnl": round(float(ag.loc["ARB_BASIS", "futures_pnl"]), 0),
         "pred_pnl": round(float(ag.loc["PREDATOR_APEX", "futures_pnl"]), 0),
         "nc_lev_bankrupt": bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
+        "nc_lev_corp_insolv": bool(ag.loc["NC_LEV_HIGH", "corp_insolvent"]) if "corp_insolvent" in ag.columns else bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
+        "nc_lev_exch_bankrupt": bool(ag.loc["NC_LEV_HIGH", "exchange_bankrupt"]) if "exchange_bankrupt" in ag.columns else bool(ag.loc["NC_LEV_HIGH", "bankrupt"]),
         "nc_lev_liqs": int(ag.loc["NC_LEV_HIGH", "liquidations"]),
         "nc_lev_mc_days": int(ag.loc["NC_LEV_HIGH", "margin_call_days"]),
+        "nc_lev_distressed_mc": int(ag.loc["NC_LEV_HIGH", "distressed_mc_days"]) if "distressed_mc_days" in ag.columns else 0,
+        "nc_lev_repo_mc": int(ag.loc["NC_LEV_HIGH", "repo_mc_days"]) if "repo_mc_days" in ag.columns else 0,
         "nc_giant_tot_pnl": round(float(ag.loc["NC_GIANT_LOW", "total_pnl"]), 0),
         "nc_giant_fines": round(float(ag.loc["NC_GIANT_LOW", "cum_surveillance_fines"]), 0) if "cum_surveillance_fines" in ag else 0.0,
         "lab_min_fut_eq": round(float(ag.loc[labs, "final_futures_equity"].min()), 0),
@@ -109,16 +114,25 @@ def summarize_output_dir(out_dir: Path) -> Dict[str, Any]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify-replay", action="store_true")
+    ap.add_argument("--all-runs", action="store_true", help="Include older superseded runs instead of latest per (arm, seed).")
     ap.add_argument("--outputs-root", default="outputs")
     args = ap.parse_args()
 
     out_root = ROOT / args.outputs_root
-    dirs = sorted(p for p in out_root.glob("v4_3_*_full_*") if p.is_dir())
-    if not dirs:
+    all_dirs = sorted(p for p in out_root.glob("v4_3_*_full_*") if p.is_dir())
+    if not all_dirs:
         print("No completed v4_3 full output directories found yet.")
         return
 
-    rows = [summarize_output_dir(d) for d in dirs]
+    paired = [(d, summarize_output_dir(d)) for d in all_dirs]
+    if not args.all_runs:
+        latest_by_key: Dict[tuple[str, int], tuple[Path, Dict[str, Any]]] = {}
+        for d, r in paired:
+            latest_by_key[(str(r["arm"]), int(r["seed"]))] = (d, r)
+        paired = list(latest_by_key.values())
+
+    dirs = [d for d, _ in paired]
+    rows = [r for _, r in paired]
     df = pd.DataFrame(rows)
     print(df.to_string(index=False))
 

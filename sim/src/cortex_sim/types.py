@@ -5,7 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from math import isfinite
-from typing import Any, Dict, List, Optional
+import re
+from typing import Any, Dict, List, Optional, Sequence
 
 # Fixed-point integer scale: 1.00 USD == 1_000_000 micro-USD.
 # All exchange ledger fields (cash, prices, PnL, margins, fees) use exact Python ints.
@@ -26,6 +27,168 @@ VALID_WAREHOUSE_MODES: tuple[str, ...] = ("none", "im_only", "im_plus_vm_repo", 
 VALID_COT_MODES: tuple[str, ...] = ("delayed_3d", "realtime", "delayed_10d", "opaque")
 VALID_GPU_MODEL_REGIMES: tuple[str, ...] = ("single", "conversion_factor_unified", "naive_static_merge", "split_single_model")
 VALID_INDEX_GOVERNANCE: tuple[str, ...] = ("cortex", "weak")
+
+_SLOT_TOKEN_RX = re.compile(r"^(?:G[12]_)?(?:M(?:[1-9]|1[0-9]|2[0-4])|Q[1-8])$")
+_CANONICAL_TO_DENSE_MONTH: Dict[str, str] = {
+    "M1": "M1",
+    "M2": "M2",
+    "Q1": "M4",
+    "Q2": "M7",
+    "Q3": "M10",
+    "Q4": "M13",
+    "Q5": "M16",
+    "Q6": "M19",
+    "Q7": "M22",
+    "Q8": "M24",
+}
+
+
+def _slot_suite_prefix(slot: str) -> str:
+    return slot[:3] if (len(slot) > 3 and slot[2] == "_" and slot[0] == "G") else ""
+
+
+def is_syntactic_slot_token(token: str) -> bool:
+    return bool(isinstance(token, str) and _SLOT_TOKEN_RX.match(token.strip()))
+
+
+def is_valid_spread_target_key(
+    key: str,
+    active_slots: Optional[Sequence[str]] = None,
+    active_pairs: Optional[Sequence[str]] = None,
+) -> bool:
+    """Validate a spread_targets key against canonical 5-bucket pairs and active curve/spread slots."""
+    if not isinstance(key, str) or "-" not in key:
+        return False
+    if key in SPREAD_PAIR_IDS:
+        return True
+    if active_pairs and key in active_pairs:
+        return True
+    left, right = key.split("-", 1)
+    if left == right or not (is_syntactic_slot_token(left) and is_syntactic_slot_token(right)):
+        return False
+    if _slot_suite_prefix(left) != _slot_suite_prefix(right):
+        return False
+    if not active_slots:
+        return True
+    slot_set = set(active_slots)
+    if left in slot_set and right in slot_set:
+        return True
+    # Allow bare canonical/quarterly keys (e.g. Q3-Q4 or M2-Q1) when active_slots is split-model or dense-monthly
+    if not _slot_suite_prefix(left):
+        if f"G1_{left}" in slot_set and f"G1_{right}" in slot_set:
+            return True
+        dl = _CANONICAL_TO_DENSE_MONTH.get(left, left)
+        dr = _CANONICAL_TO_DENSE_MONTH.get(right, right)
+        if (dl in slot_set and dr in slot_set) or (f"G1_{dl}" in slot_set and f"G1_{dr}" in slot_set):
+            return True
+    return False
+
+
+def resolve_slot_token_for_suite(bare_token: str, suite_slots: Sequence[str], pref: str = "") -> Optional[str]:
+    """Resolve a bare slot token (e.g. 'Q1', 'Q3', 'M5') onto an actual slot within one asset suite."""
+    sset = set(suite_slots)
+    direct = f"{pref}{bare_token}"
+    if direct in sset:
+        return direct
+    if bare_token in _CANONICAL_TO_DENSE_MONTH:
+        mapped = f"{pref}{_CANONICAL_TO_DENSE_MONTH[bare_token]}"
+        if mapped in sset:
+            return mapped
+    if bare_token.startswith("M") and bare_token[1:].isdigit():
+        m_num = int(bare_token[1:])
+        if m_num >= 3:
+            q_idx = min(8, max(1, (m_num - 3) // 3 + 1))
+            q_cand = f"{pref}Q{q_idx}"
+            if q_cand in sset:
+                return q_cand
+    return None
+
+
+def resolve_spread_targets_to_slots(
+    spread_targets: Dict[str, float],
+    active_slots: Sequence[str],
+    suite_weights: Optional[Dict[str, float]] = None,
+) -> List[tuple[str, str, float]]:
+    """Map canonical or native spread_targets onto concrete (near_slot, far_slot, signal) triples across all active suites."""
+    slots = list(active_slots or TENOR_SLOTS)
+    if not slots or not spread_targets:
+        return []
+    by_pref: Dict[str, List[str]] = {}
+    for s in slots:
+        by_pref.setdefault(_slot_suite_prefix(s), []).append(s)
+
+    resolved: List[tuple[str, str, float]] = []
+    for raw_key, raw_val in spread_targets.items():
+        if not isinstance(raw_key, str) or "-" not in raw_key:
+            continue
+        try:
+            val = float(raw_val)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if not isfinite(val) or abs(val) < 1e-6:
+            continue
+        left, right = raw_key.strip().upper().split("-", 1)
+        p_left, p_right = _slot_suite_prefix(left), _slot_suite_prefix(right)
+        if p_left or p_right:
+            if p_left != p_right or p_left not in by_pref:
+                continue
+            ns = resolve_slot_token_for_suite(left[3:], by_pref[p_left], p_left)
+            fs = resolve_slot_token_for_suite(right[3:], by_pref[p_left], p_left)
+            if ns and fs and ns != fs:
+                resolved.append((ns, fs, val))
+        else:
+            for pref, grp in by_pref.items():
+                if suite_weights is not None and len(by_pref) > 1:
+                    w = max(0.0, float(suite_weights.get(pref, 0.0)))
+                else:
+                    w = 1.0 if len(by_pref) == 1 else (1.0 / len(by_pref))
+                if w <= 1e-9:
+                    continue
+                ns = resolve_slot_token_for_suite(left, grp, pref)
+                fs = resolve_slot_token_for_suite(right, grp, pref)
+                if ns and fs and ns != fs:
+                    resolved.append((ns, fs, val * w))
+    return resolved
+
+
+def resolve_halted_slots_for_active(
+    raw_halted: Sequence[str],
+    active_slots: Sequence[str],
+    forbid_second_slot: bool = False,
+) -> List[str]:
+    """Resolve Risk-Officer halted_slots across 5/10/24/split-gen schedules while protecting front-month benchmark liquidity."""
+    slots = list(active_slots or TENOR_SLOTS)
+    if not raw_halted or not slots:
+        return []
+    by_pref: Dict[str, List[str]] = {}
+    for s in slots:
+        by_pref.setdefault(_slot_suite_prefix(s), []).append(s)
+
+    protected = {"M1", "G1_M1", "G2_M1"}
+    if forbid_second_slot:
+        protected.update(("M2", "G1_M2", "G2_M2"))
+
+    chosen_by_pref: Dict[str, str] = {}
+    for raw in raw_halted:
+        tok = str(raw).strip().upper()
+        if not tok:
+            continue
+        pref = _slot_suite_prefix(tok)
+        if pref:
+            if pref in by_pref and pref not in chosen_by_pref:
+                cand = resolve_slot_token_for_suite(tok[3:], by_pref[pref], pref)
+                if cand and cand not in protected:
+                    chosen_by_pref[pref] = cand
+        else:
+            for p_k, grp in by_pref.items():
+                if p_k in chosen_by_pref:
+                    continue
+                cand = resolve_slot_token_for_suite(tok, grp, p_k)
+                if cand and cand not in protected:
+                    chosen_by_pref[p_k] = cand
+        if len(chosen_by_pref) >= len(by_pref):
+            break
+    return list(chosen_by_pref.values())
 
 
 def build_spread_pairs_for_slots(slots: tuple[str, ...] | List[str]) -> tuple[tuple[str, str, str], ...]:
@@ -570,10 +733,11 @@ class StrategyDirective:
 
         st_clean: Dict[str, float] = {}
         if isinstance(self.spread_targets, dict):
-            for pid in SPREAD_PAIR_IDS:
-                if pid in self.spread_targets:
+            for raw_pid, raw_v in self.spread_targets.items():
+                pid = str(raw_pid).strip().upper()
+                if is_valid_spread_target_key(pid):
                     try:
-                        val = float(self.spread_targets[pid])
+                        val = float(raw_v)
                         if isfinite(val) and abs(val) > 1e-6:
                             st_clean[pid] = max(-1.0, min(1.0, val))
                     except (TypeError, ValueError, OverflowError):
@@ -598,12 +762,14 @@ class StrategyDirective:
         risk_ov = None
         if isinstance(self.risk_override, dict):
             halted_raw = self.risk_override.get("halted_slots", [])
-            # v4.1 governance guardrail: NEVER halt M1 (exchange benchmark & convergence anchor), max 1 non-front slot
-            halted = (
-                [str(s) for s in halted_raw if str(s) in ("M2", "Q1", "Q2", "Q3")][:1]
-                if isinstance(halted_raw, list)
-                else []
-            )
+            # v4.1/v4.3 governance guardrail: NEVER halt M1 (exchange benchmark & convergence anchor), max 1 non-front slot token
+            halted: List[str] = []
+            if isinstance(halted_raw, list):
+                for raw_s in halted_raw:
+                    st_tok = str(raw_s).strip().upper()
+                    if is_syntactic_slot_token(st_tok) and st_tok not in ("M1", "G1_M1", "G2_M1"):
+                        halted.append(st_tok)
+                        break
             risk_ov = {
                 "spread_mult": round(_flt(self.risk_override.get("spread_mult", 1.0), 1.0, 0.9, 2.0), 3),
                 "size_mult": round(_flt(self.risk_override.get("size_mult", 1.0), 1.0, 0.45, 1.3), 3),
@@ -613,8 +779,8 @@ class StrategyDirective:
 
         kol_sig = None
         if isinstance(self.kol_signal, dict):
-            tslot = str(self.kol_signal.get("target_slot", "M1")).upper()
-            if tslot not in TENOR_SLOTS:
+            tslot = str(self.kol_signal.get("target_slot", "M1")).strip().upper()
+            if not is_syntactic_slot_token(tslot):
                 tslot = "M1"
             kol_sig = {
                 "sentiment_call": round(_flt(self.kol_signal.get("sentiment_call", 0.0), 0.0, -1.0, 1.0), 3),

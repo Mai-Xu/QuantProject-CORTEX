@@ -151,7 +151,7 @@ class BehavioralRetailAgent(BaseAgent):
         acc = exchange.accounts[self.agent_id]
         eq = exchange.equity(self.agent_id) / SCALE
         self.peak_equity_usd = max(self.peak_equity_usd, eq)
-        init_ref = max(10_000.0, self.effective_init_capital)
+        init_ref = max(10_000.0, self.effective_init_capital + getattr(self, "cum_topups_usd", 0.0))
         cum_ret = (eq - init_ref) / init_ref
         dd = (eq - self.peak_equity_usd) / max(1.0, self.peak_equity_usd)
 
@@ -170,7 +170,10 @@ class BehavioralRetailAgent(BaseAgent):
                     topup = float(self.rng.uniform(15_000.0, 35_000.0))
                     acc.is_bankrupt = False
                     exchange.deposit(self.agent_id, usd_to_micro(topup))
-                    self.effective_init_capital += topup
+                    if self.v43_realism:
+                        self.cum_topups_usd = getattr(self, "cum_topups_usd", 0.0) + topup
+                    else:
+                        self.effective_init_capital += topup
                     self.peak_equity_usd = exchange.equity(self.agent_id) / SCALE
                 self.reentry_count += 1
                 self.psych_state = "CALM"
@@ -225,7 +228,14 @@ class BehavioralRetailAgent(BaseAgent):
             pref = "G2_" if (float(self.rng.random()) < max(0.15, snap.gen2_market_share)) else "G1_"
         desired = self.fav_slot
         if self.archetype in ("COPY_TRADER", "FOMO_CHASER") and abs(snap.kol_sentiment) > 0.45 and float(self.rng.random()) < 0.55:
-            desired = snap.kol_target_slot if snap.kol_target_slot in ("M1", "M2", "Q1") else "M1"
+            kts = snap.kol_target_slot
+            if kts in snap.slot_to_symbol:
+                desired = kts
+                pref = ""
+            elif kts in ("M1", "M2", "Q1"):
+                desired = kts
+            else:
+                desired = "M1"
         slot = f"{pref}{desired}"
         if slot not in snap.slot_to_symbol:
             # Map Q1/Q2 onto matching dense monthly slots (e.g., M4/M7) when dense_monthly is active

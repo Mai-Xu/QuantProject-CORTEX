@@ -1,18 +1,18 @@
 """CORTEX v4.3 Production LLM CLI Runner: supports all controlled institutional arms, generous retries, live mid-run checkpoints & strict gate.
 
 Usage examples:
-  # Pilot smoke test (~30 calls via your OpenAI-compatible API in sim/.env):
-  python scripts/run_v4_3_llm_simulation.py --arm baseline_dfb --mode pilot --concurrency 4
+  # Pilot smoke test (~45 calls against any OpenAI-compatible endpoint):
+  python scripts/run_v4_3_llm_simulation.py --arm baseline_dfb --mode pilot --concurrency 8
 
   # Full 4-year run for ANY controlled institutional arm:
-  python scripts/run_v4_3_llm_simulation.py --arm baseline_dfb --mode full --concurrency 4
-  python scripts/run_v4_3_llm_simulation.py --arm nodfb --mode full --concurrency 4
-  python scripts/run_v4_3_llm_simulation.py --arm warehouse_im_plus_vm_repo --mode full --concurrency 4
-  python scripts/run_v4_3_llm_simulation.py --arm cot_realtime --mode full --concurrency 4
-  python scripts/run_v4_3_llm_simulation.py --arm term_dense_monthly --mode full --concurrency 4
-  python scripts/run_v4_3_llm_simulation.py --arm multigen_split --mode full --concurrency 4
-  python scripts/run_v4_3_llm_simulation.py --arm manip_weak_gov --mode full --concurrency 4
-  python scripts/run_v4_3_llm_simulation.py --arm manip_cortex_gov --mode full --concurrency 4
+  python scripts/run_v4_3_llm_simulation.py --arm baseline_dfb --mode full --concurrency 9
+  python scripts/run_v4_3_llm_simulation.py --arm nodfb --mode full --concurrency 9
+  python scripts/run_v4_3_llm_simulation.py --arm warehouse_im_plus_vm_repo --mode full --concurrency 9
+  python scripts/run_v4_3_llm_simulation.py --arm cot_realtime --mode full --concurrency 9
+  python scripts/run_v4_3_llm_simulation.py --arm term_dense_monthly --mode full --concurrency 9
+  python scripts/run_v4_3_llm_simulation.py --arm multigen_split --mode full --concurrency 9
+  python scripts/run_v4_3_llm_simulation.py --arm manip_weak_gov --mode full --concurrency 9
+  python scripts/run_v4_3_llm_simulation.py --arm manip_cortex_gov --mode full --concurrency 9
 """
 
 from __future__ import annotations

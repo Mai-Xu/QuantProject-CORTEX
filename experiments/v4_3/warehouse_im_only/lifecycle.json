@@ -5,7 +5,7 @@
     "event": "ONBOARD",
     "agent_id": "ARB_SPREAD_A",
     "role": "ARBITRAGEUR",
-    "reason": "stage1_liq(vol=455,oi=5426)"
+    "reason": "stage1_liq(vol=536,oi=5492)"
   },
   {
     "day_idx": 30,
@@ -13,7 +13,7 @@
     "event": "ONBOARD",
     "agent_id": "CTA_TREND_FAST",
     "role": "CTA",
-    "reason": "stage1_liq(vol=455,oi=5426)"
+    "reason": "stage1_liq(vol=536,oi=5492)"
   },
   {
     "day_idx": 30,
@@ -21,7 +21,7 @@
     "event": "ONBOARD",
     "agent_id": "LAB_INFERENCE",
     "role": "AI_LAB",
-    "reason": "stage1_liq(vol=455,oi=5426)"
+    "reason": "stage1_liq(vol=536,oi=5492)"
   },
   {
     "day_idx": 30,
@@ -29,7 +29,7 @@
     "event": "ONBOARD",
     "agent_id": "LAB_OPEN",
     "role": "AI_LAB",
-    "reason": "stage1_liq(vol=455,oi=5426)"
+    "reason": "stage1_liq(vol=536,oi=5492)"
   },
   {
     "day_idx": 30,
@@ -37,7 +37,7 @@
     "event": "ONBOARD",
     "agent_id": "MM_GAMMA",
     "role": "MARKET_MAKER",
-    "reason": "stage1_liq(vol=455,oi=5426)"
+    "reason": "stage1_liq(vol=536,oi=5492)"
   },
   {
     "day_idx": 30,
@@ -45,7 +45,7 @@
     "event": "ONBOARD",
     "agent_id": "NC_GIANT_LOW",
     "role": "NEOCLOUD",
-    "reason": "stage1_liq(vol=455,oi=5426)"
+    "reason": "stage1_liq(vol=536,oi=5492)"
   },
   {
     "day_idx": 30,
@@ -53,7 +53,7 @@
     "event": "ONBOARD",
     "agent_id": "NC_SPEC_SMALL",
     "role": "NEOCLOUD",
-    "reason": "stage1_liq(vol=455,oi=5426)"
+    "reason": "stage1_liq(vol=536,oi=5492)"
   },
   {
     "day_idx": 32,
@@ -157,7 +157,7 @@
     "event": "ONBOARD",
     "agent_id": "ARB_SPREAD_B",
     "role": "ARBITRAGEUR",
-    "reason": "stage2_mature(vol=944,oi=8012)"
+    "reason": "stage2_mature(vol=1016,oi=9532)"
   },
   {
     "day_idx": 85,
@@ -165,7 +165,7 @@
     "event": "ONBOARD",
     "agent_id": "CTA_TREND_SLOW",
     "role": "CTA",
-    "reason": "stage2_mature(vol=944,oi=8012)"
+    "reason": "stage2_mature(vol=1016,oi=9532)"
   },
   {
     "day_idx": 85,
@@ -173,7 +173,7 @@
     "event": "ONBOARD",
     "agent_id": "FUND_MACRO_B",
     "role": "MACRO_FUND",
-    "reason": "stage2_mature(vol=944,oi=8012)"
+    "reason": "stage2_mature(vol=1016,oi=9532)"
   },
   {
     "day_idx": 85,
@@ -181,7 +181,7 @@
     "event": "ONBOARD",
     "agent_id": "PREDATOR_APEX",
     "role": "PREDATOR",
-    "reason": "stage2_mature(vol=944,oi=8012)"
+    "reason": "stage2_mature(vol=1016,oi=9532)"
   },
   {
     "day_idx": 140,
@@ -424,36 +424,43 @@
     "reason": "retail_viral_wave_3"
   },
   {
-    "day_idx": 330,
-    "date": "2024-04-08",
+    "day_idx": 569,
+    "date": "2025-03-07",
     "event": "LP_REDEMPTION",
-    "agent_id": "CTA_TREND_FAST",
-    "role": "CTA"
+    "agent_id": "FUND_MACRO_B",
+    "role": "MACRO_FUND"
   },
   {
-    "day_idx": 818,
-    "date": "2026-02-19",
+    "day_idx": 829,
+    "date": "2026-03-06",
     "event": "LP_REDEMPTION",
-    "agent_id": "CTA_TREND_SLOW",
-    "role": "CTA"
+    "agent_id": "FUND_MACRO_B",
+    "role": "MACRO_FUND"
   },
   {
-    "day_idx": 988,
-    "date": "2026-10-15",
+    "day_idx": 960,
+    "date": "2026-09-07",
     "event": "COVENANT_BREACH",
     "agent_id": "NC_LEV_HIGH",
     "role": "NEOCLOUD"
   },
   {
-    "day_idx": 1003,
-    "date": "2026-11-05",
+    "day_idx": 969,
+    "date": "2026-09-18",
+    "event": "LP_REDEMPTION",
+    "agent_id": "CTA_TREND_FAST",
+    "role": "CTA"
+  },
+  {
+    "day_idx": 975,
+    "date": "2026-09-28",
     "event": "BRIDGE_RESCUE",
     "agent_id": "NC_LEV_HIGH",
     "role": "NEOCLOUD"
   },
   {
-    "day_idx": 1018,
-    "date": "2026-11-26",
+    "day_idx": 990,
+    "date": "2026-10-19",
     "event": "INSOLVENCY",
     "agent_id": "NC_LEV_HIGH",
     "role": "NEOCLOUD"
